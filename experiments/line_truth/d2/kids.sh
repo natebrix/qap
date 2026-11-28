@@ -5,7 +5,7 @@
 # firing below depth 1), one process each, four at a time, cheapest by the law first. CAP CPU s a run (exit 3
 # with the state saved: the subtree costs at least that). One line a run in kids/done.txt.
 # LIST (default kids/list.txt), P at a time (default 4); the last line in done.txt is "MARK exit 0" (default all).
-# kids/list2a.txt and list2b.txt: more children of r31 (controls) at this node and the three other fired nodes.
+# kids/list2.txt: more children of r31 (controls) at this node and the three other fired nodes (more.sh).
 set -uo pipefail
 D=$(cd "$(dirname "$0")"; pwd); CAP=${CAP:-14400}
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
