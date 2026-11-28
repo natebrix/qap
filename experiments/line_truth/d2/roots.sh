@@ -12,7 +12,8 @@ one() {
   rm -f "$D/kids/roots/$tag.state" "$D/kids/roots/$tag.nodes.txt"
   (cd "$D/../../../latest" && QAP_NODE_TRACE="$D/kids/roots/$tag.nodes.txt" "${BIN:-./bnbdrv}" -p ../infra/phase1/recipes/wil50_d2r10_g150xl2_sb.par \
      -s SYM/wil50t.sym -u 48818 -F "$node" -d 3 -o "$D/kids/roots/$tag.state" ../qaplib/wil50t.dat > "$D/kids/roots/$tag.out.txt" 2>&1
-   echo "$tag exit $? $(head -1 "$D/kids/roots/$tag.nodes.txt" 2>/dev/null | cut -d' ' -f4-) $(date -u +%FT%TZ)" >> "$D/kids/roots/done.txt")
+   rc=$?; rm -f "$D/kids/roots/$tag.state"
+   echo "$tag exit $rc $(head -1 "$D/kids/roots/$tag.nodes.txt" 2>/dev/null | cut -d' ' -f4-) $(date -u +%FT%TZ)" >> "$D/kids/roots/done.txt")
 }
 export -f one; export D
 awk '{print $1}' "${LIST:-$D/kids/roots.txt}" | xargs -P "${P:-4}" -L 1 bash -c 'one $0'

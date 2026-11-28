@@ -109,6 +109,15 @@ for line in ('r31', 'c9', 'c49'):
     act = f"{sum(v[1] for v in run[NODE].values()):.0f} h so far" if line == 'r31' else ''
     print(f"  {line:5s} {sum(s > 0 for s in ch.values()):10d} {sum(ch.values()):16.0f} {pf[line]:13.0f} {pf[line]/pf['r31']:10.2f} {sum(s > 0 for s in fv):14d}{'+' + str(miss) + '?' if miss else '':5s} {sum(fv):14.0f} {pn[line]:13.0f} {pn[line]/pn['r31']:10.2f}   {act}")
 
+fvs = {line: [fin[line][1][q] for q in fin[line][0] if fin[line][1][q] is not None] for line in fin}
+rk = lambda line, kk: sum(math.exp(kk * s) for s in fvs[line] if s > 0) / sum(math.exp(kk * s) for s in fvs['r31'] if s > 0)
+print("  had k been otherwise (final units), price / r31's: " + ", ".join(f"k = {kk:g}: c9 {rk('c9', kk):.2f}, c49 {rk('c49', kk):.2f}" for kk in (0.01, 0.015, 0.02, 0.025, 0.03, 0.04, 0.05)))
+print("  largest final shortfalls: " + "; ".join(f"{line}: " + " ".join(f"{s:.0f}" for s in sorted(fvs[line], reverse=True)[:6]) for line in ('r31', 'c9', 'c49')))
+for P in (1, 2, 4, 8):
+    for nm, src in (('firing', {l: list(fin[l][0].values()) for l in fin}), ('final', fvs)):
+        m = max(max(v) for v in src.values()); sc = {l: sum((x / m) ** P for x in v) for l, v in src.items()}
+        print(f"  P = {P} on {nm} shortfalls: " + ", ".join(f"{l} {sc[l]:.2f}" for l in sc) + f" -> {min(sc, key=sc.get)}")
+
 # 5. the other fired nodes by model: final = firing less this node's offset for the line and size
 print("\nthe four nodes by model (final = firing less the offset measured at 21:1,45:0 for the line and the size): price / r31's")
 tot = {'r31': 0.0, 'c9': 0.0, 'c49': 0.0}
@@ -121,5 +130,7 @@ for n in FIRED:
             o = next((o for (lo, hi), o in zip(BINS, off[line]) if lo <= s < hi and o is not None), None)
             v.append(max(s - (o if o is not None else 50), 0.0))
         pr[line] = price(v); tot[line] += pr[line]
-    print(f"  {n}: r31 {pr['r31']:.0f} h (in the run so far {sum(v[1] for v in run[n].values()):.0f}), c9 {pr['c9']/pr['r31']:.2f}, c49 {pr['c49']/pr['r31']:.2f}")
-print(f"  the four: c9 {tot['c9']/tot['r31']:.2f}, c49 {tot['c49']/tot['r31']:.2f}")
+    took = min(('c9', 'c49'), key=lambda l: sum(s for q, s in cells[n].items() if (q[1] == int(l[1:]))))  # the firing's line: the plain sum
+    tot['sb'] = tot.get('sb', 0.0) + pr[took]
+    print(f"  {n}: r31 {pr['r31']:.0f} h (in the run so far {sum(v[1] for v in run[n].values()):.0f}), c9 {pr['c9']/pr['r31']:.2f}, c49 {pr['c49']/pr['r31']:.2f}; the firing took {took}")
+print(f"  the four: c9 {tot['c9']/tot['r31']:.2f}, c49 {tot['c49']/tot['r31']:.2f}, the firing's line {tot['sb']/tot['r31']:.2f}")

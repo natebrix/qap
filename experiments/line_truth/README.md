@@ -8,9 +8,20 @@ fetched through the site's proxy by `fetch_tree.py`, never from the bucket) and 
 **The result.** At wil50's four heaviest depth-2 nodes the run branches on row 31 (rule 10: every line, the size
 score on the children's QPB bounds; it takes r31 at all 162 depth-2 nodes). A DNN strong-branching firing at
 each (`sb.depths = 2:2`, four rows and four columns by marginal score, r31 added) ranks r31 last of the nine
-lines by its own score and takes a column, c9 or c49. Priced by the size law of the run's own subtrees, the
-firing's line costs **0.57 of row 31's** over the four nodes, and the cheapest line (c9 at every node) 0.49.
-[m: firings; price: model, checked three ways below]
+lines by its own score and takes a column, c9 or c49.
+
+- **Column 9 is worth about half of row 31.** At the node where every child of the three lines has its final
+  bound (21:1,45:0), c9 prices at **0.52** of r31 by the size law of the run's own subtrees, and stays at 0.48
+  to 0.64 whatever the law's slope. [price: model; bounds: m]
+- **Column 49, the firing's choice at three of the four nodes, is worth little: 0.90** there, and above 1 if
+  the slope is 0.025 or more. The firing reads a child after 150 iterations and no cut phase, and that reading is
+  further from the child's final bound on some lines than on others: 43 to 61 units above the final shortfall
+  for r31's children, 42 to 47 for c9's, 25 to 33 for c49's. It flatters c49. [m]
+- The first price in this study, 0.57 for the firing's line from the firing's own shortfalls, was too good: by
+  the measured offsets it is 0.77 over the four nodes (c9 alone: 0.52).
+- So the gain at depth 2 is there, and a firing as configured (plain sum, 150 iterations) mostly misses it.
+  On the firing's own shortfalls the 4th and 8th powers take c9 at all four nodes; on final shortfalls every
+  power does.
 
 ## The pieces
 
@@ -27,7 +38,10 @@ firing's line costs **0.57 of row 31's** over the four nodes, and the cheapest l
 | `line_effect.py`, `line_effect.txt` | in the live tree, does the work at equal shortfall depend on the line a child came from? |
 | `d2/run.sh NODE`, `d2/par/d2.par`, `d2/runs/` | the depth-2 firings (9 lines x 48 children, 150 iterations, no early exit; 5.9 CPU h each) |
 | `d2/price.py`, `d2/price.txt` | the same lines priced from the tree's first-solve shortfalls (an earlier form; kept for the 10-unit offset below) |
-| `d2/kids.sh`, `d2/kids.py`, `d2/kids/` | children of c9, c49 and r31 at one node solved to the end: the direct check |
+| `d2/kids.sh`, `d2/kids.py`, `d2/kids.txt`, `d2/kids/` | children of c9, c49 and r31 at 21:1,45:0 solved to the end from a cold start: the direct check |
+| `d2/roots.sh`, `d2/kids/roots/` | the first bound only (QPB, DNN, cut phase) of the columns' other children there |
+| `d2/final_price.py`, `d2/final_price.txt` | the three lines priced from final bounds; the firing's offset by line; the scores' choices |
+| `d2/more.sh` | the queue after the first list (first bounds, more r31 controls, a 300-iteration firing) |
 
 ## The size law, and the price of a line
 
@@ -42,7 +56,9 @@ A line's price is the sum over its open children of exp(a + k s).
 A firing's shortfall is not the run's: for the same child it reads 11 units below the shortfall after the run's
 first DNN solve (rms 12; `d2/price.txt`), and 28 to 49 above the node's final one. Price lines from one source.
 
-## Depth 2: the four heaviest nodes
+## Depth 2: the four heaviest nodes, priced from the firing
+
+Superseded for c49 by the next section: these prices take the firing's shortfalls at face value.
 
 All four are under root r21 and r45; bounds 48,489 to 48,521 against the cutoff 48,816.05 (shortfalls 295 to
 327, relative gap 0.11 to 0.12). `lines_price_d2.txt`:
@@ -69,7 +85,55 @@ All four are under root r21 and r45; bounds 48,489 to 48,521 against the cutoff 
   otherwise: 0.56 at k = 0.015, 0.55 at 0.02, 0.59 at 0.03, 0.66 at 0.04, 0.77 at 0.05, 1.09 at 0.07. The
   cheapest line (c9) stays at 0.46 to 0.62 up to 0.05. No fit in this tree gives a slope above 0.03.
 
-## Does the pricing hold? Three checks
+## The firing's bound is not the final bound, and the gap depends on the line
+
+**Children solved to the end** (`d2/kids.txt`). At 21:1,45:0, 41 children were solved from a cold start under
+the live run's recipe, one process each: the 23 of c9 and 11 of c49 the firing left 40 to 145 short, and 7 of
+r31 as a control (the run solved those too). None hit the 4 h cap; 19.2 CPU h in all. [m]
+
+| line | children | CPU h here | the firing-unit law's price | here / law |
+|---|---|---|---|---|
+| c9 | 23 | 13.5 | 14.5 | 0.93 |
+| c49 | 11 | 2.9 | 3.1 | 0.94 |
+| r31 (control) | 7 | 2.8 | 4.5 | 0.63 |
+
+The columns' children cost what the law said, but r31's cost less here than in the run (x0.78: another
+machine, a cold start), so at equal firing shortfall a child of a column costs x1.38 what a child of r31 does
+(s.e. of the log 0.18). The reason is in the bounds, not the subtrees. Against a child's own final shortfall
+(its first solve to the end of the cut phase) the lines cost alike: r31 x1.04 (6 children), c9 x1.11 (13),
+c49 x0.77 (6) around one fit, ln h = -2.25 + 0.0256 s, rms factor 1.33. What differs is how far the firing's
+reading is from that final bound.
+
+**First bounds of the rest** (`d2/roots.sh`). The other 45 children of c9 and c49 had their first bound alone
+solved (431 CPU s each on average, against 52 for a child in the firing); r31's final bounds are in the run's
+tree, and a cold solve's final bound is within 3 units of the run's (8 children, s.d. 0.9). Firing shortfall
+less final shortfall, by the size of the firing shortfall (`d2/final_price.txt`): [m]
+
+| line | under 100 | 100 to 150 | 150 to 200 | 200 and over | fathom at their first bound |
+|---|---|---|---|---|---|
+| r31 | 61 (2) | 61 (7) | 54 (11) | 43 (22) | 5 of 47 |
+| c9 | 45 (8) | 47 (11) | 46 (10) | 42 (7) | 8 of 44 |
+| c49 | 32 (9) | 33 (5) | 28 (8) | 25 (10) | 3 of 35 |
+
+**The three lines priced from final bounds.** The law in final units, from r31's 167 branched children at the
+four nodes: ln h = -0.96 + 0.0204 s, rms factor 1.82.
+
+| line | open in the firing, sum of shortfalls, price / r31's | open at the final bound, sum, largest | price, / r31's |
+|---|---|---|---|
+| r31 | 47, 8,072, 1.00 | 42, 5,812, 217 | 420 h (362 h under it in the run so far, 32 of 48 open), 1.00 |
+| c9 | 44, 5,727, 0.48 | 36, 3,751, 215 | 220 h, **0.52** |
+| c49 | 35, 5,039, 0.64 | 32, 4,041, 247 | 380 h, **0.90** |
+
+- Had the slope been otherwise, c9 / r31: 0.64 at k = 0.01, 0.57 at 0.015, 0.53 at 0.02, 0.50 at 0.025, 0.49
+  at 0.03 and 0.05. c49 / r31: 0.75, 0.81, 0.90, 1.02, 1.18, and 2.30 at 0.05. c49 has fewer open children
+  than r31 but the two largest of any (247 and 246 short); its price is its tail.
+- What a score takes among the three: on the firing's shortfalls the plain sum and the square take c49 (the
+  square by 2%: 12.90 against 13.20), the 4th and 8th powers c9. On final shortfalls every power takes c9.
+- The other three nodes by model (final = firing less the offset above for the line and size): c9 0.49, 0.54,
+  0.53; c49 0.77, 0.84, 0.81. Over the four: c9 0.52, c49 0.83, the firing's own line (c9 once, c49 three
+  times) **0.77**. [model]
+
+## Does the pricing hold? The checks
 
 1. **Where the truth is known** (`price_check.txt`): at the tho30 and tho40 truth nodes, fit the law on one
    line's children alone, price the other seven, compare with their solved subtrees. Over 252 (fitted line,
@@ -82,7 +146,9 @@ All four are under root r21 and r45; bounds 48,489 to 48,521 against the cutoff 
    4%; the extremes are x0.89 and x1.16. Children of c9 and c49, the lines in question, sit at x0.90 to x1.04.
    Rows against columns: x0.90 to x0.98. And r31's children are not unusually cheap: at 150 units short a
    closed subtree costs 1.8 h at depth 3 (all r31's), 1.6 at depth 4, 1.2 at depth 5, 0.9 at depth 6. [m]
-3. **Children of the other lines, solved** (`d2/kids/`): see below.
+   Those shortfalls are each child's own first solve, which is why this check did not see the offset.
+3. **Children of the other lines, solved**: the section above. It found the offset; in final units the lines
+   cost alike.
 
 ## Depth 1, for the record
 
@@ -91,9 +157,13 @@ three and within 0.83 of it at the other two (c9). The depth-1 exponent is worth
 
 ## What is not shown
 
-- No line but r31 has been solved at these nodes: 0.57 is a price, not a measurement. The checks say the price
-  is the right kind of number; an end-to-end run with strong branching at depth 2 is the measurement.
-- Four nodes, the heaviest (a quarter of the run's CPU so far at the time of the firings). Whether nodes 200 to 250
-  short behave the same is not known.
+- No line but r31 has been solved in full at these nodes: 0.52 is a price, not a measurement. The solved
+  children reach 100 units of final shortfall (459 nodes); the children that carry a line's price are 200 and
+  over, and only r31's have subtrees, most still open. An end-to-end run is the measurement.
+- Final bounds for c9 and c49 at one node of the four; the other three are by model.
+- Whether a longer firing closes the gap between the lines: a firing with 300 iterations a child at 21:1,45:0
+  is queued (`d2/more.sh`). The cut phase, which a firing leaves out, may be the larger part.
+- Four nodes, the heaviest (a quarter of the run's CPU so far at the time of the firings). Whether nodes 200
+  to 250 short behave the same is not known.
 - What rule 9 would take at depth 2 of wil50 was not run. Rule 10 at depth 2 came to wil50 from sko42, where it
   halved rule 9's nodes on five subtrees (`../branching_lab/ucheap`); it was not measured on wil50.
