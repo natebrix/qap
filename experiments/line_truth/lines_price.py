@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""lines_price.py SHARDDIR [d1|d2]: every line a firing solved in full at wil50's depth-1 nodes (../wil50_sb/runs)
-or at four heavy depth-2 nodes (d2/runs), priced by the size law of wil50-261126's own tree.
+"""lines_price.py SHARDDIR [d1|d2|s42]: every line a firing solved in full at wil50's depth-1 nodes
+(../wil50_sb/runs) or at four heavy depth-2 nodes (d2/runs), priced by the size law of wil50-261126's own tree;
+s42: the same at sko42-261124's heavy depth-2 nodes (s42/runs; SHARDDIR that run's tree, which is closed).
 
 The law is fitted where both sides are known: the children of the line the run took (r45 at depth 1, r31 at
 depth 2) have a shortfall in the firing (cutoff less the 150-iteration bound) and a subtree in the run; ln(CPU h
@@ -14,7 +15,7 @@ import tree
 H = os.path.dirname(os.path.abspath(__file__))
 ix, nodes, kids, closed, meta = tree.load(sys.argv[1]); G = lambda r, c: r[ix[c]]
 which = sys.argv[2] if len(sys.argv) > 2 else 'd1'
-pat, depth = (('../wil50_sb/runs/21-*.progress.txt', 1) if which == 'd1' else ('d2/runs/*.progress.txt', 2))
+pat, depth = {'d1': ('../wil50_sb/runs/21-*.progress.txt', 1), 'd2': ('d2/runs/*.progress.txt', 2), 's42': ('s42/runs/*.progress.txt', 2)}[which]
 def path(r):
     f = []
     while r is not None and G(r, 'depth') > 0: f.append(G(r, 'fix')); r = nodes.get(G(r, 'parent'))
