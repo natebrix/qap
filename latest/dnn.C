@@ -1244,8 +1244,13 @@ bool proj_psd_subspace(Work &w, const double *Win, double *Rout, int *npos, int 
     // Chebyshev filter: Y_{j+1} = 2 (W - c) Y_j / h - Y_{j-1}, Y_0 = X
     double ts0 = thread_cpu();
     float *Y = w.Ys.data(), *T = w.Ts.data(), *Yp = X;
-    const float c = (float)(0.5 * (w.lam_hi + w.theta_top)),
-                h = (float)(0.5 * (w.lam_hi - w.theta_top));
+    // EIGLO=f (diagnostic, experiments/eigrefresh): the damped interval's lower end at
+    // theta_top + f (lam_hi - theta_top) instead of theta_top, so the eigenvalues near zero are amplified too
+    static const double eig_lo = getenv("EIGLO") ? atof(getenv("EIGLO")) : 0;
+    static const int eig_lo_n = getenv("EIGLO_N") ? atoi(getenv("EIGLO_N")) : 0;   // only for a solve's first N subspace steps (0: all)
+    const double f_lo = w.theta_top + (eig_lo_n > 0 && w.n_sub >= eig_lo_n ? 0.0 : eig_lo) * (w.lam_hi - w.theta_top);
+    const float c = (float)(0.5 * (w.lam_hi + f_lo)),
+                h = (float)(0.5 * (w.lam_hi - f_lo));
     const size_t nb = (size_t)K * kb;
     WY(Yp, T);
     double tc0 = thread_cpu();
@@ -2036,7 +2041,8 @@ DNNResult dnn_bound(const MAT *A, const MAT *B, const MAT *C, double shift,
   // accelerations, which rewrite Y and Z after the step
   static const int fuse_env = (int)setting_i("DNN_FUSE");
   const bool fuse_ok = fuse_env > 0 && par.anderson == 0 && par.halpern == 0 && !m_on && !par.ycuts;
-  const int guard_div = 20;   // subspace block guard = K / 20 (node_speed.md trim c: 40 was no better)
+  static const int guard_div_env = getenv("EIGGUARD") ? atoi(getenv("EIGGUARD")) : 0;   // diagnostic: guard = K / this
+  const int guard_div = guard_div_env > 0 ? guard_div_env : 20;   // subspace block guard = K / 20 (node_speed.md trim c: 40 was no better)
   // DNN_BETA_SCHED (see BetaSched): off unless set
   BetaSched bs;
   const bool warm_call = start && start->Z.size() == (size_t)n1 * n1;

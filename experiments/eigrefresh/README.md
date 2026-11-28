@@ -157,17 +157,65 @@ Depth 4:
    free"; both comparisons moved the beta switch or predate it, so they do not contradict this, and they
    are the reason to rerun on all32 before changing a recipe. The live run's recipe is not touched.
 3. The tracker's real cost is the steady lag (5 to 8 iterations cold, 2 at the start of a warm solve),
-   made by the near-zero cluster. Degree, guard and refresh have each been tried against it. What has not:
-   a filter that is sharp at zero specifically (the interval damped is [theta_top, lam_hi], with theta_top
-   between 6e-4 and 1e-2 in these logs against lam_hi of 1.4 to 4.4, so eigenvalues at -0.01 and +0.01 are
-   amplified alike).
+   made by the near-zero cluster. Section 6 takes it up.
+
+## 6. A filter sharper at zero (Nov 28, later the same day)
+
+Nathan's go-ahead on item 3. The filter is the Chebyshev polynomial of degree 3 on [theta_top, lam_hi],
+with theta_top the block's largest Ritz value (6e-4 to 1e-2 here) and lam_hi 1.4 to 4.4.
+
+**It cannot be made sharper at the same cost, and a costlier one does not pay.** Among polynomials of a
+given degree bounded by 1 on the damped interval, the Chebyshev polynomial is the one that grows fastest
+outside it, so degree 3 has no steeper edge to offer. Its slope there is 9 x 2 / (lam_hi - theta_top), about
+4 per unit: an eigenvalue at -0.005 is amplified 1.02 times. Separating -0.005 from +0.005 over a
+spectrum this wide takes a degree near 20. The prize is fixed by the exact projection (sections 1 and 4):
+8 iterations of 300 on the cold node, 2 of about 28 on a short warm fathom. One more product per
+iteration is 6% of an iteration, so anything that costs a product has to recover nearly all of it.
+
+What was run, on the cold node (forced beta switch, bound minus the exact arm's) and the eight depth-4
+warm children (`logs/cold_*.log`, `logs/d4_*.log`, `logs/arm.sh`):
+
+| arm | cold: at 40 / 100 / 300 | warm: iterations of the three short fathoms (83 base, 77 exact start) | warm: bound against base at 10 to 30 | cost |
+|---|---|---|---|---|
+| base | -443 / -29.7 / -2.38 | 83 | | |
+| lower end raised 2% of the interval (`EIGLO=0.02`) | -530 / -38.7 / -3.00 | 84 | -1.1 to -3.3 | none |
+| raised 8% | -821 / -64.9 / -4.63 | 87; 0:49 fathoms at 90, not 80 | -4.2 to -8.6 | none |
+| guard K/10 in place of K/20 (`EIGGUARD=10`) | -359 / -25.0 / -2.11 | 82 | -1.0 to +1.4 | filter and Rayleigh-Ritz +21% cold, +40% on the short fathoms |
+| degree 4 for a warm solve's first 20 (section 4) | | 80 | +1.7 to +5.6 | +5% on the short fathoms |
+| lower end 0.5% below (`EIGLO=-0.005`) | -417 / -27.8 / -2.28 | 83 | -0.3 to +1.3 | none |
+| 2% below | -336 / -25.1 / -3.19 | 81; **0:28 no longer fathoms** | +0.4 to +2.4 | none |
+| 5% below | -165 / -21.2 / -2.59 | 80; **0:28 lost, 0:49 at 91** | -2.7 to +3.6 | none |
+| **3% below for a solve's first 30 steps, then as base** (`EIGLO=-0.03 EIGLO_N=30`) | -349 / -26.8 / -2.22 | **80**, all five fathoms kept | -0.9 to +3.3 | none |
+| 5% below for the first 20 | -378 / -27.4 / -2.22 | 80 | -2.4 to +4.0 | none |
+| 3% below for the first 60 | -273 / -23.5 / -2.13 | 80; 0:49 at 79 | -0.5 to +2.9 | none |
+| 2% below for the first 40 | -336 / -27.3 / -2.24 | 81 | +0.8 to +2.8 | none |
+
+- Raising the lower end, so that the whole near-zero cluster is amplified against the large positive
+  eigenvalues, is worse in proportion to the amount. The edge belongs at zero or below it.
+- A larger guard carries more of the cluster and buys 10 to 15% of the lag for 20 to 40% more eigensolver
+  time. In a warm solve's first iterations the tracker carries about 580 negative eigenvalues of 900 true
+  ones, with 330 to 430 true negative directions outside its block (`logs/d4_mon.log`), so no guard of a
+  practical size closes it.
+- **A lower end a little below zero, held only for a solve's first 20 to 60 steps, is the one variant
+  that gains and costs nothing**: each of the three short warm fathoms one iteration sooner (83 to 80; the
+  exact projection reaches 77), the bound 1 to 3 higher at iterations 10 to 30 on seven or eight of the
+  eight children (all eight at 2% for 40 steps; it is lower at iteration 5, by up to 11 at 3% and up to 50
+  at 5%), the long fathom and the misses unchanged, and on the cold node 65 to 170 less lag at iteration 40
+  and 0.2 less at 300. Held all run it loses
+  fathoms late, which is why it has to decay. My reading, not measured: while W moves fast the eigenvalues
+  nearest zero change sign from one step to the next whatever the tracker does, and a filter that stops
+  spending on them follows the ones that persist; near convergence the small ones are what is left.
+- That is one iteration in 21 to 35 on three nodes, with certificates only at check iterations, so it is a
+  lead of about 3% on short warm fathoms and nothing on the rest, not a result. The test that would
+  settle it is the search's own: the node-10 subtree A/B with the schedule against base. The switch would
+  have to become a `dnn.*` key hashed only when set; today it is a diagnostic `getenv`.
 
 ## Files
 
 - `latest/dnn.C`: the diagnostics, all off unless set in the environment (the default trace is unchanged,
   checked on 120 iterations of the cold node): `EIGMON=N` (and `EIGMON_SPEC=file`), `EIGSWITCH=N`,
   `EIGREF_AT=a,b,...`, and for warm calls `EIGEXACT_WARM=1`, `EIGREF_WARM=N`, `EIGSWITCH_WARM=N`,
-  `EIGDEG_WARM=D:N`. They are plain `getenv` names, outside the settings registry and its hash.
+  `EIGDEG_WARM=D:N`; and for section 6 `EIGLO=f`, `EIGLO_N=N`, `EIGGUARD=div`. They are plain `getenv` names, outside the settings registry and its hash.
 - `logs/n2_*.log`: the cold node (`exact`, `r40_mon`, `r120`, `rinf_mon`, `sw60`, `sw60_rinf`, `ref3`,
-  `ref8`); `logs/warm_*.log`, `logs/d4_*.log` and `logs/d4.sh`: the warm children; `logs/force.par`: the
+  `ref8`); `logs/warm_*.log`, `logs/d4_*.log` and `logs/d4.sh`: the warm children; `logs/cold_*.log`, `logs/d4_{lo*,g10,s0*,mon}.log`, `logs/arm.sh`: section 6; `logs/force.par`: the
   recipe with the beta switch forced to iteration 60; `logs/spec_r40_steps.txt`: four spectra.
