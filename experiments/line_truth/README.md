@@ -22,6 +22,17 @@ lines by its own score and takes a column, c9 or c49.
 - So the gain at depth 2 is there, and a firing as configured (plain sum, 150 iterations) mostly misses it.
   On the firing's own shortfalls the 4th and 8th powers take c9 at all four nodes; on final shortfalls every
   power does.
+- **Twice the iterations does not mend the plain sum.** A firing at 21:1,45:0 with 300 iterations a child
+  closes about 30% of the gap to the final bounds on each line at twice the cost, and still takes c49. [m]
+- **At sko42 there is nothing to gain at depth 2.** At the eight heaviest depth-2 nodes of the run of record
+  (`sko42-261124`, closed), rule 10's line is the cheapest by price or within 9% of it; the firing's plain sum
+  takes a line 7% dearer on the whole. [price: model]
+- **One score form takes the right line everywhere tested:** the sum of exp(5 s / smax) - 1 over a line's
+  children, the size law's own shape with the node's largest shortfall as the unit. It takes c9 at wil50's
+  four nodes, the cheapest-priced line at sko42's eight, the run's line at wil50's five depth-1 nodes, and the
+  best line at all six truth nodes of tho30 and tho40 (measured ends). No power does all four: powers 1 and 2
+  miss at wil50 and sko42, powers 3 and up miss at the truth nodes. The constant was chosen on these same 23
+  nodes (4 misses one wil50 node, 6 one truth node), so this is a fit, not a test.
 
 ## The pieces
 
@@ -42,6 +53,9 @@ lines by its own score and takes a column, c9 or c49.
 | `d2/roots.sh`, `d2/kids/roots/` | the first bound only (QPB, DNN, cut phase) of the columns' other children there |
 | `d2/final_price.py`, `d2/final_price.txt` | the three lines priced from final bounds; the firing's offset by line; the scores' choices |
 | `d2/more.sh` | the queue after the first list (first bounds, more r31 controls, a 300-iteration firing) |
+| `d2/par/d2_i300_k1.par`, `d2/iters.py`, `d2/iters.txt` | the 300-iteration firing at 21:1,45:0 against the 150-iteration one and the final bounds |
+| `s42/run.sh`, `s42/chain.sh`, `s42/par/d2.par`, `s42/runs/`, `lines_price_s42.txt` | the same firings at sko42-261124's eight heaviest depth-2 nodes, priced against that run's closed tree |
+| `truth_powers.py`, `truth_powers.txt` | the score forms at the six truth nodes of tho30 and tho40 |
 
 ## The size law, and the price of a line
 
@@ -135,6 +149,75 @@ four nodes: ln h = -0.96 + 0.0204 s, rms factor 1.82.
   0.53; c49 0.77, 0.84, 0.81. Over the four: c9 0.52, c49 0.83, the firing's own line (c9 once, c49 three
   times) **0.77**. [model]
 
+## A longer firing
+
+`d2/iters.txt`. The firing at 21:1,45:0 again with `sb.iters = 300` over r31, c9, c49 and r25 (188 children,
+278 iterations and 95 CPU s a child against 51 s; 5.0 CPU h). Firing shortfall less final shortfall, children
+open in all three readings: [m]
+
+| line | at 150 | at 300 | children |
+|---|---|---|---|
+| r31 | 49.9 | 35.6 | 42 |
+| c9 | 45.3 | 32.5 | 36 |
+| c49 | 28.9 | 21.3 | 32 |
+
+Each line moves about 30% of the way to its final bound, so the difference between the lines shrinks by the
+same 30% and no more. The plain sum still takes c49 (18.30 against c9's 19.88); the square now takes c9, as
+the 4th and 8th powers did at 150. Priced with the shortfalls as they are, c49 is 0.61 of r31 at 150, 0.69 at
+300 and 0.90 at the final bounds; c9 is 0.51, 0.52, 0.52. A child's rank within its line is already right at
+150 (rank correlation with the final shortfall 0.96 to 0.99). So iterations buy little here: the reading that
+matters comes with the cut phase or much later in the solve, and the score has to carry the difference.
+
+## sko42: rule 10's lines are already the cheap ones
+
+`lines_price_s42.txt`. The same firing (nine or so lines, 304 to 340 children, 150 iterations, c35 and c6
+added) at the eight heaviest depth-2 nodes of `sko42-261124`, which is closed: 132 CPU h under them in the run.
+A firing cost 1.7 to 2.0 CPU h (14.2 in all), 11% of the work under the nodes. The law on the run's own lines
+(170 children): ln h = -4.56 + 0.0412 s, rms factor 1.41, r2 0.92. [m; prices: model]
+
+| node | CPU h under it | the run's line | the firing's line (plain sum), price / the run's | cheapest line by price |
+|---|---|---|---|---|
+| 22:0,40:41 | 46 | c35 | c6, 0.98 | c6, 0.98 |
+| 22:0,24:41 | 19 | c35 | c6, 1.03 | c35 |
+| 22:0,10:41 | 13 | c6 | c6, 1.00 | c35, 0.96 |
+| 22:1,21:0 | 12 | c6 | c41, 1.14 | c35, 0.92 |
+| 22:7,21:0 | 11 | c35 | c41, 1.22 | c35 |
+| 22:0,28:41 | 10 | c35 | c6, 1.04 | c35 |
+| 22:7,15:0 | 10 | c35 | c41, 1.19 | c6, 0.98 |
+| 22:1,15:0 | 10 | c6 | c41, 1.17 | c35, 0.91 |
+
+Over the eight, price over the run's lines': plain sum 1.07, square 1.03, cube 0.98, 4th power 0.97, 8th 1.01;
+the cheapest line at each node 0.97. Rule 10 came to depth 2 from sko42 (`../branching_lab/ucheap`) and it is
+right there; it is at wil50 that it is not. These prices are in firing units and were not checked against final
+bounds as wil50's were.
+
+## One score form for all of it
+
+The size law says a child's subtree grows as exp(k s), so a line's work is the sum of that and the natural
+score is the same sum. With the node's largest shortfall as the unit, score = sum over children of
+exp(L s / smax) - 1 (a fathomed child adds nothing). Where each form's line lands: [truth nodes: m; the rest:
+price, firing units]
+
+| score | tho30/tho40 truth nodes: best line first, its work / the best (mean) | wil50 depth 2, four nodes: c9 taken, price / r31 | sko42 depth 2, eight nodes: price / the run's | wil50 depth 1, five nodes |
+|---|---|---|---|---|
+| plain sum | 6 of 6, 1.00 | 1 of 4, 0.57 | 1.07 | 1.00 |
+| square | 6 of 6, 1.00 | 1 of 4, 0.57 | 1.03 | 1.00 |
+| cube | 4 of 6, 1.09 | 3 of 4, 0.53 | 0.98 | 1.00 |
+| 4th power | 3 of 6, 1.23 | 4 of 4, 0.49 | 0.97 | 1.00 |
+| 8th power | 5 of 6, 1.14 | 4 of 4, 0.49 | 1.01 | 0.91 |
+| exp, L = 3 | 6 of 6, 1.00 | 2 of 4, 0.54 | 1.03 | 1.00 |
+| exp, L = 4 | 6 of 6, 1.00 | 3 of 4, 0.53 | 0.97 | 1.00 |
+| exp, L = 5 | 6 of 6, 1.00 | 4 of 4, 0.49 | 0.97 | 1.00 |
+| exp, L = 6 | 5 of 6, 1.14 | 4 of 4, 0.49 | 0.97 | 1.00 |
+
+(wil50's depth-2 prices here are in firing units, where c49 reads 0.57 to 0.64; by final bounds c49 is 0.83
+and c9 0.52, so the gap between the rows is wider than this column shows.) L = 5 is the one row without a
+miss. Three cautions. The constant was picked on these 23 nodes and the window is one wide. The wil50 and sko42
+columns are prices by an exponential law, so an exponential score agreeing with them is partly the law agreeing
+with itself; the truth nodes are the independent column, and there every form up to L = 5 ties with the plain
+sum. And the truth nodes' shortfalls are first-solve bounds while the others are a firing's. The solver has
+powers only (`sb.power`); this form would be a new setting.
+
 ## Does the pricing hold? The checks
 
 1. **Where the truth is known** (`price_check.txt`): at the tho30 and tho40 truth nodes, fit the law on one
@@ -163,8 +246,9 @@ three and within 0.83 of it at the other two (c9). The depth-1 exponent is worth
   children reach 100 units of final shortfall (459 nodes); the children that carry a line's price are 200 and
   over, and only r31's have subtrees, most still open. An end-to-end run is the measurement.
 - Final bounds for c9 and c49 at one node of the four; the other three are by model.
-- Whether a longer firing closes the gap between the lines: a firing with 300 iterations a child at 21:1,45:0
-  is running (`d2/more.sh`). The cut phase, which a firing leaves out, may be the larger part.
+- A line other than the run's solved to the end at a depth-2 node of wil50 small enough to finish here: the
+  measurement that would turn 0.52 from a price into a number.
+- The exponential score in the solver, and any node where it was not also the fit.
 - Four nodes, the heaviest (a quarter of the run's CPU so far at the time of the firings). Whether nodes 200
   to 250 short behave the same is not known.
 - What rule 9 would take at depth 2 of wil50 was not run. Rule 10 at depth 2 came to wil50 from sko42, where it

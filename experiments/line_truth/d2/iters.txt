@@ -1,0 +1,26 @@
+21:1,45:0: the firing at 150 iterations a child (412 children, 5.8 CPU h, 51 s a child) against i300 (188 children, 5.0 CPU h, 95 s a child, 278 iterations)
+line   children  open at 150  open longer  open at final   sum s at 150  longer  final   mean (150 - final)  mean (longer - final)  [children open in all three]
+r31         48         47           45            42           8072     7415    5812           49.9                 35.6   (n 42, s.d. 12.2 and 8.4)
+c9          44         44           43            36           5727     5176    3751           45.3                 32.5   (n 36, s.d. 10.5 and 8.0)
+c49         36         35           35            32           5039     4764    4041           28.9                 21.3   (n 32, s.d. 9.2 and 7.6)
+
+a line's price over r31's, the shortfalls taken as they are (ln h = a + 0.0204 s; a drops out of the ratio):
+  at 150 : c9 0.51, c49 0.61
+  longer : c9 0.52, c49 0.69
+  final  : c9 0.52, c49 0.90
+
+the scores (sum of (shortfall / largest)^P; lowest wins):
+  P = 1 at 150 : r31 30.43, c9 21.59, c49 19.00 -> c49
+  P = 1 longer : r31 28.48, c9 19.88, c49 18.30 -> c49
+  P = 1 final  : r31 23.58, c9 15.21, c49 16.39 -> c9
+  P = 2 at 150 : r31 22.36, c9 13.20, c49 12.90 -> c49
+  P = 2 longer : r31 20.08, c9 11.65, c49 12.32 -> c9
+  P = 2 final  : r31 15.07, c9 8.34, c49 10.90 -> c9
+  P = 4 at 150 : r31 13.67, c9 6.61, c49 7.86 -> c9
+  P = 4 longer : r31 11.48, c9 5.51, c49 7.43 -> c9
+  P = 4 final  : r31 7.36, c9 3.52, c49 6.54 -> c9
+  P = 8 at 150 : r31 6.35, c9 2.77, c49 4.45 -> c9
+  P = 8 longer : r31 4.85, c9 2.16, c49 4.19 -> c9
+  P = 8 final  : r31 2.47, c9 1.14, c49 3.75 -> c9
+
+rank correlation of a child's shortfall with its final one (children open at the final bound): r31: 150 0.98, longer 0.99, c9: 150 0.96, longer 0.97, c49: 150 0.99, longer 0.99

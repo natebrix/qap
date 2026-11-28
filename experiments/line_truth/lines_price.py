@@ -63,9 +63,12 @@ for node, cells in fired.items():
     for l in sorted(lines, key=lambda l: pr[l]):
         v = lines[l]; print(f"  {l:5s} {int((v > 0).sum()):5d} {v.max():8.1f} {v.sum():7.0f} {pr[l]:9.1f} {pr[l]/pr[took]:8.2f}{'   <- the run' if l == took else ''}")
     picks = []
-    for P in (1, 2, 4, 8):
+    for P in (1, 2, 3, 4, 8):
         sc = {l: ((v / smax) ** P).sum() for l, v in lines.items()}; b = min(sc, key=sc.get)
         picks.append(f"P = {P}: {b} ({pr[b]/pr[took]:.2f})"); tot[P] += pr[b]
+    for L in (2, 3, 4, 5, 6):  # the size law's own form with the node's largest shortfall as the unit: sum of exp(L s / smax) - 1
+        sc = {l: np.expm1(L * v / smax).sum() for l, v in lines.items()}; b = min(sc, key=sc.get)
+        picks.append(f"exp {L}: {b} ({pr[b]/pr[took]:.2f})"); tot['e%d' % L] += pr[b]
     b = min(pr, key=pr.get); tot['price'] += pr[b]; tot['run'] += pr[took]; tot['act'] += act
     print("  a score's line (its price / the run's line's): " + "; ".join(picks) + f"; lowest price: {b} ({pr[b]/pr[took]:.2f})")
     # the open subtrees are still growing, so k may be too small: the same ratios had k been larger (a cancels)
@@ -76,5 +79,5 @@ for node, cells in fired.items():
     for kk in KS: totk[kk][0] += float(np.exp(kk * lines[b1][lines[b1] > 0]).sum()) / float(np.exp(kk * lines[took][lines[took] > 0]).sum()); totk[kk][1] += 1
 if tot['run']:
     print(f"\nover these nodes: the run's lines price at {tot['run']:.0f} h (work under them so far {tot['act']:.0f} h); the lines of P = 1: {tot[1]/tot['run']:.2f}, "
-          f"P = 2: {tot[2]/tot['run']:.2f}, P = 4: {tot[4]/tot['run']:.2f}, P = 8: {tot[8]/tot['run']:.2f}, lowest price: {tot['price']/tot['run']:.2f} of that")
+          f"P = 2: {tot[2]/tot['run']:.2f}, P = 3: {tot[3]/tot['run']:.2f}, P = 4: {tot[4]/tot['run']:.2f}, P = 8: {tot[8]/tot['run']:.2f}, exp(L s / smax) - 1 with L = 2: {tot['e2']/tot['run']:.2f}, 3: {tot['e3']/tot['run']:.2f}, 4: {tot['e4']/tot['run']:.2f}, 5: {tot['e5']/tot['run']:.2f}, 6: {tot['e6']/tot['run']:.2f}, lowest price: {tot['price']/tot['run']:.2f} of that")
     print("the plain sum's line / the run's line, mean over these nodes, had k been otherwise: " + ", ".join(f"k = {kk:g}: {v[0]/v[1]:.2f}" for kk, v in totk.items() if v[1]))
