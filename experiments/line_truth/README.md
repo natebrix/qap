@@ -89,24 +89,26 @@ All four are under root r21 and r45; bounds 48,489 to 48,521 against the cutoff 
 
 **Children solved to the end** (`d2/kids.txt`). At 21:1,45:0, 41 children were solved from a cold start under
 the live run's recipe, one process each: the 23 of c9 and 11 of c49 the firing left 40 to 145 short, and 7 of
-r31 as a control (the run solved those too). None hit the 4 h cap; 19.2 CPU h in all. [m]
+r31 as a control (the run solved those too). None hit the 4 h cap; 19.2 CPU h in all. Then 16 more children
+of r31 at the four nodes (`d2/kids/list2.txt`, 3.9 CPU h), to firm up the control. [m]
 
 | line | children | CPU h here | the firing-unit law's price | here / law |
 |---|---|---|---|---|
 | c9 | 23 | 13.5 | 14.5 | 0.93 |
 | c49 | 11 | 2.9 | 3.1 | 0.94 |
-| r31 (control) | 7 | 2.8 | 4.5 | 0.63 |
+| r31 (control, the four nodes) | 23 | 6.7 | 10.7 | 0.63 |
 
-The columns' children cost what the law said, but r31's cost less here than in the run (x0.78: another
-machine, a cold start), so at equal firing shortfall a child of a column costs x1.38 what a child of r31 does
-(s.e. of the log 0.18). The reason is in the bounds, not the subtrees. Against a child's own final shortfall
-(its first solve to the end of the cut phase) the lines cost alike: r31 x1.04 (6 children), c9 x1.11 (13),
-c49 x0.77 (6) around one fit, ln h = -2.25 + 0.0256 s, rms factor 1.33. What differs is how far the firing's
-reading is from that final bound.
+The columns' children cost what the law said, but r31's cost less than the law (which was fitted on larger
+children of r31; a cold start here costs what the run's warm subtree did, x0.96 over the 23), so at equal
+firing shortfall a child of a column costs x1.22 what a child of r31 does (s.e. of the log 0.11; x1.29 against
+the 9 controls at this node alone). The reason is in the bounds, not the subtrees. Against a child's own final
+shortfall (its first solve to the end of the cut phase) the lines cost alike: r31 x1.04 (13 children), c9
+x1.11 (13), c49 x0.72 (6) around one fit, ln h = -2.04 + 0.0225 s, rms factor 1.35. What differs is how far
+the firing's reading is from that final bound.
 
 **First bounds of the rest** (`d2/roots.sh`). The other 45 children of c9 and c49 had their first bound alone
 solved (431 CPU s each on average, against 52 for a child in the firing); r31's final bounds are in the run's
-tree, and a cold solve's final bound is within 3 units of the run's (8 children, s.d. 0.9). Firing shortfall
+tree, and a cold solve's final shortfall is 5 units above the run's (14 children, s.d. 3). Firing shortfall
 less final shortfall, by the size of the firing shortfall (`d2/final_price.txt`): [m]
 
 | line | under 100 | 100 to 150 | 150 to 200 | 200 and over | fathom at their first bound |
@@ -162,7 +164,7 @@ three and within 0.83 of it at the other two (c9). The depth-1 exponent is worth
   over, and only r31's have subtrees, most still open. An end-to-end run is the measurement.
 - Final bounds for c9 and c49 at one node of the four; the other three are by model.
 - Whether a longer firing closes the gap between the lines: a firing with 300 iterations a child at 21:1,45:0
-  is queued (`d2/more.sh`). The cut phase, which a firing leaves out, may be the larger part.
+  is running (`d2/more.sh`). The cut phase, which a firing leaves out, may be the larger part.
 - Four nodes, the heaviest (a quarter of the run's CPU so far at the time of the firings). Whether nodes 200
   to 250 short behave the same is not known.
 - What rule 9 would take at depth 2 of wil50 was not run. Rule 10 at depth 2 came to wil50 from sko42, where it
