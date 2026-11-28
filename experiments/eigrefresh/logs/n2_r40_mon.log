@@ -1,0 +1,531 @@
+settings 106 hash 569fd4584d3c3dc7
+setting dnn.depths 1:48 par policy
+setting dnn.maxgap 1 par policy
+setting dnn.giveup 300 par policy
+setting dnn.warm 1 par policy
+setting dnn.giveup_warm 100 par policy
+setting dnn.ext 20 par policy
+setting dnn.gamma1 1.0 par policy
+setting dnn.gamma 1.0 par policy
+setting dnn.cheb 3 par policy
+setting dnn.tight_lam 2 par policy
+setting dnn.gap_ratio 0 default policy
+setting dnn.gu_zone 0 par policy
+setting dnn.momentum 0 default policy
+setting dnn.beta 0.3 par policy
+setting dnn.refresh 40 par policy
+setting dnn.warm_y 2 par policy
+setting dnn.beta_sched two,f=1.6667,t=60,w=0.25,wc=0.7,force=1 par policy
+setting dnn.dscale 0 default policy
+setting dnn.dscale0 1 default policy
+setting dnn.dscale_until 0 default policy
+setting dnn.cross 2 par policy
+setting dnn.cross_first 5 par policy
+setting dnn.lazycert 1 par policy
+setting dnn.amx 1 par policy
+setting ship.bits 32 par policy
+setting cut.zone 0.012 par policy
+setting cut.maxdepth 1073741824 default policy
+setting cut.side 1 par policy
+setting cut.grid 5:10 par policy
+setting cut.regions "" default policy
+setting cut.regions.hash "" default policy
+setting cut.rounds 12 par policy
+setting cut.iters 200 par policy
+setting cut.k 1000 default policy
+setting cut.k5 0 default policy
+setting cut.k7 0 default policy
+setting cut.sub7 1000 default policy
+setting cut.kbox "" default policy
+setting cut.delta 50 default policy
+setting cut.stall 3 default policy
+setting cut.pgate "" default policy
+setting cut.nocap 1 default policy
+setting cut.freeze 1000 par policy
+setting cut.warmy 1 par policy
+setting cut.damp1 0.3 par policy
+setting cut.equip "" default policy
+setting cut.cp 100:1000 par policy
+setting cut.giveup "" default policy
+setting cut.giveup_depth 0 default policy
+setting cut.cp_iters 0 default policy
+setting cut.handover 32:0:25 par policy
+setting cut.cp_sweeps 3:1 par policy
+setting cut.cp_extrap 100:1:30:2 par policy
+setting cut.cp_wc_gap 150 par policy
+setting cut.cp_wc_deficit 0 default policy
+setting cut.cp_lazycert 0 default policy
+setting cut.xbar 0 default policy
+setting pool.on 1 par policy
+setting dnn.retry 1 par policy
+setting pool.cp 0 default policy
+setting branch.weighted 1 default policy
+setting branch.weight 0.5 default policy
+setting branch.xbar_lines 2 par policy
+setting branch.la_exp 32 par policy
+setting sb.depths "" default policy
+setting sb.k 4 default policy
+setting sb.all -1 default policy
+setting sb.iters 150 default policy
+setting sb.power 0:8,1:1 default policy
+setting sb.early 0 default policy
+setting sb.reuse 0 default policy
+setting sb.gap "" default policy
+setting fw.patience 0 default policy
+setting est.xbar 0 default policy
+setting est.xbar_mix 0.1 default policy
+setting par.hash "" default policy
+setting DNN_R32 0 default experiment
+setting DNN_FUSE 0 default experiment
+setting DNN_ADMM_WARM_BETA "" default experiment
+setting DNN_ADMM_WARM_DAMP "" default experiment
+setting QAP_EST_SEED "" default run
+setting QAP_EST_SURV "" default run
+setting QAP_EST_SAMPLE 1 default run
+setting QAP_EST_ALLOC auto default run
+setting QAP_EST_SAMPLE_W unif default run
+setting QAP_EST_BUDGET 0 default run
+setting QAP_EST_MIN_DIVES 1 default run
+setting QAP_EST_SAMPLE_DEPTHS "" default run
+setting QAP_EST_WARM_KEEP 8 default run
+setting QAP_EST_SPILL_MB 1000 default run
+setting QAP_EST_DIVES "" default run
+setting QAP_EST_DNN_TRACE 0 default run
+setting QAP_SB_PROGRESS "" default run
+setting QAP_DNN_WARM_DIR "" default run
+setting QAP_ALLOW_UNKNOWN 0 default run
+setting par.file "" default run
+setting QAP_DNN_TRACE "" default diagnostic
+setting QAP_DNN_TRACE_HIST 0 default diagnostic
+setting QAP_NODE_TRACE "" default diagnostic
+setting QAP_SB_LINES "" default experiment
+setting QAP_SB_TRACE "" default diagnostic
+setting QAP_DNN_POOL_CHECK 0 default diagnostic
+setting QAP_EST_HIST dive_history_nug25_2.txt default diagnostic
+setting QAP_EST_CHILD_DNN 0 default run
+setting QAP_EST_CHILD_QPB 0 default diagnostic
+setting QAP_XBAR_DEBUG 0 default diagnostic
+objective values are even integers: fathoming tolerance 1.95
+instance ../qaplib/wil50.dat n=50 lapack=OpenBLAS (prefix 'scipy_')
+node 0 fixed=3 m=47 shift=204.000000 cutoff=48814.050000
+admm cross 2 warm_damp 1:0
+bsched kind 1 beta 7.83349 (base 4.7) f 1.6667 t 60 f2 1 force 1 c 1 every 40 max 4 freeze 200 nodes 0 w 0.25
+eigmon_step 2 since 1 kb 105 nneg 35 cheap_res 2.8940e-03 dW 7.1354e-02 theta -1.2724e-03 2.2137e-03 lam_hi 6.0663e-01
+eigmon_step 3 since 2 kb 105 nneg 0 cheap_res 6.9571e-03 dW 1.5454e-01 theta 2.4228e-04 2.7080e-03 lam_hi 5.5245e-01
+eigmon_step 4 since 3 kb 105 nneg 1 cheap_res 1.1744e-02 dW 2.8673e-01 theta -1.3109e-03 7.4220e-03 lam_hi 7.7904e-01
+eigmon_step 5 since 4 kb 105 nneg 2 cheap_res 3.4419e-02 dW 3.5983e-01 theta -1.1127e-02 1.0746e-02 lam_hi 9.0810e-01
+eigmon s step 5 since 4 kb 105 nneg 2 true_nneg 130 | err 6.4364e-02 rel 9.787e-01 (diag- 6.344e-02 diag+ 3.017e-04 off 1.084e-02) miss 5.922e-02 miss_outside_block 5.904e-02 n_outside 130 | true_res 3.4419e-02 res_neg 2.7621e-02 cheap_res 3.4419e-02 dW 3.5983e-01 | |N-| 6.5767e-02 lam -5.9940e-02 8.2499e-01 near0 109 1959 2116
+eigmon_step 6 since 5 kb 105 nneg 13 cheap_res 5.6162e-02 dW 4.8754e-01 theta -1.5539e-02 1.5735e-02 lam_hi 1.0774e+00
+eigmon_step 7 since 6 kb 105 nneg 16 cheap_res 7.6106e-02 dW 5.5320e-01 theta -1.8390e-02 1.8452e-02 lam_hi 1.3296e+00
+eigmon_step 8 since 7 kb 105 nneg 14 cheap_res 9.2643e-02 dW 5.6126e-01 theta -2.4501e-02 1.9544e-02 lam_hi 1.4082e+00
+eigmon_step 9 since 8 kb 105 nneg 14 cheap_res 1.0071e-01 dW 5.7459e-01 theta -3.5920e-02 2.1607e-02 lam_hi 1.2761e+00
+eigmon_step 10 since 9 kb 105 nneg 13 cheap_res 9.8290e-02 dW 5.6898e-01 theta -4.3625e-02 2.2052e-02 lam_hi 1.1925e+00
+eigmon s step 10 since 9 kb 105 nneg 13 true_nneg 224 | err 1.3916e-01 rel 8.674e-01 (diag- 1.288e-01 diag+ 5.277e-04 off 5.274e-02) miss 1.347e-01 miss_outside_block 1.315e-01 n_outside 220 | true_res 9.8290e-02 res_neg 5.1250e-02 cheap_res 9.8290e-02 dW 5.6898e-01 | |N-| 1.6043e-01 lam -4.8301e-02 1.0832e+00 near0 74 921 2116
+bsched it 10 beta 7.83349 pres/(beta dY) 0.1773 rhat 0.5072 shat 0.01227 rhat/shat 41.33 |Y| 1.484 |VRV| 1.292 |Z| 111.7
+it    10 lb 20420.1049 (cert 20420.1049, margin 4.60e-06) primal 4215.8775 pres 7.53e-01 dY 5.42e-01 npos 2104 cpu 5.30
+eigmon_step 11 since 10 kb 105 nneg 14 cheap_res 9.8365e-02 dW 5.6877e-01 theta -4.5316e-02 2.2212e-02 lam_hi 1.3066e+00
+eigmon_step 12 since 11 kb 105 nneg 21 cheap_res 1.0959e-01 dW 5.3034e-01 theta -6.1871e-02 2.0032e-02 lam_hi 1.4029e+00
+eigmon_step 13 since 12 kb 105 nneg 30 cheap_res 1.1932e-01 dW 5.0974e-01 theta -9.4507e-02 1.8505e-02 lam_hi 1.3431e+00
+eigmon_step 14 since 13 kb 105 nneg 35 cheap_res 1.2133e-01 dW 5.0348e-01 theta -1.1915e-01 1.6850e-02 lam_hi 1.2817e+00
+eigmon_step 15 since 14 kb 105 nneg 39 cheap_res 1.1621e-01 dW 5.0281e-01 theta -1.3522e-01 1.5469e-02 lam_hi 1.3397e+00
+eigmon s step 15 since 14 kb 105 nneg 39 true_nneg 469 | err 2.2140e-01 rel 5.824e-01 (diag- 2.044e-01 diag+ 1.326e-03 off 8.509e-02) miss 2.128e-01 miss_outside_block 2.093e-01 n_outside 449 | true_res 1.1621e-01 res_neg 7.8049e-02 cheap_res 1.1621e-01 dW 5.0281e-01 | |N-| 3.8017e-01 lam -1.3564e-01 1.2169e+00 near0 111 1137 2114
+eigmon_step 16 since 15 kb 105 nneg 48 cheap_res 1.2159e-01 dW 4.9091e-01 theta -1.5862e-01 1.3846e-02 lam_hi 1.3903e+00
+eigmon_step 17 since 16 kb 105 nneg 58 cheap_res 1.2974e-01 dW 4.9344e-01 theta -1.9119e-01 1.2614e-02 lam_hi 1.3631e+00
+eigmon_step 18 since 17 kb 210 nneg 83 cheap_res 2.0763e-01 dW 5.0024e-01 theta -2.2244e-01 1.3744e-02 lam_hi 1.3653e+00
+eigmon_step 19 since 18 kb 188 nneg 98 cheap_res 1.7858e-01 dW 5.1281e-01 theta -2.5035e-01 1.0289e-02 lam_hi 1.4231e+00
+eigmon_step 20 since 19 kb 188 nneg 113 cheap_res 1.7432e-01 dW 5.2220e-01 theta -2.7765e-01 9.8908e-03 lam_hi 1.4485e+00
+eigmon s step 20 since 19 kb 188 nneg 113 true_nneg 487 | err 2.5066e-01 rel 3.057e-01 (diag- 2.144e-01 diag+ 4.343e-03 off 1.298e-01) miss 2.287e-01 miss_outside_block 2.221e-01 n_outside 428 | true_res 1.7432e-01 res_neg 1.3660e-01 cheap_res 1.7432e-01 dW 5.2220e-01 | |N-| 8.1996e-01 lam -2.7769e-01 1.3157e+00 near0 95 931 2107
+bsched it 20 beta 7.83349 pres/(beta dY) 0.2046 rhat 0.3753 shat 0.009367 rhat/shat 40.06 |Y| 1.767 |VRV| 1.641 |Z| 203
+it    20 lb 28385.7410 (cert 28385.7410, margin 0.00e+00, lazy) primal 7440.2888 pres 6.63e-01 dY 4.14e-01 npos 2004 cpu 9.72
+eigmon_step 21 since 20 kb 188 nneg 121 cheap_res 1.7522e-01 dW 5.3303e-01 theta -3.0860e-01 1.0293e-02 lam_hi 1.4407e+00
+eigmon_step 22 since 21 kb 188 nneg 125 cheap_res 1.7341e-01 dW 5.3728e-01 theta -3.3955e-01 1.0113e-02 lam_hi 1.4718e+00
+eigmon_step 23 since 22 kb 188 nneg 128 cheap_res 1.7188e-01 dW 5.3728e-01 theta -3.6681e-01 1.0109e-02 lam_hi 1.5291e+00
+eigmon_step 24 since 23 kb 188 nneg 137 cheap_res 1.7320e-01 dW 5.3920e-01 theta -3.9441e-01 9.7094e-03 lam_hi 1.5542e+00
+eigmon_step 25 since 24 kb 293 nneg 153 cheap_res 2.6913e-01 dW 5.4371e-01 theta -4.2608e-01 2.5881e-02 lam_hi 1.5610e+00
+eigmon s step 25 since 24 kb 293 nneg 153 true_nneg 419 | err 2.2834e-01 rel 1.810e-01 (diag- 1.782e-01 diag+ 5.479e-03 off 1.427e-01) miss 2.016e-01 miss_outside_block 1.917e-01 n_outside 302 | true_res 2.6913e-01 res_neg 1.5200e-01 cheap_res 2.6913e-01 dW 5.4371e-01 | |N-| 1.2618e+00 lam -4.2609e-01 1.4178e+00 near0 71 680 2097
+eigmon_step 26 since 25 kb 258 nneg 163 cheap_res 2.1655e-01 dW 5.5762e-01 theta -4.5918e-01 1.4183e-02 lam_hi 1.5825e+00
+eigmon_step 27 since 26 kb 258 nneg 183 cheap_res 2.0530e-01 dW 5.6250e-01 theta -4.9277e-01 1.0941e-02 lam_hi 1.6055e+00
+eigmon_step 28 since 27 kb 258 nneg 202 cheap_res 2.0193e-01 dW 5.7334e-01 theta -5.2941e-01 9.7999e-03 lam_hi 1.6195e+00
+eigmon_step 29 since 28 kb 258 nneg 218 cheap_res 1.9670e-01 dW 5.8136e-01 theta -5.6874e-01 7.2283e-03 lam_hi 1.6368e+00
+eigmon_step 30 since 29 kb 363 nneg 234 cheap_res 2.9283e-01 dW 5.8824e-01 theta -6.1011e-01 2.4636e-02 lam_hi 1.6589e+00
+eigmon s step 30 since 29 kb 363 nneg 234 true_nneg 533 | err 2.7050e-01 rel 1.412e-01 (diag- 2.024e-01 diag+ 8.396e-03 off 1.792e-01) miss 2.368e-01 miss_outside_block 2.269e-01 n_outside 355 | true_res 2.9283e-01 res_neg 1.8327e-01 cheap_res 2.9283e-01 dW 5.8824e-01 | |N-| 1.9153e+00 lam -6.1011e-01 1.5068e+00 near0 73 706 2083
+bsched it 30 beta 7.83349 pres/(beta dY) 0.1786 rhat 0.2674 shat 0.009385 rhat/shat 28.49 |Y| 2.168 |VRV| 2.094 |Z| 280.4
+it    30 lb 36056.7663 (cert 36056.7663, margin 0.00e+00, lazy) primal 13986.8618 pres 5.80e-01 dY 4.14e-01 npos 1883 cpu 14.55
+eigmon_step 31 since 30 kb 339 nneg 243 cheap_res 2.4731e-01 dW 5.9760e-01 theta -6.5234e-01 1.4856e-02 lam_hi 1.6807e+00
+eigmon_step 32 since 31 kb 339 nneg 260 cheap_res 2.3559e-01 dW 5.9492e-01 theta -6.9558e-01 1.1215e-02 lam_hi 1.7076e+00
+eigmon_step 33 since 32 kb 339 nneg 269 cheap_res 2.2845e-01 dW 5.9438e-01 theta -7.3972e-01 1.0693e-02 lam_hi 1.7429e+00
+eigmon_step 34 since 33 kb 339 nneg 280 cheap_res 2.1988e-01 dW 5.9085e-01 theta -7.8392e-01 9.7916e-03 lam_hi 1.7739e+00
+eigmon_step 35 since 34 kb 339 nneg 283 cheap_res 2.1451e-01 dW 5.8530e-01 theta -8.2762e-01 9.4378e-03 lam_hi 1.7960e+00
+eigmon s step 35 since 34 kb 339 nneg 283 true_nneg 513 | err 2.5470e-01 rel 9.315e-02 (diag- 1.779e-01 diag+ 1.068e-02 off 1.820e-01) miss 2.169e-01 miss_outside_block 2.117e-01 n_outside 277 | true_res 2.1451e-01 res_neg 1.8872e-01 cheap_res 2.1451e-01 dW 5.8530e-01 | |N-| 2.7343e+00 lam -8.2762e-01 1.6313e+00 near0 64 619 2071
+eigmon_step 36 since 35 kb 339 nneg 291 cheap_res 2.0821e-01 dW 5.7747e-01 theta -8.7114e-01 8.1362e-03 lam_hi 1.8201e+00
+eigmon_step 37 since 36 kb 444 nneg 303 cheap_res 3.2821e-01 dW 5.7085e-01 theta -9.1610e-01 3.3121e-02 lam_hi 1.8462e+00
+eigmon_step 38 since 37 kb 408 nneg 310 cheap_res 2.5358e-01 dW 5.7314e-01 theta -9.6320e-01 1.7148e-02 lam_hi 1.8635e+00
+eigmon_step 39 since 38 kb 408 nneg 327 cheap_res 2.3468e-01 dW 5.6619e-01 theta -1.0125e+00 1.3106e-02 lam_hi 1.8759e+00
+eigmon_step 40 since 39 kb 408 nneg 339 cheap_res 2.2384e-01 dW 5.6431e-01 theta -1.0638e+00 1.1339e-02 lam_hi 1.8941e+00
+eigmon s step 40 since 39 kb 408 nneg 339 true_nneg 538 | err 2.4594e-01 rel 6.727e-02 (diag- 1.642e-01 diag+ 1.186e-02 off 1.827e-01) miss 2.062e-01 miss_outside_block 2.004e-01 n_outside 233 | true_res 2.2384e-01 res_neg 1.9372e-01 cheap_res 2.2384e-01 dW 5.6431e-01 | |N-| 3.6560e+00 lam -1.0638e+00 1.7203e+00 near0 64 609 2059
+bsched it 40 beta 7.83349 pres/(beta dY) 0.1612 rhat 0.1805 shat 0.008416 rhat/shat 21.45 |Y| 2.6 |VRV| 2.565 |Z| 337.9
+it    40 lb 41713.2026 (cert 41713.2026, margin 0.00e+00, lazy) primal 23170.7206 pres 4.69e-01 dY 3.72e-01 npos 1778 cpu 19.64
+eigmon_step 41 since 40 kb 408 nneg 351 cheap_res 2.1354e-01 dW 5.5880e-01 theta -1.1171e+00 9.9130e-03 lam_hi 1.9110e+00
+eigmon_step 43 since 1 kb 659 nneg 449 cheap_res 1.5305e-01 dW 6.6744e-01 theta -1.2241e+00 1.7540e-02 lam_hi 1.9014e+00
+eigmon_step 44 since 2 kb 554 nneg 421 cheap_res 1.6461e-01 dW 6.2120e-01 theta -1.2804e+00 1.1203e-02 lam_hi 1.9189e+00
+eigmon_step 45 since 3 kb 526 nneg 489 cheap_res 1.6503e-01 dW 6.0854e-01 theta -1.3477e+00 4.3172e-03 lam_hi 2.0457e+00
+eigmon s step 45 since 3 kb 526 nneg 489 true_nneg 574 | err 1.4089e-01 rel 3.035e-02 (diag- 6.704e-02 diag+ 9.911e-03 off 1.235e-01) miss 1.055e-01 miss_outside_block 1.039e-01 n_outside 54 | true_res 1.6502e-01 res_neg 1.5668e-01 cheap_res 1.6503e-01 dW 6.0854e-01 | |N-| 4.6420e+00 lam -1.3477e+00 1.8580e+00 near0 64 649 2052
+eigmon_step 46 since 4 kb 631 nneg 453 cheap_res 3.3153e-01 dW 5.6552e-01 theta -1.4144e+00 4.6333e-02 lam_hi 2.0786e+00
+eigmon_step 47 since 5 kb 558 nneg 457 cheap_res 2.1416e-01 dW 5.5932e-01 theta -1.4832e+00 1.7900e-02 lam_hi 1.9851e+00
+eigmon_step 48 since 6 kb 558 nneg 457 cheap_res 2.0108e-01 dW 5.2580e-01 theta -1.5488e+00 1.4176e-02 lam_hi 1.9877e+00
+eigmon_step 49 since 7 kb 558 nneg 448 cheap_res 1.9637e-01 dW 5.0138e-01 theta -1.6084e+00 1.3571e-02 lam_hi 2.0604e+00
+eigmon_step 50 since 8 kb 553 nneg 475 cheap_res 1.9204e-01 dW 4.9552e-01 theta -1.6742e+00 9.5775e-03 lam_hi 2.0810e+00
+eigmon s step 50 since 8 kb 553 nneg 475 true_nneg 592 | err 1.7853e-01 rel 3.133e-02 (diag- 1.013e-01 diag+ 1.194e-02 off 1.465e-01) miss 1.407e-01 miss_outside_block 1.369e-01 n_outside 54 | true_res 1.9204e-01 res_neg 1.7000e-01 cheap_res 1.9204e-01 dW 4.9552e-01 | |N-| 5.6982e+00 lam -1.6742e+00 1.8902e+00 near0 70 671 2042
+bsched it 50 beta 7.83349 pres/(beta dY) 0.148 rhat 0.1314 shat 0.006504 rhat/shat 20.21 |Y| 2.762 |VRV| 2.741 |Z| 377.1
+it    50 lb 45146.6353 (cert 45146.6353, margin 0.00e+00, lazy) primal 32324.9760 pres 3.63e-01 dY 3.13e-01 npos 1642 cpu 26.09
+split it 50 arrow share of pres^2 0.099 of dY^2 0.308
+eigmon_step 51 since 9 kb 553 nneg 480 cheap_res 1.8887e-01 dW 4.9901e-01 theta -1.7433e+00 9.9773e-03 lam_hi 2.0827e+00
+eigmon_step 52 since 10 kb 553 nneg 468 cheap_res 1.8743e-01 dW 4.7825e-01 theta -1.8062e+00 1.0503e-02 lam_hi 2.0954e+00
+eigmon_step 53 since 11 kb 553 nneg 470 cheap_res 1.8518e-01 dW 4.6019e-01 theta -1.8674e+00 9.5551e-03 lam_hi 2.1165e+00
+eigmon_step 54 since 12 kb 553 nneg 482 cheap_res 1.8223e-01 dW 4.5387e-01 theta -1.9298e+00 9.3264e-03 lam_hi 2.1485e+00
+eigmon_step 55 since 13 kb 553 nneg 479 cheap_res 1.8091e-01 dW 4.4390e-01 theta -1.9903e+00 9.0898e-03 lam_hi 2.1668e+00
+eigmon s step 55 since 13 kb 553 nneg 479 true_nneg 594 | err 1.7677e-01 rel 2.636e-02 (diag- 9.938e-02 diag+ 1.200e-02 off 1.457e-01) miss 1.402e-01 miss_outside_block 1.368e-01 n_outside 65 | true_res 1.8091e-01 res_neg 1.6205e-01 cheap_res 1.8091e-01 dW 4.4390e-01 | |N-| 6.7070e+00 lam -1.9903e+00 1.9682e+00 near0 75 692 2038
+eigmon_step 56 since 14 kb 553 nneg 484 cheap_res 1.7919e-01 dW 4.3373e-01 theta -2.0490e+00 8.5974e-03 lam_hi 2.1712e+00
+eigmon_step 57 since 15 kb 553 nneg 486 cheap_res 1.7617e-01 dW 4.2375e-01 theta -2.1062e+00 8.3753e-03 lam_hi 2.1878e+00
+eigmon_step 58 since 16 kb 553 nneg 489 cheap_res 1.7439e-01 dW 4.1346e-01 theta -2.1611e+00 8.2127e-03 lam_hi 2.2114e+00
+eigmon_step 59 since 17 kb 553 nneg 494 cheap_res 1.7259e-01 dW 4.0556e-01 theta -2.2149e+00 7.7686e-03 lam_hi 2.2289e+00
+bsched it 60 beta 7.83349 -> 4.7 (factor 1 of base)
+bsched it 60 beta 4.7 pres/(beta dY) 0.1847 rhat 0.1258 shat 0.004928 rhat/shat 25.53 |Y| 2.895 |VRV| 2.887 |Z| 400.1
+it    60 lb 46834.7961 (cert 46834.7961, margin 0.00e+00, lazy) primal 38138.0835 pres 3.64e-01 dY 4.20e-01 npos 1475 cpu 31.10
+eigmon_step 61 since 1 kb 747 nneg 571 cheap_res 1.4857e-01 dW 6.0491e-01 theta -3.8073e+00 1.3400e-02 lam_hi 2.2631e+00
+eigmon_step 62 since 2 kb 676 nneg 571 cheap_res 1.4018e-01 dW 5.5243e-01 theta -3.8548e+00 7.1551e-03 lam_hi 2.2928e+00
+eigmon_step 63 since 3 kb 676 nneg 602 cheap_res 1.5381e-01 dW 5.2127e-01 theta -3.9041e+00 6.5375e-03 lam_hi 2.3660e+00
+eigmon_step 64 since 4 kb 676 nneg 573 cheap_res 1.5148e-01 dW 4.8107e-01 theta -3.9494e+00 8.8660e-03 lam_hi 2.3860e+00
+eigmon_step 65 since 5 kb 676 nneg 587 cheap_res 1.5194e-01 dW 4.6115e-01 theta -3.9936e+00 6.8474e-03 lam_hi 2.3668e+00
+eigmon s step 65 since 5 kb 676 nneg 587 true_nneg 679 | err 1.2357e-01 rel 9.223e-03 (diag- 6.037e-02 diag+ 8.110e-03 off 1.075e-01) miss 9.285e-02 miss_outside_block 9.038e-02 n_outside 18 | true_res 1.5194e-01 res_neg 1.3475e-01 cheap_res 1.5194e-01 dW 4.6115e-01 | |N-| 1.3398e+01 lam -3.9936e+00 2.1510e+00 near0 187 1245 2040
+eigmon_step 66 since 6 kb 676 nneg 576 cheap_res 1.4566e-01 dW 4.3670e-01 theta -4.0352e+00 9.1042e-03 lam_hi 2.3928e+00
+eigmon_step 67 since 7 kb 676 nneg 573 cheap_res 1.4345e-01 dW 4.1427e-01 theta -4.0738e+00 7.9364e-03 lam_hi 2.4328e+00
+eigmon_step 68 since 8 kb 676 nneg 587 cheap_res 1.4014e-01 dW 4.0330e-01 theta -4.1132e+00 7.9831e-03 lam_hi 2.4572e+00
+eigmon_step 69 since 9 kb 676 nneg 585 cheap_res 1.3798e-01 dW 3.9223e-01 theta -4.1517e+00 7.7152e-03 lam_hi 2.4749e+00
+eigmon_step 70 since 10 kb 676 nneg 579 cheap_res 1.3586e-01 dW 3.7622e-01 theta -4.1877e+00 8.4273e-03 lam_hi 2.4903e+00
+eigmon s step 70 since 10 kb 676 nneg 579 true_nneg 673 | err 1.1537e-01 rel 8.183e-03 (diag- 5.858e-02 diag+ 7.103e-03 off 9.913e-02) miss 8.933e-02 miss_outside_block 8.665e-02 n_outside 32 | true_res 1.3594e-01 res_neg 1.1640e-01 cheap_res 1.3586e-01 dW 3.7622e-01 | |N-| 1.4098e+01 lam -4.1877e+00 2.2624e+00 near0 204 1306 2040
+bsched it 70 beta 4.7 pres/(beta dY) 0.2144 rhat 0.07466 shat 0.002664 rhat/shat 28.03 |Y| 3.125 |VRV| 3.114 |Z| 408.6
+it    70 lb 47648.1661 (cert 47648.1661, margin 0.00e+00, lazy) primal 42431.1864 pres 2.33e-01 dY 2.32e-01 npos 1538 cpu 38.08
+eigmon_step 71 since 11 kb 676 nneg 586 cheap_res 1.3292e-01 dW 3.6470e-01 theta -4.2224e+00 7.9910e-03 lam_hi 2.5118e+00
+eigmon_step 72 since 12 kb 676 nneg 584 cheap_res 1.3148e-01 dW 3.5541e-01 theta -4.2563e+00 8.2241e-03 lam_hi 2.5358e+00
+eigmon_step 73 since 13 kb 676 nneg 589 cheap_res 1.2933e-01 dW 3.4616e-01 theta -4.2891e+00 7.6066e-03 lam_hi 2.5528e+00
+eigmon_step 74 since 14 kb 676 nneg 589 cheap_res 1.2831e-01 dW 3.3802e-01 theta -4.3209e+00 7.8613e-03 lam_hi 2.5686e+00
+eigmon_step 75 since 15 kb 676 nneg 590 cheap_res 1.2622e-01 dW 3.2996e-01 theta -4.3517e+00 7.2995e-03 lam_hi 2.5880e+00
+eigmon s step 75 since 15 kb 676 nneg 590 true_nneg 689 | err 1.1281e-01 rel 7.667e-03 (diag- 5.849e-02 diag+ 6.876e-03 off 9.622e-02) miss 8.847e-02 miss_outside_block 8.596e-02 n_outside 58 | true_res 1.2613e-01 res_neg 1.0957e-01 cheap_res 1.2622e-01 dW 3.2996e-01 | |N-| 1.4713e+01 lam -4.3517e+00 2.3510e+00 near0 228 1364 2041
+eigmon_step 76 since 16 kb 676 nneg 590 cheap_res 1.2538e-01 dW 3.2249e-01 theta -4.3815e+00 7.4408e-03 lam_hi 2.6083e+00
+eigmon_step 77 since 17 kb 676 nneg 593 cheap_res 1.2352e-01 dW 3.1599e-01 theta -4.4104e+00 6.9031e-03 lam_hi 2.6282e+00
+eigmon_step 78 since 18 kb 676 nneg 593 cheap_res 1.2288e-01 dW 3.0955e-01 theta -4.4387e+00 7.0853e-03 lam_hi 2.6481e+00
+eigmon_step 79 since 19 kb 676 nneg 593 cheap_res 1.2111e-01 dW 3.0300e-01 theta -4.4659e+00 6.9222e-03 lam_hi 2.6688e+00
+eigmon_step 80 since 20 kb 676 nneg 593 cheap_res 1.2020e-01 dW 2.9690e-01 theta -4.4922e+00 6.9647e-03 lam_hi 2.6906e+00
+eigmon s step 80 since 20 kb 676 nneg 593 true_nneg 702 | err 1.1011e-01 rel 7.219e-03 (diag- 5.790e-02 diag+ 6.358e-03 off 9.344e-02) miss 8.694e-02 miss_outside_block 8.464e-02 n_outside 67 | true_res 1.2029e-01 res_neg 1.0463e-01 cheap_res 1.2020e-01 dW 2.9690e-01 | |N-| 1.5253e+01 lam -4.4922e+00 2.4441e+00 near0 255 1411 2042
+bsched it 80 beta 4.7 pres/(beta dY) 0.1942 rhat 0.05708 shat 0.002335 rhat/shat 24.44 |Y| 3.291 |VRV| 3.28 |Z| 414.2
+it    80 lb 47972.8471 (cert 47972.8471, margin 0.00e+00, lazy) primal 44538.3239 pres 1.88e-01 dY 2.06e-01 npos 1524 cpu 44.38
+eigmon_step 81 since 21 kb 676 nneg 593 cheap_res 1.1860e-01 dW 2.9106e-01 theta -4.5177e+00 6.7876e-03 lam_hi 2.7122e+00
+eigmon_step 82 since 22 kb 676 nneg 593 cheap_res 1.1748e-01 dW 2.8550e-01 theta -4.5423e+00 6.8000e-03 lam_hi 2.7331e+00
+eigmon_step 83 since 23 kb 676 nneg 594 cheap_res 1.1553e-01 dW 2.8006e-01 theta -4.5660e+00 6.5444e-03 lam_hi 2.7540e+00
+eigmon_step 84 since 24 kb 676 nneg 593 cheap_res 1.1444e-01 dW 2.7480e-01 theta -4.5888e+00 6.5030e-03 lam_hi 2.7750e+00
+eigmon_step 85 since 25 kb 676 nneg 594 cheap_res 1.1274e-01 dW 2.6983e-01 theta -4.6108e+00 6.1628e-03 lam_hi 2.7959e+00
+eigmon s step 85 since 25 kb 676 nneg 594 true_nneg 708 | err 1.0426e-01 rel 6.632e-03 (diag- 5.480e-02 diag+ 5.769e-03 off 8.851e-02) miss 8.282e-02 miss_outside_block 8.059e-02 n_outside 77 | true_res 1.1267e-01 res_neg 9.7815e-02 cheap_res 1.1274e-01 dW 2.6983e-01 | |N-| 1.5720e+01 lam -4.6108e+00 2.5397e+00 near0 284 1443 2042
+eigmon_step 86 since 26 kb 676 nneg 594 cheap_res 1.1143e-01 dW 2.6516e-01 theta -4.6322e+00 6.0600e-03 lam_hi 2.8168e+00
+eigmon_step 87 since 27 kb 676 nneg 595 cheap_res 1.0984e-01 dW 2.6061e-01 theta -4.6529e+00 5.8407e-03 lam_hi 2.8374e+00
+eigmon_step 88 since 28 kb 676 nneg 594 cheap_res 1.0869e-01 dW 2.5620e-01 theta -4.6729e+00 5.8984e-03 lam_hi 2.8580e+00
+eigmon_step 89 since 29 kb 676 nneg 596 cheap_res 1.0717e-01 dW 2.5189e-01 theta -4.6923e+00 5.6906e-03 lam_hi 2.8786e+00
+eigmon_step 90 since 30 kb 676 nneg 595 cheap_res 1.0591e-01 dW 2.4776e-01 theta -4.7111e+00 5.7929e-03 lam_hi 2.8990e+00
+eigmon s step 90 since 30 kb 676 nneg 595 true_nneg 716 | err 9.8429e-02 rel 6.105e-03 (diag- 5.179e-02 diag+ 5.220e-03 off 8.354e-02) miss 7.825e-02 miss_outside_block 7.620e-02 n_outside 98 | true_res 1.0592e-01 res_neg 9.1755e-02 cheap_res 1.0591e-01 dW 2.4776e-01 | |N-| 1.6123e+01 lam -4.7111e+00 2.6334e+00 near0 314 1475 2042
+bsched it 90 beta 4.7 pres/(beta dY) 0.1767 rhat 0.0458 shat 0.002161 rhat/shat 21.19 |Y| 3.485 |VRV| 3.475 |Z| 417.8
+it    90 lb 48154.7521 (cert 48154.7521, margin 0.00e+00, lazy) primal 45956.9994 pres 1.60e-01 dY 1.92e-01 npos 1522 cpu 50.71
+eigmon_step 91 since 31 kb 676 nneg 596 cheap_res 1.0435e-01 dW 2.4372e-01 theta -4.7294e+00 5.5792e-03 lam_hi 2.9193e+00
+eigmon_step 92 since 32 kb 676 nneg 596 cheap_res 1.0314e-01 dW 2.3979e-01 theta -4.7470e+00 5.7534e-03 lam_hi 2.9394e+00
+eigmon_step 93 since 33 kb 676 nneg 596 cheap_res 1.0169e-01 dW 2.3599e-01 theta -4.7641e+00 5.4408e-03 lam_hi 2.9593e+00
+eigmon_step 94 since 34 kb 676 nneg 595 cheap_res 1.0030e-01 dW 2.3231e-01 theta -4.7807e+00 5.5461e-03 lam_hi 2.9790e+00
+eigmon_step 95 since 35 kb 676 nneg 595 cheap_res 9.8818e-02 dW 2.2875e-01 theta -4.7967e+00 5.3652e-03 lam_hi 2.9987e+00
+eigmon s step 95 since 35 kb 676 nneg 595 true_nneg 721 | err 9.2552e-02 rel 5.619e-03 (diag- 4.868e-02 diag+ 4.656e-03 off 7.858e-02) miss 7.422e-02 miss_outside_block 7.229e-02 n_outside 102 | true_res 9.8878e-02 res_neg 8.5304e-02 cheap_res 9.8818e-02 dW 2.2875e-01 | |N-| 1.6471e+01 lam -4.7967e+00 2.7238e+00 near0 350 1499 2042
+eigmon_step 96 since 36 kb 676 nneg 594 cheap_res 9.7614e-02 dW 2.2534e-01 theta -4.8122e+00 5.3801e-03 lam_hi 3.0181e+00
+eigmon_step 97 since 37 kb 676 nneg 594 cheap_res 9.6274e-02 dW 2.2200e-01 theta -4.8272e+00 5.3525e-03 lam_hi 3.0372e+00
+eigmon_step 98 since 38 kb 676 nneg 594 cheap_res 9.4793e-02 dW 2.1881e-01 theta -4.8417e+00 5.2396e-03 lam_hi 3.0561e+00
+eigmon_step 99 since 39 kb 676 nneg 594 cheap_res 9.3649e-02 dW 2.1572e-01 theta -4.8557e+00 5.1981e-03 lam_hi 3.0746e+00
+eigmon_step 100 since 40 kb 676 nneg 595 cheap_res 9.2358e-02 dW 2.1275e-01 theta -4.8694e+00 5.0935e-03 lam_hi 3.0930e+00
+eigmon s step 100 since 40 kb 676 nneg 595 true_nneg 726 | err 8.6523e-02 rel 5.159e-03 (diag- 4.538e-02 diag+ 4.184e-03 off 7.355e-02) miss 6.967e-02 miss_outside_block 6.788e-02 n_outside 113 | true_res 9.2326e-02 res_neg 7.9156e-02 cheap_res 9.2358e-02 dW 2.1275e-01 | |N-| 1.6772e+01 lam -4.8694e+00 2.8095e+00 near0 382 1519 2043
+bsched it 100 beta 4.7 pres/(beta dY) 0.1645 rhat 0.03833 shat 0.002037 rhat/shat 18.82 |Y| 3.673 |VRV| 3.664 |Z| 420.2
+it   100 lb 48264.1674 (cert 48264.1674, margin 0.00e+00, lazy) primal 46823.6508 pres 1.41e-01 dY 1.82e-01 npos 1522 cpu 57.20
+split it 100 arrow share of pres^2 0.349 of dY^2 0.834
+eigmon_step 102 since 1 kb 831 nneg 644 cheap_res 7.7477e-02 dW 2.5127e-01 theta -4.8942e+00 6.5324e-03 lam_hi 3.1258e+00
+eigmon_step 103 since 2 kb 749 nneg 637 cheap_res 6.2268e-02 dW 2.3699e-01 theta -4.9069e+00 3.1284e-03 lam_hi 3.1462e+00
+eigmon_step 104 since 3 kb 742 nneg 652 cheap_res 7.6429e-02 dW 2.2833e-01 theta -4.9206e+00 2.8532e-03 lam_hi 3.1743e+00
+eigmon_step 105 since 4 kb 742 nneg 628 cheap_res 7.0383e-02 dW 2.1617e-01 theta -4.9328e+00 3.6365e-03 lam_hi 3.1878e+00
+eigmon s step 105 since 4 kb 742 nneg 628 true_nneg 693 | err 5.0844e-02 rel 2.984e-03 (diag- 1.682e-02 diag+ 2.453e-03 off 4.792e-02) miss 3.753e-02 miss_outside_block 3.704e-02 n_outside 1 | true_res 7.0320e-02 res_neg 6.1795e-02 cheap_res 7.0383e-02 dW 2.1617e-01 | |N-| 1.7037e+01 lam -4.9328e+00 2.8955e+00 near0 437 1542 2042
+eigmon_step 106 since 5 kb 733 nneg 633 cheap_res 7.6945e-02 dW 2.1072e-01 theta -4.9446e+00 2.9089e-03 lam_hi 3.1931e+00
+eigmon_step 107 since 6 kb 733 nneg 627 cheap_res 7.1544e-02 dW 2.0378e-01 theta -4.9559e+00 3.2912e-03 lam_hi 3.2097e+00
+eigmon_step 108 since 7 kb 732 nneg 621 cheap_res 7.5939e-02 dW 1.9801e-01 theta -4.9664e+00 3.1980e-03 lam_hi 3.2300e+00
+eigmon_step 109 since 8 kb 726 nneg 630 cheap_res 7.1336e-02 dW 1.9361e-01 theta -4.9770e+00 2.8577e-03 lam_hi 3.2470e+00
+eigmon_step 110 since 9 kb 726 nneg 625 cheap_res 7.4653e-02 dW 1.8994e-01 theta -4.9873e+00 2.8345e-03 lam_hi 3.2632e+00
+eigmon s step 110 since 9 kb 726 nneg 625 true_nneg 725 | err 5.6171e-02 rel 3.252e-03 (diag- 2.414e-02 diag+ 2.840e-03 off 5.064e-02) miss 4.208e-02 miss_outside_block 4.099e-02 n_outside 20 | true_res 7.4581e-02 res_neg 6.4647e-02 cheap_res 7.4653e-02 dW 1.8994e-01 | |N-| 1.7272e+01 lam -4.9873e+00 2.9639e+00 near0 449 1553 2042
+bsched it 110 beta 4.7 pres/(beta dY) 0.154 rhat 0.03326 shat 0.001962 rhat/shat 16.95 |Y| 3.835 |VRV| 3.825 |Z| 422
+it   110 lb 48328.6198 (cert 48328.6198, margin 0.00e+00, lazy) primal 47313.8826 pres 1.28e-01 dY 1.76e-01 npos 1492 cpu 64.13
+eigmon_step 111 since 10 kb 726 nneg 620 cheap_res 7.0703e-02 dW 1.8524e-01 theta -4.9971e+00 3.2271e-03 lam_hi 3.2796e+00
+eigmon_step 112 since 11 kb 725 nneg 620 cheap_res 7.2816e-02 dW 1.8195e-01 theta -5.0066e+00 2.9690e-03 lam_hi 3.2971e+00
+eigmon_step 113 since 12 kb 725 nneg 620 cheap_res 6.9616e-02 dW 1.7870e-01 theta -5.0159e+00 3.2753e-03 lam_hi 3.3141e+00
+eigmon_step 114 since 13 kb 725 nneg 618 cheap_res 7.1099e-02 dW 1.7593e-01 theta -5.0249e+00 3.1042e-03 lam_hi 3.3296e+00
+eigmon_step 115 since 14 kb 723 nneg 617 cheap_res 6.8221e-02 dW 1.7313e-01 theta -5.0337e+00 3.2289e-03 lam_hi 3.3448e+00
+eigmon s step 115 since 14 kb 723 nneg 617 true_nneg 720 | err 5.3626e-02 rel 3.069e-03 (diag- 2.392e-02 diag+ 2.552e-03 off 4.793e-02) miss 4.175e-02 miss_outside_block 4.069e-02 n_outside 61 | true_res 6.8245e-02 res_neg 5.8248e-02 cheap_res 6.8221e-02 dW 1.7313e-01 | |N-| 1.7472e+01 lam -5.0337e+00 3.0381e+00 near0 482 1563 2042
+eigmon_step 116 since 15 kb 722 nneg 616 cheap_res 6.9202e-02 dW 1.7087e-01 theta -5.0422e+00 3.0658e-03 lam_hi 3.3603e+00
+eigmon_step 117 since 16 kb 721 nneg 614 cheap_res 6.6594e-02 dW 1.6854e-01 theta -5.0505e+00 3.2793e-03 lam_hi 3.3752e+00
+eigmon_step 118 since 17 kb 719 nneg 614 cheap_res 6.7115e-02 dW 1.6661e-01 theta -5.0586e+00 2.9501e-03 lam_hi 3.3895e+00
+eigmon_step 119 since 18 kb 719 nneg 613 cheap_res 6.5294e-02 dW 1.6457e-01 theta -5.0665e+00 3.1023e-03 lam_hi 3.4036e+00
+eigmon_step 120 since 19 kb 718 nneg 612 cheap_res 6.5434e-02 dW 1.6280e-01 theta -5.0741e+00 2.9399e-03 lam_hi 3.4178e+00
+eigmon s step 120 since 19 kb 718 nneg 612 true_nneg 730 | err 5.3099e-02 rel 3.009e-03 (diag- 2.479e-02 diag+ 2.408e-03 off 4.689e-02) miss 4.147e-02 miss_outside_block 4.019e-02 n_outside 89 | true_res 6.5465e-02 res_neg 5.4785e-02 cheap_res 6.5434e-02 dW 1.6280e-01 | |N-| 1.7649e+01 lam -5.0741e+00 3.1043e+00 near0 508 1571 2042
+bsched it 120 beta 4.7 pres/(beta dY) 0.1506 rhat 0.02852 shat 0.00179 rhat/shat 15.94 |Y| 3.999 |VRV| 3.991 |Z| 423.1
+it   120 lb 48380.8627 (cert 48380.8627, margin 0.00e+00, lazy) primal 47683.3711 pres 1.14e-01 dY 1.61e-01 npos 1505 cpu 70.57
+eigmon_step 121 since 20 kb 717 nneg 611 cheap_res 6.3607e-02 dW 1.6102e-01 theta -5.0817e+00 3.0985e-03 lam_hi 3.4318e+00
+eigmon_step 122 since 21 kb 716 nneg 611 cheap_res 6.3978e-02 dW 1.5945e-01 theta -5.0890e+00 2.8354e-03 lam_hi 3.4456e+00
+eigmon_step 123 since 22 kb 716 nneg 610 cheap_res 6.2580e-02 dW 1.5783e-01 theta -5.0962e+00 3.0841e-03 lam_hi 3.4591e+00
+eigmon_step 124 since 23 kb 715 nneg 609 cheap_res 6.2546e-02 dW 1.5635e-01 theta -5.1032e+00 2.8518e-03 lam_hi 3.4726e+00
+eigmon_step 125 since 24 kb 714 nneg 609 cheap_res 6.1028e-02 dW 1.5489e-01 theta -5.1101e+00 3.0201e-03 lam_hi 3.4859e+00
+eigmon s step 125 since 24 kb 714 nneg 609 true_nneg 732 | err 5.0440e-02 rel 2.832e-03 (diag- 2.362e-02 diag+ 2.115e-03 off 4.452e-02) miss 3.973e-02 miss_outside_block 3.852e-02 n_outside 112 | true_res 6.1002e-02 res_neg 5.0553e-02 cheap_res 6.1028e-02 dW 1.5489e-01 | |N-| 1.7808e+01 lam -5.1101e+00 3.1662e+00 near0 534 1581 2042
+eigmon_step 126 since 25 kb 714 nneg 608 cheap_res 6.1063e-02 dW 1.5353e-01 theta -5.1168e+00 2.8153e-03 lam_hi 3.4990e+00
+eigmon_step 127 since 26 kb 713 nneg 608 cheap_res 5.9901e-02 dW 1.5218e-01 theta -5.1233e+00 2.9772e-03 lam_hi 3.5118e+00
+eigmon_step 128 since 27 kb 713 nneg 608 cheap_res 5.9606e-02 dW 1.5093e-01 theta -5.1297e+00 2.8418e-03 lam_hi 3.5245e+00
+eigmon_step 129 since 28 kb 713 nneg 606 cheap_res 5.8411e-02 dW 1.4969e-01 theta -5.1359e+00 3.0330e-03 lam_hi 3.5369e+00
+eigmon_step 130 since 29 kb 711 nneg 607 cheap_res 5.8141e-02 dW 1.4854e-01 theta -5.1419e+00 2.7674e-03 lam_hi 3.5491e+00
+eigmon s step 130 since 29 kb 711 nneg 607 true_nneg 736 | err 4.8686e-02 rel 2.712e-03 (diag- 2.329e-02 diag+ 1.996e-03 off 4.271e-02) miss 3.930e-02 miss_outside_block 3.809e-02 n_outside 120 | true_res 5.8110e-02 res_neg 4.7643e-02 cheap_res 5.8141e-02 dW 1.4854e-01 | |N-| 1.7950e+01 lam -5.1419e+00 3.2236e+00 near0 554 1586 2042
+bsched it 130 beta 4.7 pres/(beta dY) 0.1504 rhat 0.02522 shat 0.001636 rhat/shat 15.42 |Y| 4.136 |VRV| 4.13 |Z| 424
+it   130 lb 48414.8670 (cert 48414.8670, margin 0.00e+00, lazy) primal 47909.2876 pres 1.04e-01 dY 1.48e-01 npos 1510 cpu 77.01
+eigmon_step 131 since 30 kb 711 nneg 607 cheap_res 5.7075e-02 dW 1.4740e-01 theta -5.1479e+00 2.7644e-03 lam_hi 3.5610e+00
+eigmon_step 132 since 31 kb 711 nneg 606 cheap_res 5.6912e-02 dW 1.4634e-01 theta -5.1537e+00 2.7871e-03 lam_hi 3.5729e+00
+eigmon_step 133 since 32 kb 711 nneg 606 cheap_res 5.6231e-02 dW 1.4529e-01 theta -5.1594e+00 2.7766e-03 lam_hi 3.5845e+00
+eigmon_step 134 since 33 kb 711 nneg 605 cheap_res 5.5533e-02 dW 1.4430e-01 theta -5.1651e+00 2.7859e-03 lam_hi 3.5961e+00
+eigmon_step 135 since 34 kb 710 nneg 606 cheap_res 5.4678e-02 dW 1.4332e-01 theta -5.1705e+00 2.8008e-03 lam_hi 3.6075e+00
+eigmon s step 135 since 34 kb 710 nneg 606 true_nneg 736 | err 4.5837e-02 rel 2.536e-03 (diag- 2.186e-02 diag+ 1.771e-03 off 4.025e-02) miss 3.676e-02 miss_outside_block 3.562e-02 n_outside 126 | true_res 5.4717e-02 res_neg 4.4533e-02 cheap_res 5.4678e-02 dW 1.4332e-01 | |N-| 1.8077e+01 lam -5.1705e+00 3.2766e+00 near0 575 1593 2042
+eigmon_step 136 since 35 kb 710 nneg 604 cheap_res 5.4423e-02 dW 1.4238e-01 theta -5.1759e+00 2.7273e-03 lam_hi 3.6187e+00
+eigmon_step 137 since 36 kb 709 nneg 604 cheap_res 5.3682e-02 dW 1.4145e-01 theta -5.1812e+00 2.8276e-03 lam_hi 3.6299e+00
+eigmon_step 138 since 37 kb 709 nneg 603 cheap_res 5.2815e-02 dW 1.4057e-01 theta -5.1863e+00 2.7357e-03 lam_hi 3.6409e+00
+eigmon_step 139 since 38 kb 708 nneg 604 cheap_res 5.2485e-02 dW 1.3969e-01 theta -5.1914e+00 2.6742e-03 lam_hi 3.6517e+00
+eigmon_step 140 since 39 kb 708 nneg 603 cheap_res 5.1919e-02 dW 1.3885e-01 theta -5.1963e+00 2.6136e-03 lam_hi 3.6625e+00
+eigmon s step 140 since 39 kb 708 nneg 603 true_nneg 739 | err 4.3695e-02 rel 2.402e-03 (diag- 2.122e-02 diag+ 1.651e-03 off 3.816e-02) miss 3.544e-02 miss_outside_block 3.427e-02 n_outside 130 | true_res 5.1879e-02 res_neg 4.1752e-02 cheap_res 5.1919e-02 dW 1.3885e-01 | |N-| 1.8193e+01 lam -5.1963e+00 3.3266e+00 near0 596 1599 2042
+bsched it 140 beta 4.7 pres/(beta dY) 0.1517 rhat 0.02273 shat 0.001501 rhat/shat 15.14 |Y| 4.255 |VRV| 4.249 |Z| 424.7
+it   140 lb 48439.7551 (cert 48439.7551, margin 0.00e+00, lazy) primal 48056.9519 pres 9.67e-02 dY 1.36e-01 npos 1514 cpu 83.27
+eigmon_step 141 since 40 kb 708 nneg 603 cheap_res 5.0897e-02 dW 1.3802e-01 theta -5.2011e+00 2.6907e-03 lam_hi 3.6731e+00
+eigmon_step 143 since 1 kb 844 nneg 643 cheap_res 5.0271e-02 dW 1.5065e-01 theta -5.2099e+00 4.3576e-03 lam_hi 3.6931e+00
+eigmon_step 144 since 2 kb 748 nneg 652 cheap_res 3.1060e-02 dW 1.4422e-01 theta -5.2146e+00 1.4642e-03 lam_hi 3.7045e+00
+eigmon_step 145 since 3 kb 748 nneg 649 cheap_res 4.5259e-02 dW 1.4128e-01 theta -5.2198e+00 1.8430e-03 lam_hi 3.7176e+00
+eigmon s step 145 since 3 kb 748 nneg 649 true_nneg 740 | err 3.0939e-02 rel 1.691e-03 (diag- 1.073e-02 diag+ 1.130e-03 off 2.900e-02) miss 2.384e-02 miss_outside_block 2.333e-02 n_outside 16 | true_res 4.5558e-02 res_neg 3.8368e-02 cheap_res 4.5259e-02 dW 1.4128e-01 | |N-| 1.8299e+01 lam -5.2198e+00 3.3766e+00 near0 621 1605 2042
+eigmon_step 146 since 4 kb 748 nneg 631 cheap_res 3.6224e-02 dW 1.3715e-01 theta -5.2245e+00 1.8028e-03 lam_hi 3.7259e+00
+eigmon_step 147 since 5 kb 736 nneg 628 cheap_res 4.5091e-02 dW 1.3531e-01 theta -5.2291e+00 1.8447e-03 lam_hi 3.7319e+00
+eigmon_step 148 since 6 kb 733 nneg 626 cheap_res 3.7629e-02 dW 1.3289e-01 theta -5.2335e+00 1.6034e-03 lam_hi 3.7414e+00
+eigmon_step 149 since 7 kb 731 nneg 619 cheap_res 4.4304e-02 dW 1.3113e-01 theta -5.2378e+00 1.7491e-03 lam_hi 3.7517e+00
+eigmon_step 150 since 8 kb 724 nneg 626 cheap_res 3.7690e-02 dW 1.2938e-01 theta -5.2420e+00 1.4155e-03 lam_hi 3.7606e+00
+eigmon s step 150 since 8 kb 724 nneg 626 true_nneg 716 | err 2.7792e-02 rel 1.510e-03 (diag- 8.511e-03 diag+ 9.810e-04 off 2.644e-02) miss 2.255e-02 miss_outside_block 2.229e-02 n_outside 44 | true_res 3.7595e-02 res_neg 3.3051e-02 cheap_res 3.7690e-02 dW 1.2938e-01 | |N-| 1.8399e+01 lam -5.2420e+00 3.4157e+00 near0 642 1611 2042
+bsched it 150 beta 4.7 pres/(beta dY) 0.1492 rhat 0.02067 shat 0.001417 rhat/shat 14.58 |Y| 4.352 |VRV| 4.348 |Z| 425.3
+it   150 lb 48457.5843 (cert 48457.5843, margin 0.00e+00, lazy) primal 48149.2856 pres 8.99e-02 dY 1.28e-01 npos 1491 cpu 90.23
+split it 150 arrow share of pres^2 0.465 of dY^2 0.919
+eigmon_step 151 since 9 kb 724 nneg 620 cheap_res 4.3329e-02 dW 1.2815e-01 theta -5.2461e+00 1.5217e-03 lam_hi 3.7693e+00
+eigmon_step 152 since 10 kb 724 nneg 618 cheap_res 3.7623e-02 dW 1.2649e-01 theta -5.2501e+00 1.5684e-03 lam_hi 3.7785e+00
+eigmon_step 153 since 11 kb 723 nneg 618 cheap_res 4.2470e-02 dW 1.2546e-01 theta -5.2539e+00 1.5558e-03 lam_hi 3.7879e+00
+eigmon_step 154 since 12 kb 723 nneg 620 cheap_res 3.7246e-02 dW 1.2423e-01 theta -5.2577e+00 1.4908e-03 lam_hi 3.7972e+00
+eigmon_step 155 since 13 kb 723 nneg 617 cheap_res 4.1384e-02 dW 1.2333e-01 theta -5.2614e+00 1.5598e-03 lam_hi 3.8060e+00
+eigmon s step 155 since 13 kb 723 nneg 617 true_nneg 729 | err 2.9427e-02 rel 1.592e-03 (diag- 1.136e-02 diag+ 1.115e-03 off 2.712e-02) miss 2.338e-02 miss_outside_block 2.276e-02 n_outside 83 | true_res 4.1482e-02 res_neg 3.4084e-02 cheap_res 4.1384e-02 dW 1.2333e-01 | |N-| 1.8488e+01 lam -5.2614e+00 3.4569e+00 near0 649 1614 2042
+eigmon_step 156 since 14 kb 722 nneg 617 cheap_res 3.6914e-02 dW 1.2224e-01 theta -5.2651e+00 1.5416e-03 lam_hi 3.8150e+00
+eigmon_step 157 since 15 kb 722 nneg 616 cheap_res 4.0775e-02 dW 1.2152e-01 theta -5.2687e+00 1.5531e-03 lam_hi 3.8240e+00
+eigmon_step 158 since 16 kb 721 nneg 616 cheap_res 3.6818e-02 dW 1.2059e-01 theta -5.2722e+00 1.5667e-03 lam_hi 3.8328e+00
+eigmon_step 159 since 17 kb 721 nneg 616 cheap_res 4.0095e-02 dW 1.1996e-01 theta -5.2757e+00 1.5820e-03 lam_hi 3.8413e+00
+eigmon_step 160 since 18 kb 721 nneg 615 cheap_res 3.6045e-02 dW 1.1914e-01 theta -5.2790e+00 1.6119e-03 lam_hi 3.8498e+00
+eigmon s step 160 since 18 kb 721 nneg 615 true_nneg 723 | err 2.6006e-02 rel 1.400e-03 (diag- 9.393e-03 diag+ 9.046e-04 off 2.423e-02) miss 2.029e-02 miss_outside_block 1.987e-02 n_outside 96 | true_res 3.6069e-02 res_neg 2.9964e-02 cheap_res 3.6045e-02 dW 1.1914e-01 | |N-| 1.8569e+01 lam -5.2790e+00 3.4966e+00 near0 670 1617 2042
+bsched it 160 beta 4.7 pres/(beta dY) 0.1494 rhat 0.01889 shat 0.00132 rhat/shat 14.31 |Y| 4.447 |VRV| 4.443 |Z| 425.8
+it   160 lb 48473.9422 (cert 48473.9422, margin 0.00e+00, lazy) primal 48242.2620 pres 8.40e-02 dY 1.20e-01 npos 1502 cpu 96.78
+eigmon_step 161 since 19 kb 720 nneg 613 cheap_res 3.9086e-02 dW 1.1856e-01 theta -5.2824e+00 1.6181e-03 lam_hi 3.8582e+00
+eigmon_step 162 since 20 kb 718 nneg 614 cheap_res 3.5638e-02 dW 1.1784e-01 theta -5.2857e+00 1.5709e-03 lam_hi 3.8666e+00
+eigmon_step 163 since 21 kb 718 nneg 612 cheap_res 3.8347e-02 dW 1.1732e-01 theta -5.2889e+00 1.5276e-03 lam_hi 3.8748e+00
+eigmon_step 164 since 22 kb 717 nneg 613 cheap_res 3.4728e-02 dW 1.1666e-01 theta -5.2921e+00 1.5810e-03 lam_hi 3.8829e+00
+eigmon_step 165 since 23 kb 717 nneg 611 cheap_res 3.7254e-02 dW 1.1617e-01 theta -5.2952e+00 1.5309e-03 lam_hi 3.8909e+00
+eigmon s step 165 since 23 kb 717 nneg 611 true_nneg 733 | err 2.7334e-02 rel 1.466e-03 (diag- 1.137e-02 diag+ 9.809e-04 off 2.484e-02) miss 2.276e-02 miss_outside_block 2.214e-02 n_outside 117 | true_res 3.7449e-02 res_neg 3.0026e-02 cheap_res 3.7254e-02 dW 1.1617e-01 | |N-| 1.8644e+01 lam -5.2952e+00 3.5340e+00 near0 678 1619 2042
+eigmon_step 166 since 24 kb 716 nneg 610 cheap_res 3.3951e-02 dW 1.1558e-01 theta -5.2983e+00 1.5955e-03 lam_hi 3.8990e+00
+eigmon_step 167 since 25 kb 715 nneg 608 cheap_res 3.6899e-02 dW 1.1512e-01 theta -5.3013e+00 1.4942e-03 lam_hi 3.9068e+00
+eigmon_step 168 since 26 kb 713 nneg 607 cheap_res 3.4479e-02 dW 1.1457e-01 theta -5.3043e+00 1.4945e-03 lam_hi 3.9146e+00
+eigmon_step 169 since 27 kb 712 nneg 607 cheap_res 3.5772e-02 dW 1.1414e-01 theta -5.3072e+00 1.4624e-03 lam_hi 3.9222e+00
+eigmon_step 170 since 28 kb 712 nneg 607 cheap_res 3.3639e-02 dW 1.1363e-01 theta -5.3101e+00 1.5008e-03 lam_hi 3.9298e+00
+eigmon s step 170 since 28 kb 712 nneg 607 true_nneg 728 | err 2.4706e-02 rel 1.320e-03 (diag- 9.686e-03 diag+ 8.021e-04 off 2.271e-02) miss 2.152e-02 miss_outside_block 2.107e-02 n_outside 122 | true_res 3.3436e-02 res_neg 2.6921e-02 cheap_res 3.3639e-02 dW 1.1363e-01 | |N-| 1.8713e+01 lam -5.3101e+00 3.5693e+00 near0 693 1623 2042
+bsched it 170 beta 4.7 pres/(beta dY) 0.1509 rhat 0.01756 shat 0.001237 rhat/shat 14.2 |Y| 4.531 |VRV| 4.527 |Z| 426.2
+it   170 lb 48487.2045 (cert 48487.2045, margin 0.00e+00, lazy) primal 48304.1377 pres 7.96e-02 dY 1.12e-01 npos 1510 cpu 103.51
+eigmon_step 171 since 29 kb 712 nneg 606 cheap_res 3.5070e-02 dW 1.1323e-01 theta -5.3130e+00 1.5082e-03 lam_hi 3.9373e+00
+eigmon_step 172 since 30 kb 711 nneg 606 cheap_res 3.3130e-02 dW 1.1276e-01 theta -5.3158e+00 1.5301e-03 lam_hi 3.9446e+00
+eigmon_step 173 since 31 kb 711 nneg 605 cheap_res 3.3650e-02 dW 1.1237e-01 theta -5.3186e+00 1.4692e-03 lam_hi 3.9519e+00
+eigmon_step 174 since 32 kb 710 nneg 606 cheap_res 3.2295e-02 dW 1.1193e-01 theta -5.3213e+00 1.4902e-03 lam_hi 3.9591e+00
+eigmon_step 175 since 33 kb 710 nneg 604 cheap_res 3.4060e-02 dW 1.1157e-01 theta -5.3240e+00 1.4335e-03 lam_hi 3.9662e+00
+eigmon s step 175 since 33 kb 710 nneg 604 true_nneg 735 | err 2.5252e-02 rel 1.345e-03 (diag- 1.094e-02 diag+ 8.393e-04 off 2.274e-02) miss 2.039e-02 miss_outside_block 1.974e-02 n_outside 137 | true_res 3.3819e-02 res_neg 2.6424e-02 cheap_res 3.4060e-02 dW 1.1157e-01 | |N-| 1.8777e+01 lam -5.3240e+00 3.6024e+00 near0 701 1626 2042
+eigmon_step 176 since 34 kb 709 nneg 604 cheap_res 3.2051e-02 dW 1.1115e-01 theta -5.3267e+00 1.4726e-03 lam_hi 3.9732e+00
+eigmon_step 177 since 35 kb 709 nneg 603 cheap_res 3.3294e-02 dW 1.1080e-01 theta -5.3293e+00 1.4162e-03 lam_hi 3.9801e+00
+eigmon_step 178 since 36 kb 708 nneg 603 cheap_res 3.1409e-02 dW 1.1040e-01 theta -5.3319e+00 1.4691e-03 lam_hi 3.9869e+00
+eigmon_step 179 since 37 kb 708 nneg 601 cheap_res 3.2788e-02 dW 1.1007e-01 theta -5.3344e+00 1.3946e-03 lam_hi 3.9937e+00
+eigmon_step 180 since 38 kb 706 nneg 603 cheap_res 3.0696e-02 dW 1.0970e-01 theta -5.3370e+00 1.4707e-03 lam_hi 4.0004e+00
+eigmon s step 180 since 38 kb 706 nneg 603 true_nneg 732 | err 2.3267e-02 rel 1.235e-03 (diag- 9.648e-03 diag+ 7.140e-04 off 2.116e-02) miss 1.847e-02 miss_outside_block 1.795e-02 n_outside 135 | true_res 3.0954e-02 res_neg 2.4459e-02 cheap_res 3.0696e-02 dW 1.0970e-01 | |N-| 1.8837e+01 lam -5.3370e+00 3.6334e+00 near0 713 1627 2042
+bsched it 180 beta 4.7 pres/(beta dY) 0.1527 rhat 0.01653 shat 0.001168 rhat/shat 14.15 |Y| 4.603 |VRV| 4.6 |Z| 426.5
+it   180 lb 48498.2512 (cert 48498.2512, margin 0.00e+00, lazy) primal 48345.4399 pres 7.61e-02 dY 1.06e-01 npos 1514 cpu 109.86
+eigmon_step 181 since 39 kb 706 nneg 600 cheap_res 3.1648e-02 dW 1.0937e-01 theta -5.3394e+00 1.3692e-03 lam_hi 4.0069e+00
+eigmon_step 182 since 40 kb 705 nneg 603 cheap_res 3.0611e-02 dW 1.0902e-01 theta -5.3419e+00 1.4849e-03 lam_hi 4.0135e+00
+eigmon_step 184 since 1 kb 841 nneg 625 cheap_res 3.8121e-02 dW 1.1145e-01 theta -5.3465e+00 3.3410e-03 lam_hi 4.0261e+00
+eigmon_step 185 since 2 kb 730 nneg 651 cheap_res 1.7316e-02 dW 1.0799e-01 theta -5.3489e+00 6.8004e-04 lam_hi 4.0329e+00
+eigmon s step 185 since 2 kb 730 nneg 651 true_nneg 715 | err 1.4077e-02 rel 7.451e-04 (diag- 2.852e-03 diag+ 3.303e-04 off 1.378e-02) miss 1.211e-02 miss_outside_block 1.206e-02 n_outside 10 | true_res 1.6814e-02 res_neg 1.5360e-02 cheap_res 1.7316e-02 dW 1.0799e-01 | |N-| 1.8892e+01 lam -5.3489e+00 3.6629e+00 near0 729 1628 2042
+eigmon_step 186 since 3 kb 730 nneg 631 cheap_res 2.9961e-02 dW 1.0689e-01 theta -5.3515e+00 1.1800e-03 lam_hi 4.0399e+00
+eigmon_step 187 since 4 kb 730 nneg 622 cheap_res 1.9220e-02 dW 1.0525e-01 theta -5.3540e+00 8.9331e-04 lam_hi 4.0452e+00
+eigmon_step 188 since 5 kb 727 nneg 614 cheap_res 3.0124e-02 dW 1.0460e-01 theta -5.3565e+00 1.2242e-03 lam_hi 4.0500e+00
+eigmon_step 189 since 6 kb 719 nneg 613 cheap_res 2.1251e-02 dW 1.0361e-01 theta -5.3589e+00 8.6300e-04 lam_hi 4.0560e+00
+eigmon_step 190 since 7 kb 718 nneg 609 cheap_res 2.9581e-02 dW 1.0301e-01 theta -5.3612e+00 1.1066e-03 lam_hi 4.0621e+00
+eigmon s step 190 since 7 kb 718 nneg 609 true_nneg 717 | err 1.9259e-02 rel 1.016e-03 (diag- 6.231e-03 diag+ 5.322e-04 off 1.822e-02) miss 1.657e-02 miss_outside_block 1.622e-02 n_outside 50 | true_res 2.8953e-02 res_neg 2.2445e-02 cheap_res 2.9581e-02 dW 1.0301e-01 | |N-| 1.8949e+01 lam -5.3612e+00 3.6894e+00 near0 731 1631 2042
+bsched it 190 beta 4.7 pres/(beta dY) 0.1497 rhat 0.01545 shat 0.001127 rhat/shat 13.7 |Y| 4.664 |VRV| 4.661 |Z| 426.8
+it   190 lb 48507.6250 (cert 48507.6250, margin 0.00e+00, lazy) primal 48376.4652 pres 7.20e-02 dY 1.02e-01 npos 1508 cpu 116.37
+eigmon_step 191 since 8 kb 714 nneg 614 cheap_res 2.1589e-02 dW 1.0226e-01 theta -5.3635e+00 8.2862e-04 lam_hi 4.0674e+00
+eigmon_step 192 since 9 kb 714 nneg 609 cheap_res 2.7687e-02 dW 1.0181e-01 theta -5.3657e+00 1.0411e-03 lam_hi 4.0727e+00
+eigmon_step 193 since 10 kb 714 nneg 610 cheap_res 2.2072e-02 dW 1.0112e-01 theta -5.3679e+00 9.0355e-04 lam_hi 4.0781e+00
+eigmon_step 194 since 11 kb 714 nneg 610 cheap_res 2.8325e-02 dW 1.0074e-01 theta -5.3700e+00 1.0634e-03 lam_hi 4.0838e+00
+eigmon_step 195 since 12 kb 714 nneg 611 cheap_res 2.1826e-02 dW 1.0019e-01 theta -5.3721e+00 9.2541e-04 lam_hi 4.0893e+00
+eigmon s step 195 since 12 kb 714 nneg 611 true_nneg 707 | err 1.6017e-02 rel 8.430e-04 (diag- 4.174e-03 diag+ 3.952e-04 off 1.546e-02) miss 1.311e-02 miss_outside_block 1.298e-02 n_outside 89 | true_res 2.2433e-02 res_neg 1.8821e-02 cheap_res 2.1826e-02 dW 1.0019e-01 | |N-| 1.9001e+01 lam -5.3721e+00 3.7142e+00 near0 739 1633 2042
+eigmon_step 196 since 13 kb 714 nneg 609 cheap_res 2.6447e-02 dW 9.9851e-02 theta -5.3742e+00 1.0505e-03 lam_hi 4.0947e+00
+eigmon_step 197 since 14 kb 714 nneg 609 cheap_res 2.2839e-02 dW 9.9362e-02 theta -5.3762e+00 9.6019e-04 lam_hi 4.1001e+00
+eigmon_step 198 since 15 kb 714 nneg 607 cheap_res 2.7587e-02 dW 9.9077e-02 theta -5.3782e+00 1.0815e-03 lam_hi 4.1056e+00
+eigmon_step 199 since 16 kb 712 nneg 609 cheap_res 2.1948e-02 dW 9.8639e-02 theta -5.3802e+00 8.9951e-04 lam_hi 4.1110e+00
+eigmon_step 200 since 17 kb 712 nneg 607 cheap_res 2.6690e-02 dW 9.8382e-02 theta -5.3822e+00 1.0276e-03 lam_hi 4.1163e+00
+eigmon s step 200 since 17 kb 712 nneg 607 true_nneg 722 | err 1.8128e-02 rel 9.517e-04 (diag- 6.403e-03 diag+ 5.273e-04 off 1.695e-02) miss 1.674e-02 miss_outside_block 1.642e-02 n_outside 109 | true_res 2.6747e-02 res_neg 2.0726e-02 cheap_res 2.6690e-02 dW 9.8382e-02 | |N-| 1.9048e+01 lam -5.3822e+00 3.7387e+00 near0 745 1636 2042
+bsched it 200 beta 4.7 pres/(beta dY) 0.1501 rhat 0.01468 shat 0.00108 rhat/shat 13.59 |Y| 4.719 |VRV| 4.716 |Z| 427.1
+it   200 lb 48516.0661 (cert 48516.0661, margin 0.00e+00, lazy) primal 48402.5877 pres 6.93e-02 dY 9.82e-02 npos 1510 cpu 122.54
+split it 200 arrow share of pres^2 0.489 of dY^2 0.976
+eigmon_step 201 since 18 kb 712 nneg 608 cheap_res 2.2684e-02 dW 9.7989e-02 theta -5.3841e+00 9.0791e-04 lam_hi 4.1216e+00
+eigmon_step 202 since 19 kb 712 nneg 607 cheap_res 2.5824e-02 dW 9.7759e-02 theta -5.3860e+00 1.0418e-03 lam_hi 4.1268e+00
+eigmon_step 203 since 20 kb 712 nneg 607 cheap_res 2.2238e-02 dW 9.7402e-02 theta -5.3879e+00 9.2812e-04 lam_hi 4.1320e+00
+eigmon_step 204 since 21 kb 712 nneg 605 cheap_res 2.5758e-02 dW 9.7186e-02 theta -5.3898e+00 1.0415e-03 lam_hi 4.1372e+00
+eigmon_step 205 since 22 kb 710 nneg 606 cheap_res 2.2815e-02 dW 9.6855e-02 theta -5.3916e+00 9.5491e-04 lam_hi 4.1424e+00
+eigmon s step 205 since 22 kb 710 nneg 606 true_nneg 714 | err 1.5149e-02 rel 7.934e-04 (diag- 4.493e-03 diag+ 3.748e-04 off 1.446e-02) miss 1.516e-02 miss_outside_block 1.502e-02 n_outside 104 | true_res 2.2197e-02 res_neg 1.7745e-02 cheap_res 2.2815e-02 dW 9.6855e-02 | |N-| 1.9093e+01 lam -5.3916e+00 3.7624e+00 near0 753 1637 2042
+eigmon_step 206 since 23 kb 710 nneg 605 cheap_res 2.5804e-02 dW 9.6652e-02 theta -5.3935e+00 9.6546e-04 lam_hi 4.1475e+00
+eigmon_step 207 since 24 kb 710 nneg 605 cheap_res 2.2064e-02 dW 9.6348e-02 theta -5.3953e+00 9.7379e-04 lam_hi 4.1525e+00
+eigmon_step 208 since 25 kb 710 nneg 603 cheap_res 2.5618e-02 dW 9.6156e-02 theta -5.3970e+00 9.7267e-04 lam_hi 4.1575e+00
+eigmon_step 209 since 26 kb 708 nneg 604 cheap_res 2.2357e-02 dW 9.5872e-02 theta -5.3988e+00 9.6712e-04 lam_hi 4.1625e+00
+eigmon_step 210 since 27 kb 708 nneg 604 cheap_res 2.5594e-02 dW 9.5688e-02 theta -5.4005e+00 9.4337e-04 lam_hi 4.1674e+00
+eigmon s step 210 since 27 kb 708 nneg 604 true_nneg 726 | err 1.7006e-02 rel 8.888e-04 (diag- 6.461e-03 diag+ 4.860e-04 off 1.572e-02) miss 1.576e-02 miss_outside_block 1.543e-02 n_outside 121 | true_res 2.4987e-02 res_neg 1.8937e-02 cheap_res 2.5594e-02 dW 9.5688e-02 | |N-| 1.9135e+01 lam -5.4005e+00 3.7851e+00 near0 759 1640 2042
+bsched it 210 beta 4.7 pres/(beta dY) 0.1506 rhat 0.01412 shat 0.001047 rhat/shat 13.49 |Y| 4.769 |VRV| 4.767 |Z| 427.3
+it   210 lb 48523.3825 (cert 48523.3825, margin 0.00e+00, lazy) primal 48429.0854 pres 6.73e-02 dY 9.52e-02 npos 1513 cpu 129.03
+eigmon_step 211 since 28 kb 708 nneg 604 cheap_res 2.0250e-02 dW 9.5423e-02 theta -5.4022e+00 9.8136e-04 lam_hi 4.1723e+00
+eigmon_step 212 since 29 kb 708 nneg 604 cheap_res 2.4953e-02 dW 9.5247e-02 theta -5.4039e+00 9.5154e-04 lam_hi 4.1771e+00
+eigmon_step 213 since 30 kb 708 nneg 603 cheap_res 2.1945e-02 dW 9.4996e-02 theta -5.4056e+00 1.0082e-03 lam_hi 4.1818e+00
+eigmon_step 214 since 31 kb 708 nneg 601 cheap_res 2.5016e-02 dW 9.4821e-02 theta -5.4073e+00 9.7066e-04 lam_hi 4.1866e+00
+eigmon_step 215 since 32 kb 706 nneg 603 cheap_res 2.1905e-02 dW 9.4586e-02 theta -5.4089e+00 9.9608e-04 lam_hi 4.1913e+00
+eigmon s step 215 since 32 kb 706 nneg 603 true_nneg 718 | err 1.4618e-02 rel 7.624e-04 (diag- 4.840e-03 diag+ 3.601e-04 off 1.379e-02) miss 1.355e-02 miss_outside_block 1.338e-02 n_outside 115 | true_res 2.1660e-02 res_neg 1.6693e-02 cheap_res 2.1905e-02 dW 9.4586e-02 | |N-| 1.9175e+01 lam -5.4089e+00 3.8068e+00 near0 767 1641 2042
+eigmon_step 216 since 33 kb 706 nneg 602 cheap_res 2.3426e-02 dW 9.4419e-02 theta -5.4105e+00 9.4212e-04 lam_hi 4.1959e+00
+eigmon_step 217 since 34 kb 706 nneg 602 cheap_res 2.2120e-02 dW 9.4193e-02 theta -5.4121e+00 1.0152e-03 lam_hi 4.2005e+00
+eigmon_step 218 since 35 kb 706 nneg 601 cheap_res 2.3793e-02 dW 9.4030e-02 theta -5.4137e+00 9.4559e-04 lam_hi 4.2050e+00
+eigmon_step 219 since 36 kb 706 nneg 601 cheap_res 2.1314e-02 dW 9.3816e-02 theta -5.4153e+00 1.0257e-03 lam_hi 4.2095e+00
+eigmon_step 220 since 37 kb 706 nneg 600 cheap_res 2.3702e-02 dW 9.3657e-02 theta -5.4168e+00 9.4740e-04 lam_hi 4.2140e+00
+eigmon s step 220 since 37 kb 706 nneg 600 true_nneg 728 | err 1.6021e-02 rel 8.339e-04 (diag- 6.490e-03 diag+ 4.369e-04 off 1.464e-02) miss 1.469e-02 miss_outside_block 1.434e-02 n_outside 132 | true_res 2.3618e-02 res_neg 1.7345e-02 cheap_res 2.3702e-02 dW 9.3657e-02 | |N-| 1.9212e+01 lam -5.4168e+00 3.8274e+00 near0 771 1643 2042
+bsched it 220 beta 4.7 pres/(beta dY) 0.1511 rhat 0.01366 shat 0.001018 rhat/shat 13.41 |Y| 4.815 |VRV| 4.813 |Z| 427.5
+it   220 lb 48529.8538 (cert 48529.8538, margin 0.00e+00, lazy) primal 48449.0941 pres 6.58e-02 dY 9.26e-02 npos 1517 cpu 135.51
+eigmon_step 221 since 38 kb 705 nneg 599 cheap_res 2.1314e-02 dW 9.3453e-02 theta -5.4184e+00 9.9048e-04 lam_hi 4.2184e+00
+eigmon_step 222 since 39 kb 704 nneg 598 cheap_res 2.2955e-02 dW 9.3297e-02 theta -5.4199e+00 9.3962e-04 lam_hi 4.2227e+00
+eigmon_step 223 since 40 kb 703 nneg 598 cheap_res 2.1528e-02 dW 9.3102e-02 theta -5.4214e+00 9.3507e-04 lam_hi 4.2270e+00
+eigmon_step 225 since 1 kb 834 nneg 611 cheap_res 3.1700e-02 dW 9.3241e-02 theta -5.4242e+00 2.6754e-03 lam_hi 4.2355e+00
+eigmon s step 225 since 1 kb 834 nneg 611 true_nneg 684 | err 1.2431e-02 rel 6.458e-04 (diag- 3.407e-03 diag+ 2.636e-04 off 1.195e-02) miss 1.258e-02 miss_outside_block 1.242e-02 n_outside 5 | true_res 3.1600e-02 res_neg 1.5942e-02 cheap_res 3.1700e-02 dW 9.3241e-02 | |N-| 1.9247e+01 lam -5.4242e+00 3.8469e+00 near0 777 1644 2042
+eigmon_step 226 since 2 kb 716 nneg 650 cheap_res 1.0667e-02 dW 9.1129e-02 theta -5.4257e+00 4.3165e-04 lam_hi 4.2399e+00
+eigmon_step 227 since 3 kb 716 nneg 616 cheap_res 2.2904e-02 dW 9.0577e-02 theta -5.4274e+00 8.7568e-04 lam_hi 4.2442e+00
+eigmon_step 228 since 4 kb 716 nneg 615 cheap_res 1.3099e-02 dW 8.9727e-02 theta -5.4289e+00 5.3684e-04 lam_hi 4.2477e+00
+eigmon_step 229 since 5 kb 716 nneg 605 cheap_res 2.2625e-02 dW 8.9419e-02 theta -5.4304e+00 9.2880e-04 lam_hi 4.2513e+00
+eigmon_step 230 since 6 kb 710 nneg 605 cheap_res 1.4311e-02 dW 8.8908e-02 theta -5.4319e+00 5.5933e-04 lam_hi 4.2555e+00
+eigmon s step 230 since 6 kb 710 nneg 605 true_nneg 689 | err 1.1076e-02 rel 5.743e-04 (diag- 2.141e-03 diag+ 1.970e-04 off 1.086e-02) miss 1.086e-02 miss_outside_block 1.081e-02 n_outside 75 | true_res 1.4302e-02 res_neg 1.2165e-02 cheap_res 1.4311e-02 dW 8.8908e-02 | |N-| 1.9284e+01 lam -5.4319e+00 3.8651e+00 near0 785 1645 2042
+bsched it 230 beta 4.7 pres/(beta dY) 0.1481 rhat 0.01306 shat 0.001001 rhat/shat 13.05 |Y| 4.855 |VRV| 4.853 |Z| 427.7
+it   230 lb 48535.8691 (cert 48535.8691, margin 0.00e+00, lazy) primal 48452.0312 pres 6.34e-02 dY 9.11e-02 npos 1512 cpu 141.95
+eigmon_step 231 since 7 kb 710 nneg 600 cheap_res 2.1603e-02 dW 8.8638e-02 theta -5.4334e+00 8.7367e-04 lam_hi 4.2594e+00
+eigmon_step 232 since 8 kb 705 nneg 607 cheap_res 1.5268e-02 dW 8.8236e-02 theta -5.4348e+00 5.6861e-04 lam_hi 4.2631e+00
+eigmon_step 233 since 9 kb 705 nneg 601 cheap_res 2.1361e-02 dW 8.8015e-02 theta -5.4362e+00 8.0314e-04 lam_hi 4.2666e+00
+eigmon_step 234 since 10 kb 705 nneg 605 cheap_res 1.5084e-02 dW 8.7655e-02 theta -5.4376e+00 6.0249e-04 lam_hi 4.2703e+00
+eigmon_step 235 since 11 kb 705 nneg 601 cheap_res 2.0793e-02 dW 8.7476e-02 theta -5.4389e+00 7.8498e-04 lam_hi 4.2740e+00
+eigmon s step 235 since 11 kb 705 nneg 601 true_nneg 715 | err 1.3188e-02 rel 6.827e-04 (diag- 4.099e-03 diag+ 2.915e-04 off 1.253e-02) miss 1.169e-02 miss_outside_block 1.146e-02 n_outside 88 | true_res 2.0847e-02 res_neg 1.5183e-02 cheap_res 2.0793e-02 dW 8.7476e-02 | |N-| 1.9318e+01 lam -5.4389e+00 3.8820e+00 near0 788 1646 2042
+eigmon_step 236 since 12 kb 705 nneg 607 cheap_res 1.6056e-02 dW 8.7177e-02 theta -5.4403e+00 5.9122e-04 lam_hi 4.2777e+00
+eigmon_step 237 since 13 kb 705 nneg 601 cheap_res 2.0261e-02 dW 8.7005e-02 theta -5.4416e+00 7.8967e-04 lam_hi 4.2814e+00
+eigmon_step 238 since 14 kb 705 nneg 604 cheap_res 1.5816e-02 dW 8.6735e-02 theta -5.4429e+00 6.0878e-04 lam_hi 4.2851e+00
+eigmon_step 239 since 15 kb 705 nneg 600 cheap_res 2.0794e-02 dW 8.6592e-02 theta -5.4442e+00 7.7959e-04 lam_hi 4.2888e+00
+eigmon_step 240 since 16 kb 705 nneg 604 cheap_res 1.5038e-02 dW 8.6348e-02 theta -5.4455e+00 6.2057e-04 lam_hi 4.2924e+00
+eigmon s step 240 since 16 kb 705 nneg 604 true_nneg 700 | err 1.0570e-02 rel 5.462e-04 (diag- 2.457e-03 diag+ 1.875e-04 off 1.028e-02) miss 1.117e-02 miss_outside_block 1.111e-02 n_outside 94 | true_res 1.5720e-02 res_neg 1.2458e-02 cheap_res 1.5038e-02 dW 8.6348e-02 | |N-| 1.9350e+01 lam -5.4455e+00 3.8987e+00 near0 793 1647 2042
+bsched it 240 beta 4.7 pres/(beta dY) 0.1483 rhat 0.01263 shat 0.0009732 rhat/shat 12.98 |Y| 4.89 |VRV| 4.888 |Z| 427.9
+it   240 lb 48541.3323 (cert 48541.3323, margin 0.00e+00, lazy) primal 48474.0586 pres 6.18e-02 dY 8.86e-02 npos 1513 cpu 148.26
+eigmon_step 241 since 17 kb 705 nneg 601 cheap_res 2.0316e-02 dW 8.6214e-02 theta -5.4467e+00 7.8740e-04 lam_hi 4.2960e+00
+eigmon_step 242 since 18 kb 705 nneg 602 cheap_res 1.6093e-02 dW 8.5993e-02 theta -5.4480e+00 6.2558e-04 lam_hi 4.2996e+00
+eigmon_step 243 since 19 kb 705 nneg 600 cheap_res 1.9923e-02 dW 8.5871e-02 theta -5.4492e+00 7.9744e-04 lam_hi 4.3032e+00
+eigmon_step 244 since 20 kb 705 nneg 602 cheap_res 1.6785e-02 dW 8.5668e-02 theta -5.4505e+00 6.4457e-04 lam_hi 4.3068e+00
+eigmon_step 245 since 21 kb 705 nneg 600 cheap_res 1.9502e-02 dW 8.5554e-02 theta -5.4517e+00 8.0143e-04 lam_hi 4.3103e+00
+eigmon s step 245 since 21 kb 705 nneg 600 true_nneg 718 | err 1.2474e-02 rel 6.437e-04 (diag- 4.143e-03 diag+ 2.855e-04 off 1.176e-02) miss 1.319e-02 miss_outside_block 1.300e-02 n_outside 110 | true_res 1.9882e-02 res_neg 1.4195e-02 cheap_res 1.9502e-02 dW 8.5554e-02 | |N-| 1.9380e+01 lam -5.4517e+00 3.9149e+00 near0 796 1647 2042
+eigmon_step 246 since 22 kb 705 nneg 603 cheap_res 1.6515e-02 dW 8.5363e-02 theta -5.4529e+00 6.6064e-04 lam_hi 4.3139e+00
+eigmon_step 247 since 23 kb 705 nneg 600 cheap_res 1.9486e-02 dW 8.5256e-02 theta -5.4541e+00 8.0707e-04 lam_hi 4.3174e+00
+eigmon_step 248 since 24 kb 705 nneg 601 cheap_res 1.7164e-02 dW 8.5078e-02 theta -5.4552e+00 6.8145e-04 lam_hi 4.3208e+00
+eigmon_step 249 since 25 kb 705 nneg 599 cheap_res 1.9557e-02 dW 8.4974e-02 theta -5.4564e+00 8.1120e-04 lam_hi 4.3243e+00
+eigmon_step 250 since 26 kb 704 nneg 602 cheap_res 1.6205e-02 dW 8.4806e-02 theta -5.4576e+00 6.1873e-04 lam_hi 4.3277e+00
+eigmon s step 250 since 26 kb 704 nneg 602 true_nneg 708 | err 1.0189e-02 rel 5.250e-04 (diag- 2.704e-03 diag+ 1.873e-04 off 9.822e-03) miss 1.270e-02 miss_outside_block 1.264e-02 n_outside 109 | true_res 1.6203e-02 res_neg 1.2080e-02 cheap_res 1.6205e-02 dW 8.4806e-02 | |N-| 1.9409e+01 lam -5.4576e+00 3.9307e+00 near0 801 1649 2042
+bsched it 250 beta 4.7 pres/(beta dY) 0.149 rhat 0.01228 shat 0.000948 rhat/shat 12.95 |Y| 4.924 |VRV| 4.922 |Z| 428
+it   250 lb 48545.9257 (cert 48545.9257, margin 0.00e+00, lazy) primal 48488.0448 pres 6.04e-02 dY 8.63e-02 npos 1515 cpu 154.31
+split it 250 arrow share of pres^2 0.504 of dY^2 0.991
+eigmon_step 251 since 27 kb 704 nneg 600 cheap_res 2.0233e-02 dW 8.4705e-02 theta -5.4587e+00 7.4626e-04 lam_hi 4.3311e+00
+eigmon_step 252 since 28 kb 704 nneg 601 cheap_res 1.5854e-02 dW 8.4545e-02 theta -5.4598e+00 6.2973e-04 lam_hi 4.3345e+00
+eigmon_step 253 since 29 kb 704 nneg 599 cheap_res 1.9984e-02 dW 8.4447e-02 theta -5.4610e+00 7.4073e-04 lam_hi 4.3378e+00
+eigmon_step 254 since 30 kb 704 nneg 598 cheap_res 1.6370e-02 dW 8.4295e-02 theta -5.4621e+00 6.4259e-04 lam_hi 4.3411e+00
+eigmon_step 255 since 31 kb 703 nneg 597 cheap_res 1.9955e-02 dW 8.4200e-02 theta -5.4632e+00 7.3591e-04 lam_hi 4.3444e+00
+eigmon s step 255 since 31 kb 703 nneg 597 true_nneg 722 | err 1.1875e-02 rel 6.110e-04 (diag- 4.258e-03 diag+ 2.702e-04 off 1.108e-02) miss 1.307e-02 miss_outside_block 1.287e-02 n_outside 125 | true_res 1.9143e-02 res_neg 1.3216e-02 cheap_res 1.9955e-02 dW 8.4200e-02 | |N-| 1.9437e+01 lam -5.4632e+00 3.9459e+00 near0 804 1649 2042
+eigmon_step 256 since 32 kb 702 nneg 598 cheap_res 1.6159e-02 dW 8.4054e-02 theta -5.4643e+00 6.0343e-04 lam_hi 4.3476e+00
+eigmon_step 257 since 33 kb 702 nneg 598 cheap_res 1.9332e-02 dW 8.3961e-02 theta -5.4653e+00 7.0578e-04 lam_hi 4.3509e+00
+eigmon_step 258 since 34 kb 702 nneg 598 cheap_res 1.5293e-02 dW 8.3822e-02 theta -5.4664e+00 6.1011e-04 lam_hi 4.3541e+00
+eigmon_step 259 since 35 kb 702 nneg 597 cheap_res 1.8334e-02 dW 8.3729e-02 theta -5.4675e+00 7.0984e-04 lam_hi 4.3572e+00
+eigmon_step 260 since 36 kb 702 nneg 597 cheap_res 1.6956e-02 dW 8.3594e-02 theta -5.4685e+00 6.1554e-04 lam_hi 4.3604e+00
+eigmon s step 260 since 36 kb 702 nneg 597 true_nneg 714 | err 9.9811e-03 rel 5.128e-04 (diag- 2.993e-03 diag+ 1.863e-04 off 9.520e-03) miss 9.835e-03 miss_outside_block 9.741e-03 n_outside 114 | true_res 1.6355e-02 res_neg 1.1543e-02 cheap_res 1.6956e-02 dW 8.3594e-02 | |N-| 1.9463e+01 lam -5.4685e+00 3.9604e+00 near0 807 1649 2042
+bsched it 260 beta 4.7 pres/(beta dY) 0.1503 rhat 0.01192 shat 0.0009178 rhat/shat 12.99 |Y| 4.954 |VRV| 4.953 |Z| 428.1
+it   260 lb 48550.1283 (cert 48550.1283, margin 0.00e+00, lazy) primal 48499.2605 pres 5.91e-02 dY 8.36e-02 npos 1520 cpu 160.59
+eigmon_step 261 since 37 kb 702 nneg 597 cheap_res 1.9114e-02 dW 8.3503e-02 theta -5.4695e+00 7.1294e-04 lam_hi 4.3635e+00
+eigmon_step 262 since 38 kb 702 nneg 596 cheap_res 1.6435e-02 dW 8.3374e-02 theta -5.4706e+00 6.2376e-04 lam_hi 4.3666e+00
+eigmon_step 263 since 39 kb 701 nneg 597 cheap_res 1.9352e-02 dW 8.3285e-02 theta -5.4716e+00 7.2071e-04 lam_hi 4.3697e+00
+eigmon_step 264 since 40 kb 701 nneg 597 cheap_res 1.6700e-02 dW 8.3160e-02 theta -5.4726e+00 6.2311e-04 lam_hi 4.3727e+00
+eigmon_step 266 since 1 kb 831 nneg 602 cheap_res 2.8627e-02 dW 8.2894e-02 theta -5.4745e+00 2.2922e-03 lam_hi 4.3787e+00
+eigmon_step 267 since 2 kb 707 nneg 646 cheap_res 9.0982e-03 dW 8.1498e-02 theta -5.4756e+00 2.8896e-04 lam_hi 4.3818e+00
+eigmon_step 268 since 3 kb 707 nneg 607 cheap_res 1.8863e-02 dW 8.1161e-02 theta -5.4767e+00 7.0668e-04 lam_hi 4.3847e+00
+eigmon_step 269 since 4 kb 707 nneg 615 cheap_res 9.8812e-03 dW 8.0648e-02 theta -5.4777e+00 3.4108e-04 lam_hi 4.3872e+00
+eigmon_step 270 since 5 kb 707 nneg 597 cheap_res 2.0002e-02 dW 8.0466e-02 theta -5.4787e+00 7.3261e-04 lam_hi 4.3899e+00
+eigmon s step 270 since 5 kb 707 nneg 597 true_nneg 714 | err 1.0413e-02 rel 5.336e-04 (diag- 3.040e-03 diag+ 1.785e-04 off 9.958e-03) miss 1.210e-02 miss_outside_block 1.196e-02 n_outside 77 | true_res 1.8567e-02 res_neg 1.2319e-02 cheap_res 2.0002e-02 dW 8.0466e-02 | |N-| 1.9514e+01 lam -5.4787e+00 3.9872e+00 near0 812 1650 2042
+bsched it 270 beta 4.7 pres/(beta dY) 0.1491 rhat 0.01144 shat 0.0008927 rhat/shat 12.82 |Y| 4.982 |VRV| 4.98 |Z| 428.3
+it   270 lb 48554.1954 (cert 48554.1954, margin 0.00e+00, lazy) primal 48495.9683 pres 5.70e-02 dY 8.13e-02 npos 1520 cpu 165.59
+eigmon_step 271 since 6 kb 702 nneg 598 cheap_res 1.0826e-02 dW 8.0154e-02 theta -5.4797e+00 3.6641e-04 lam_hi 4.3929e+00
+eigmon_step 272 since 7 kb 702 nneg 593 cheap_res 1.8269e-02 dW 8.0002e-02 theta -5.4807e+00 6.9383e-04 lam_hi 4.3957e+00
+eigmon_step 273 since 8 kb 698 nneg 600 cheap_res 1.2351e-02 dW 7.9755e-02 theta -5.4817e+00 3.6807e-04 lam_hi 4.3983e+00
+eigmon_step 274 since 9 kb 698 nneg 593 cheap_res 1.8143e-02 dW 7.9626e-02 theta -5.4827e+00 6.5359e-04 lam_hi 4.4009e+00
+eigmon_step 275 since 10 kb 698 nneg 601 cheap_res 1.2554e-02 dW 7.9407e-02 theta -5.4836e+00 3.7476e-04 lam_hi 4.4035e+00
+eigmon s step 275 since 10 kb 698 nneg 601 true_nneg 691 | err 8.1402e-03 rel 4.166e-04 (diag- 1.598e-03 diag+ 1.133e-04 off 7.981e-03) miss 9.166e-03 miss_outside_block 9.136e-03 n_outside 83 | true_res 1.1565e-02 res_neg 9.2542e-03 cheap_res 1.2554e-02 dW 7.9407e-02 | |N-| 1.9538e+01 lam -5.4836e+00 3.9996e+00 near0 814 1650 2041
+eigmon_step 276 since 11 kb 698 nneg 594 cheap_res 1.7242e-02 dW 7.9299e-02 theta -5.4845e+00 6.3176e-04 lam_hi 4.4062e+00
+eigmon_step 277 since 12 kb 698 nneg 601 cheap_res 1.0024e-02 dW 7.9115e-02 theta -5.4855e+00 3.6861e-04 lam_hi 4.4088e+00
+eigmon_step 278 since 13 kb 698 nneg 594 cheap_res 1.5916e-02 dW 7.9012e-02 theta -5.4864e+00 6.2551e-04 lam_hi 4.4115e+00
+eigmon_step 279 since 14 kb 698 nneg 596 cheap_res 1.1798e-02 dW 7.8846e-02 theta -5.4873e+00 3.6739e-04 lam_hi 4.4142e+00
+eigmon_step 280 since 15 kb 698 nneg 594 cheap_res 1.6069e-02 dW 7.8758e-02 theta -5.4882e+00 6.1378e-04 lam_hi 4.4168e+00
+eigmon s step 280 since 15 kb 698 nneg 594 true_nneg 711 | err 9.7321e-03 rel 4.975e-04 (diag- 2.900e-03 diag+ 1.774e-04 off 9.288e-03) miss 1.019e-02 miss_outside_block 1.004e-02 n_outside 104 | true_res 1.6765e-02 res_neg 1.1110e-02 cheap_res 1.6069e-02 dW 7.8758e-02 | |N-| 1.9561e+01 lam -5.4882e+00 4.0116e+00 near0 817 1652 2041
+bsched it 280 beta 4.7 pres/(beta dY) 0.1503 rhat 0.01109 shat 0.0008624 rhat/shat 12.86 |Y| 5.006 |VRV| 5.005 |Z| 428.4
+it   280 lb 48558.0406 (cert 48558.0406, margin 0.00e+00, lazy) primal 48512.9098 pres 5.55e-02 dY 7.86e-02 npos 1523 cpu 171.61
+eigmon_step 281 since 16 kb 698 nneg 596 cheap_res 1.2922e-02 dW 7.8605e-02 theta -5.4891e+00 3.7400e-04 lam_hi 4.4194e+00
+eigmon_step 282 since 17 kb 698 nneg 593 cheap_res 1.6881e-02 dW 7.8522e-02 theta -5.4900e+00 6.0658e-04 lam_hi 4.4221e+00
+eigmon_step 283 since 18 kb 698 nneg 598 cheap_res 1.3533e-02 dW 7.8382e-02 theta -5.4908e+00 3.7797e-04 lam_hi 4.4247e+00
+eigmon_step 284 since 19 kb 698 nneg 597 cheap_res 1.6844e-02 dW 7.8304e-02 theta -5.4917e+00 5.9993e-04 lam_hi 4.4273e+00
+eigmon_step 285 since 20 kb 698 nneg 599 cheap_res 1.2716e-02 dW 7.8175e-02 theta -5.4925e+00 3.7775e-04 lam_hi 4.4299e+00
+eigmon s step 285 since 20 kb 698 nneg 599 true_nneg 701 | err 7.7454e-03 rel 3.955e-04 (diag- 1.749e-03 diag+ 1.066e-04 off 7.545e-03) miss 1.069e-02 miss_outside_block 1.066e-02 n_outside 101 | true_res 1.2801e-02 res_neg 9.1975e-03 cheap_res 1.2716e-02 dW 7.8175e-02 | |N-| 1.9583e+01 lam -5.4925e+00 4.0235e+00 near0 822 1652 2041
+eigmon_step 286 since 21 kb 698 nneg 596 cheap_res 1.5728e-02 dW 7.8101e-02 theta -5.4934e+00 5.9521e-04 lam_hi 4.4324e+00
+eigmon_step 287 since 22 kb 698 nneg 600 cheap_res 1.2819e-02 dW 7.7980e-02 theta -5.4942e+00 3.8355e-04 lam_hi 4.4350e+00
+eigmon_step 288 since 23 kb 698 nneg 594 cheap_res 1.5895e-02 dW 7.7911e-02 theta -5.4951e+00 5.8796e-04 lam_hi 4.4375e+00
+eigmon_step 289 since 24 kb 698 nneg 598 cheap_res 1.2824e-02 dW 7.7797e-02 theta -5.4959e+00 3.9450e-04 lam_hi 4.4401e+00
+eigmon_step 290 since 25 kb 698 nneg 595 cheap_res 1.5625e-02 dW 7.7729e-02 theta -5.4967e+00 5.8359e-04 lam_hi 4.4426e+00
+eigmon s step 290 since 25 kb 698 nneg 595 true_nneg 718 | err 9.2457e-03 rel 4.716e-04 (diag- 2.993e-03 diag+ 1.724e-04 off 8.746e-03) miss 1.047e-02 miss_outside_block 1.034e-02 n_outside 124 | true_res 1.6378e-02 res_neg 1.0561e-02 cheap_res 1.5625e-02 dW 7.7729e-02 | |N-| 1.9604e+01 lam -5.4967e+00 4.0350e+00 near0 823 1652 2041
+bsched it 290 beta 4.7 pres/(beta dY) 0.1518 rhat 0.01081 shat 0.000836 rhat/shat 12.93 |Y| 5.03 |VRV| 5.029 |Z| 428.5
+it   290 lb 48561.1878 (cert 48561.1878, margin 0.00e+00, lazy) primal 48522.5137 pres 5.44e-02 dY 7.62e-02 npos 1522 cpu 177.53
+eigmon_step 291 since 26 kb 698 nneg 598 cheap_res 1.4562e-02 dW 7.7620e-02 theta -5.4975e+00 4.0649e-04 lam_hi 4.4451e+00
+eigmon_step 292 since 27 kb 698 nneg 596 cheap_res 1.7099e-02 dW 7.7554e-02 theta -5.4983e+00 5.8397e-04 lam_hi 4.4475e+00
+eigmon_step 293 since 28 kb 698 nneg 597 cheap_res 1.2925e-02 dW 7.7450e-02 theta -5.4991e+00 4.1906e-04 lam_hi 4.4500e+00
+eigmon_step 294 since 29 kb 698 nneg 596 cheap_res 1.6847e-02 dW 7.7387e-02 theta -5.4999e+00 5.8917e-04 lam_hi 4.4524e+00
+eigmon_step 295 since 30 kb 698 nneg 598 cheap_res 1.5381e-02 dW 7.7287e-02 theta -5.5007e+00 4.2706e-04 lam_hi 4.4548e+00
+eigmon s step 295 since 30 kb 698 nneg 598 true_nneg 708 | err 7.5705e-03 rel 3.858e-04 (diag- 1.943e-03 diag+ 1.079e-04 off 7.316e-03) miss 9.236e-03 miss_outside_block 9.195e-03 n_outside 111 | true_res 1.3580e-02 res_neg 9.0887e-03 cheap_res 1.5381e-02 dW 7.7287e-02 | |N-| 1.9625e+01 lam -5.5007e+00 4.0461e+00 near0 828 1653 2041
+eigmon_step 296 since 31 kb 698 nneg 594 cheap_res 1.7050e-02 dW 7.7225e-02 theta -5.5014e+00 5.8637e-04 lam_hi 4.4572e+00
+eigmon_step 297 since 32 kb 698 nneg 597 cheap_res 1.3750e-02 dW 7.7128e-02 theta -5.5022e+00 4.3731e-04 lam_hi 4.4596e+00
+eigmon_step 298 since 33 kb 698 nneg 595 cheap_res 1.5949e-02 dW 7.7067e-02 theta -5.5030e+00 5.8301e-04 lam_hi 4.4619e+00
+eigmon_step 299 since 34 kb 698 nneg 595 cheap_res 1.3863e-02 dW 7.6973e-02 theta -5.5037e+00 4.4778e-04 lam_hi 4.4642e+00
+eigmon_step 300 since 35 kb 698 nneg 593 cheap_res 1.6101e-02 dW 7.6913e-02 theta -5.5045e+00 5.8240e-04 lam_hi 4.4666e+00
+eigmon s step 300 since 35 kb 698 nneg 593 true_nneg 721 | err 8.9240e-03 rel 4.543e-04 (diag- 3.101e-03 diag+ 1.663e-04 off 8.366e-03) miss 1.243e-02 miss_outside_block 1.232e-02 n_outside 132 | true_res 1.6236e-02 res_neg 1.0007e-02 cheap_res 1.6101e-02 dW 7.6913e-02 | |N-| 1.9644e+01 lam -5.5045e+00 4.0568e+00 near0 827 1653 2041
+bsched it 300 beta 4.7 pres/(beta dY) 0.1534 rhat 0.01054 shat 0.00081 rhat/shat 13.02 |Y| 5.052 |VRV| 5.051 |Z| 428.6
+it   300 lb 48564.2019 (cert 48564.2019, margin 4.44e-06) primal 48528.8512 pres 5.33e-02 dY 7.39e-02 npos 1524 cpu 183.98
+split it 300 arrow share of pres^2 0.477 of dY^2 0.995
+admm cross: 0 extra certificates
+RESULT node=0 m=47 lb=48564.20189290413 primal=48528.851198562552 status=hopeless iters=300 cpu=183.983 ms_per_iter=613.28 certs=2 cert_fail=0 refine=0 margin=4.6e-06 fathomed=0 restarts=0

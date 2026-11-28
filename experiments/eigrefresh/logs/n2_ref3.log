@@ -1,0 +1,187 @@
+settings 106 hash 569fd4584d3c3dc7
+setting dnn.depths 1:48 par policy
+setting dnn.maxgap 1 par policy
+setting dnn.giveup 300 par policy
+setting dnn.warm 1 par policy
+setting dnn.giveup_warm 100 par policy
+setting dnn.ext 20 par policy
+setting dnn.gamma1 1.0 par policy
+setting dnn.gamma 1.0 par policy
+setting dnn.cheb 3 par policy
+setting dnn.tight_lam 2 par policy
+setting dnn.gap_ratio 0 default policy
+setting dnn.gu_zone 0 par policy
+setting dnn.momentum 0 default policy
+setting dnn.beta 0.3 par policy
+setting dnn.refresh 40 par policy
+setting dnn.warm_y 2 par policy
+setting dnn.beta_sched two,f=1.6667,t=60,w=0.25,wc=0.7,force=1 par policy
+setting dnn.dscale 0 default policy
+setting dnn.dscale0 1 default policy
+setting dnn.dscale_until 0 default policy
+setting dnn.cross 2 par policy
+setting dnn.cross_first 5 par policy
+setting dnn.lazycert 1 par policy
+setting dnn.amx 1 par policy
+setting ship.bits 32 par policy
+setting cut.zone 0.012 par policy
+setting cut.maxdepth 1073741824 default policy
+setting cut.side 1 par policy
+setting cut.grid 5:10 par policy
+setting cut.regions "" default policy
+setting cut.regions.hash "" default policy
+setting cut.rounds 12 par policy
+setting cut.iters 200 par policy
+setting cut.k 1000 default policy
+setting cut.k5 0 default policy
+setting cut.k7 0 default policy
+setting cut.sub7 1000 default policy
+setting cut.kbox "" default policy
+setting cut.delta 50 default policy
+setting cut.stall 3 default policy
+setting cut.pgate "" default policy
+setting cut.nocap 1 default policy
+setting cut.freeze 1000 par policy
+setting cut.warmy 1 par policy
+setting cut.damp1 0.3 par policy
+setting cut.equip "" default policy
+setting cut.cp 100:1000 par policy
+setting cut.giveup "" default policy
+setting cut.giveup_depth 0 default policy
+setting cut.cp_iters 0 default policy
+setting cut.handover 32:0:25 par policy
+setting cut.cp_sweeps 3:1 par policy
+setting cut.cp_extrap 100:1:30:2 par policy
+setting cut.cp_wc_gap 150 par policy
+setting cut.cp_wc_deficit 0 default policy
+setting cut.cp_lazycert 0 default policy
+setting cut.xbar 0 default policy
+setting pool.on 1 par policy
+setting dnn.retry 1 par policy
+setting pool.cp 0 default policy
+setting branch.weighted 1 default policy
+setting branch.weight 0.5 default policy
+setting branch.xbar_lines 2 par policy
+setting branch.la_exp 32 par policy
+setting sb.depths "" default policy
+setting sb.k 4 default policy
+setting sb.all -1 default policy
+setting sb.iters 150 default policy
+setting sb.power 0:8,1:1 default policy
+setting sb.early 0 default policy
+setting sb.reuse 0 default policy
+setting sb.gap "" default policy
+setting fw.patience 0 default policy
+setting est.xbar 0 default policy
+setting est.xbar_mix 0.1 default policy
+setting par.hash "" default policy
+setting DNN_R32 0 default experiment
+setting DNN_FUSE 0 default experiment
+setting DNN_ADMM_WARM_BETA "" default experiment
+setting DNN_ADMM_WARM_DAMP "" default experiment
+setting QAP_EST_SEED "" default run
+setting QAP_EST_SURV "" default run
+setting QAP_EST_SAMPLE 1 default run
+setting QAP_EST_ALLOC auto default run
+setting QAP_EST_SAMPLE_W unif default run
+setting QAP_EST_BUDGET 0 default run
+setting QAP_EST_MIN_DIVES 1 default run
+setting QAP_EST_SAMPLE_DEPTHS "" default run
+setting QAP_EST_WARM_KEEP 8 default run
+setting QAP_EST_SPILL_MB 1000 default run
+setting QAP_EST_DIVES "" default run
+setting QAP_EST_DNN_TRACE 0 default run
+setting QAP_SB_PROGRESS "" default run
+setting QAP_DNN_WARM_DIR "" default run
+setting QAP_ALLOW_UNKNOWN 0 default run
+setting par.file "" default run
+setting QAP_DNN_TRACE "" default diagnostic
+setting QAP_DNN_TRACE_HIST 0 default diagnostic
+setting QAP_NODE_TRACE "" default diagnostic
+setting QAP_SB_LINES "" default experiment
+setting QAP_SB_TRACE "" default diagnostic
+setting QAP_DNN_POOL_CHECK 0 default diagnostic
+setting QAP_EST_HIST dive_history_nug25_2.txt default diagnostic
+setting QAP_EST_CHILD_DNN 0 default run
+setting QAP_EST_CHILD_QPB 0 default diagnostic
+setting QAP_XBAR_DEBUG 0 default diagnostic
+objective values are even integers: fathoming tolerance 1.95
+instance ../qaplib/wil50.dat n=50 lapack=OpenBLAS (prefix 'scipy_')
+node 0 fixed=3 m=47 shift=204.000000 cutoff=48814.050000
+admm cross 2 warm_damp 1:0
+bsched kind 1 beta 7.83349 (base 4.7) f 1.6667 t 60 f2 1 force 1 c 1 every 40 max 4 freeze 200 nodes 0 w 0.25
+bsched it 10 beta 7.83349 pres/(beta dY) 0.1686 rhat 0.5131 shat 0.013 rhat/shat 39.48 |Y| 1.477 |VRV| 1.284 |Z| 111.7
+it    10 lb 20295.3626 (cert 20295.3626, margin 4.63e-06) primal 4135.1236 pres 7.58e-01 dY 5.74e-01 npos 1893 cpu 2.82
+bsched it 20 beta 7.83349 pres/(beta dY) 0.1814 rhat 0.3949 shat 0.01083 rhat/shat 36.46 |Y| 1.72 |VRV| 1.607 |Z| 203.2
+it    20 lb 28258.9211 (cert 28258.9211, margin 0.00e+00, lazy) primal 6986.8455 pres 6.79e-01 dY 4.78e-01 npos 1608 cpu 5.19
+bsched it 30 beta 7.83349 pres/(beta dY) 0.1591 rhat 0.2891 shat 0.011 rhat/shat 26.28 |Y| 2.093 |VRV| 2.023 |Z| 280.6
+it    30 lb 36133.9687 (cert 36133.9687, margin 0.00e+00, lazy) primal 12784.8797 pres 6.05e-01 dY 4.86e-01 npos 1560 cpu 7.98
+bsched it 40 beta 7.83349 pres/(beta dY) 0.1727 rhat 0.1806 shat 0.00762 rhat/shat 23.71 |Y| 2.52 |VRV| 2.471 |Z| 338.2
+it    40 lb 41873.7639 (cert 41873.7639, margin 0.00e+00, lazy) primal 22847.3976 pres 4.55e-01 dY 3.36e-01 npos 1711 cpu 10.81
+bsched it 50 beta 7.83349 pres/(beta dY) 0.1467 rhat 0.1277 shat 0.00639 rhat/shat 19.99 |Y| 2.768 |VRV| 2.746 |Z| 377.1
+it    50 lb 45161.8123 (cert 45161.8123, margin 0.00e+00, lazy) primal 31894.0950 pres 3.54e-01 dY 3.08e-01 npos 1671 cpu 13.14
+split it 50 arrow share of pres^2 0.112 of dY^2 0.314
+bsched it 60 beta 7.83349 -> 4.7 (factor 1 of base)
+bsched it 60 beta 4.7 pres/(beta dY) 0.1798 rhat 0.1247 shat 0.005022 rhat/shat 24.83 |Y| 2.899 |VRV| 2.889 |Z| 400.3
+it    60 lb 46841.8091 (cert 46841.8091, margin 0.00e+00, lazy) primal 38239.2998 pres 3.62e-01 dY 4.28e-01 npos 1475 cpu 16.11
+bsched it 70 beta 4.7 pres/(beta dY) 0.2083 rhat 0.07287 shat 0.002673 rhat/shat 27.26 |Y| 3.123 |VRV| 3.11 |Z| 408.8
+it    70 lb 47658.7832 (cert 47658.7832, margin 0.00e+00, lazy) primal 42454.5523 pres 2.28e-01 dY 2.33e-01 npos 1535 cpu 19.19
+bsched it 80 beta 4.7 pres/(beta dY) 0.1884 rhat 0.05531 shat 0.002334 rhat/shat 23.7 |Y| 3.293 |VRV| 3.281 |Z| 414.3
+it    80 lb 47979.8951 (cert 47979.8951, margin 0.00e+00, lazy) primal 44558.4565 pres 1.82e-01 dY 2.06e-01 npos 1521 cpu 22.14
+bsched it 90 beta 4.7 pres/(beta dY) 0.1709 rhat 0.04418 shat 0.002159 rhat/shat 20.46 |Y| 3.491 |VRV| 3.48 |Z| 417.9
+it    90 lb 48160.0077 (cert 48160.0077, margin 0.00e+00, lazy) primal 45987.4794 pres 1.54e-01 dY 1.92e-01 npos 1522 cpu 25.65
+bsched it 100 beta 4.7 pres/(beta dY) 0.159 rhat 0.03687 shat 0.00203 rhat/shat 18.16 |Y| 3.681 |VRV| 3.671 |Z| 420.3
+it   100 lb 48266.6941 (cert 48266.6941, margin 0.00e+00, lazy) primal 46848.6336 pres 1.36e-01 dY 1.82e-01 npos 1521 cpu 28.55
+split it 100 arrow share of pres^2 0.373 of dY^2 0.835
+bsched it 110 beta 4.7 pres/(beta dY) 0.1497 rhat 0.03214 shat 0.001955 rhat/shat 16.44 |Y| 3.843 |VRV| 3.834 |Z| 422
+it   110 lb 48331.4151 (cert 48331.4151, margin 0.00e+00, lazy) primal 47331.9285 pres 1.24e-01 dY 1.76e-01 npos 1491 cpu 32.05
+bsched it 120 beta 4.7 pres/(beta dY) 0.146 rhat 0.02747 shat 0.001782 rhat/shat 15.41 |Y| 4.007 |VRV| 3.999 |Z| 423.2
+it   120 lb 48382.5716 (cert 48382.5716, margin 0.00e+00, lazy) primal 47692.0639 pres 1.10e-01 dY 1.60e-01 npos 1505 cpu 35.19
+bsched it 130 beta 4.7 pres/(beta dY) 0.1455 rhat 0.02423 shat 0.001627 rhat/shat 14.89 |Y| 4.144 |VRV| 4.138 |Z| 424.1
+it   130 lb 48416.1336 (cert 48416.1336, margin 0.00e+00, lazy) primal 47917.6430 pres 1.00e-01 dY 1.47e-01 npos 1509 cpu 38.35
+bsched it 140 beta 4.7 pres/(beta dY) 0.1464 rhat 0.02179 shat 0.001494 rhat/shat 14.59 |Y| 4.262 |VRV| 4.257 |Z| 424.8
+it   140 lb 48440.9487 (cert 48440.9487, margin 0.00e+00, lazy) primal 48061.6011 pres 9.29e-02 dY 1.35e-01 npos 1513 cpu 41.41
+bsched it 150 beta 4.7 pres/(beta dY) 0.1446 rhat 0.01989 shat 0.00141 rhat/shat 14.11 |Y| 4.36 |VRV| 4.355 |Z| 425.3
+it   150 lb 48458.8115 (cert 48458.8115, margin 0.00e+00, lazy) primal 48153.0208 pres 8.67e-02 dY 1.28e-01 npos 1490 cpu 44.98
+split it 150 arrow share of pres^2 0.495 of dY^2 0.920
+bsched it 160 beta 4.7 pres/(beta dY) 0.1445 rhat 0.01814 shat 0.001314 rhat/shat 13.81 |Y| 4.454 |VRV| 4.449 |Z| 425.8
+it   160 lb 48474.6033 (cert 48474.6033, margin 0.00e+00, lazy) primal 48244.3771 pres 8.08e-02 dY 1.19e-01 npos 1501 cpu 48.06
+bsched it 170 beta 4.7 pres/(beta dY) 0.1457 rhat 0.01684 shat 0.001231 rhat/shat 13.68 |Y| 4.537 |VRV| 4.533 |Z| 426.2
+it   170 lb 48488.0255 (cert 48488.0255, margin 0.00e+00, lazy) primal 48306.1634 pres 7.64e-02 dY 1.12e-01 npos 1509 cpu 51.12
+bsched it 180 beta 4.7 pres/(beta dY) 0.1471 rhat 0.01583 shat 0.001163 rhat/shat 13.62 |Y| 4.609 |VRV| 4.606 |Z| 426.5
+it   180 lb 48498.8090 (cert 48498.8090, margin 0.00e+00, lazy) primal 48346.9547 pres 7.30e-02 dY 1.06e-01 npos 1515 cpu 54.18
+bsched it 190 beta 4.7 pres/(beta dY) 0.1446 rhat 0.01484 shat 0.001123 rhat/shat 13.22 |Y| 4.669 |VRV| 4.666 |Z| 426.8
+it   190 lb 48508.2403 (cert 48508.2403, margin 0.00e+00, lazy) primal 48377.5859 pres 6.93e-02 dY 1.02e-01 npos 1507 cpu 57.81
+bsched it 200 beta 4.7 pres/(beta dY) 0.1447 rhat 0.0141 shat 0.001078 rhat/shat 13.08 |Y| 4.723 |VRV| 4.721 |Z| 427.1
+it   200 lb 48516.5939 (cert 48516.5939, margin 0.00e+00, lazy) primal 48403.9444 pres 6.66e-02 dY 9.79e-02 npos 1510 cpu 60.77
+split it 200 arrow share of pres^2 0.526 of dY^2 0.976
+bsched it 210 beta 4.7 pres/(beta dY) 0.145 rhat 0.01355 shat 0.001044 rhat/shat 12.98 |Y| 4.774 |VRV| 4.771 |Z| 427.3
+it   210 lb 48523.7720 (cert 48523.7720, margin 0.00e+00, lazy) primal 48429.8475 pres 6.47e-02 dY 9.49e-02 npos 1512 cpu 63.75
+bsched it 220 beta 4.7 pres/(beta dY) 0.1454 rhat 0.0131 shat 0.001016 rhat/shat 12.9 |Y| 4.819 |VRV| 4.817 |Z| 427.5
+it   220 lb 48530.3047 (cert 48530.3047, margin 0.00e+00, lazy) primal 48449.5682 pres 6.31e-02 dY 9.24e-02 npos 1517 cpu 67.05
+bsched it 230 beta 4.7 pres/(beta dY) 0.1431 rhat 0.01256 shat 0.0009967 rhat/shat 12.6 |Y| 4.858 |VRV| 4.856 |Z| 427.7
+it   230 lb 48536.2641 (cert 48536.2641, margin 0.00e+00, lazy) primal 48451.9233 pres 6.10e-02 dY 9.07e-02 npos 1510 cpu 70.67
+bsched it 240 beta 4.7 pres/(beta dY) 0.1432 rhat 0.01214 shat 0.0009689 rhat/shat 12.52 |Y| 4.893 |VRV| 4.892 |Z| 427.8
+it   240 lb 48541.6759 (cert 48541.6759, margin 0.00e+00, lazy) primal 48474.1783 pres 5.94e-02 dY 8.82e-02 npos 1513 cpu 73.70
+bsched it 250 beta 4.7 pres/(beta dY) 0.1438 rhat 0.01179 shat 0.000944 rhat/shat 12.49 |Y| 4.927 |VRV| 4.925 |Z| 428
+it   250 lb 48546.2131 (cert 48546.2131, margin 0.00e+00, lazy) primal 48488.2730 pres 5.81e-02 dY 8.60e-02 npos 1516 cpu 76.68
+split it 250 arrow share of pres^2 0.541 of dY^2 0.991
+bsched it 260 beta 4.7 pres/(beta dY) 0.1449 rhat 0.01144 shat 0.0009144 rhat/shat 12.51 |Y| 4.957 |VRV| 4.956 |Z| 428.1
+it   260 lb 48550.4200 (cert 48550.4200, margin 0.00e+00, lazy) primal 48499.4097 pres 5.67e-02 dY 8.33e-02 npos 1520 cpu 79.65
+bsched it 270 beta 4.7 pres/(beta dY) 0.1439 rhat 0.011 shat 0.0008894 rhat/shat 12.36 |Y| 4.984 |VRV| 4.983 |Z| 428.3
+it   270 lb 48554.4535 (cert 48554.4535, margin 0.00e+00, lazy) primal 48497.0090 pres 5.48e-02 dY 8.10e-02 npos 1520 cpu 83.32
+bsched it 280 beta 4.7 pres/(beta dY) 0.1448 rhat 0.01066 shat 0.0008603 rhat/shat 12.39 |Y| 5.009 |VRV| 5.007 |Z| 428.4
+it   280 lb 48558.3554 (cert 48558.3554, margin 0.00e+00, lazy) primal 48512.8422 pres 5.34e-02 dY 7.84e-02 npos 1521 cpu 86.40
+bsched it 290 beta 4.7 pres/(beta dY) 0.1461 rhat 0.01037 shat 0.0008338 rhat/shat 12.44 |Y| 5.032 |VRV| 5.031 |Z| 428.5
+it   290 lb 48561.3913 (cert 48561.3913, margin 0.00e+00, lazy) primal 48522.2796 pres 5.22e-02 dY 7.60e-02 npos 1521 cpu 89.55
+bsched it 300 beta 4.7 pres/(beta dY) 0.1476 rhat 0.01011 shat 0.0008073 rhat/shat 12.52 |Y| 5.054 |VRV| 5.053 |Z| 428.6
+it   300 lb 48564.3457 (cert 48564.3457, margin 4.44e-06) primal 48529.0006 pres 5.11e-02 dY 7.36e-02 npos 1522 cpu 92.58
+split it 300 arrow share of pres^2 0.515 of dY^2 0.995
+admm cross: 0 extra certificates
+profile (s): forward 9.786  eig 65.843  expand 6.606  Y/Z-step 8.909  certify 0.888
+eig split (s): full ssyevd 5.434 (10 refreshes, K=2117)  filter+RR 47.935 (290 steps, mean kb 648, mean nneg 546)  form R 4.877
+refresh split (s): ssytrd 3.655  sstedc 0.959  sormtr 0.795
+step split (ms per subspace step): weyl 0.0  convert 0.0  pack 7.7  W*Y 76.5  cheb 3.5  cholqr 22.5  rr-gemm 13.8  rr-eig 27.7  x-upd 13.5
+form R (ms per iteration): F 1.3  syrk 21.5  symmetrize 16.3
+refresh reasons: scheduled 10  weyl bound 0  block too small 0  factorization failed 0  (block grown 4 times)
+RESULT node=0 m=47 lb=48564.34569614206 primal=48529.000551265446 status=hopeless iters=300 cpu=92.578 ms_per_iter=308.59 certs=2 cert_fail=0 refine=0 margin=4.63e-06 fathomed=0 restarts=0

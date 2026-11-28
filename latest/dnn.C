@@ -162,6 +162,10 @@ void F77(dpotrf)(const char *uplo, const lapack_int *n, double *a, const lapack_
                  lapack_int *info, size_t);
 void F77(spotrf)(const char *uplo, const lapack_int *n, float *a, const lapack_int *lda,
                  lapack_int *info, size_t);
+void F77(dgemm)(const char *ta, const char *tb, const lapack_int *m, const lapack_int *n,
+                const lapack_int *k, const double *alpha, const double *a, const lapack_int *lda,
+                const double *b, const lapack_int *ldb, const double *beta, double *c,
+                const lapack_int *ldc, size_t, size_t);
 void F77(sgemm)(const char *ta, const char *tb, const lapack_int *m, const lapack_int *n,
                 const lapack_int *k, const float *alpha, const float *a, const lapack_int *lda,
                 const float *b, const lapack_int *ldb, const float *beta, float *c,
@@ -987,6 +991,92 @@ bool proj_psd(Work &w, const double *Win, double *Rout, int *npos, bool single =
   return true;
 }
 
+
+/*
+ Diagnostic (EIGMON=N in the environment; experiments/eigrefresh): what the tracker's
+ projection misses. Every subspace step prints the free residual monitor
+ ||W Y - Y H||_F^2 = ||W Y||_F^2 - ||H||_F^2 (Y orthonormal, H = Y'WY) and ||W - Wprev||_F;
+ every N-th step also takes an exact double eigendecomposition of W and prints the error
+ of the tracked negative part against the true one. Nothing in the iteration changes.
+*/
+struct EigMon {
+  int every = -1; long step = 0;
+  std::vector<float> Wprev; std::vector<double> A, lam, work, C, Xd; std::vector<lapack_int> iwork;
+  double t2 = 0, h2 = 0, dW = 0;
+  FILE *spec = NULL;
+};
+static EigMon &eigmon()
+{
+  static thread_local EigMon m;
+  if (m.every < 0) {
+    const char *e = getenv("EIGMON"); m.every = e ? atoi(e) : 0;
+    const char *f = getenv("EIGMON_SPEC"); if (m.every > 0 && f) m.spec = fopen(f, "w");
+  }
+  return m;
+}
+// X: K x kb Ritz vectors (fp32, ascending theta), nneg of them negative. tag: 's' subspace step, 'f' before a refresh
+static void eigmon_shadow(EigMon &m, const double *Win, const float *X, const float *theta, lapack_int K, lapack_int kb,
+                          int nneg, int since, char tag)
+{
+  const size_t kk = (size_t)K * K;
+  m.A.assign(Win, Win + kk); m.lam.resize(K);
+  lapack_int lwork = 1 + 6 * K + 2 * K * K, liwork = 3 + 5 * K, info = 0;
+  m.work.resize(lwork); m.iwork.resize(liwork);
+  F77(dsyevd)("V", "L", &K, m.A.data(), &K, m.lam.data(), m.work.data(), &lwork, m.iwork.data(), &liwork, &info, 1, 1);
+  if (info != 0) { printf("eigmon: dsyevd failed %d\n", (int)info); return; }
+  const double *lam = m.lam.data();
+  int nt = 0; while (nt < K && lam[nt] < 0) nt++;
+  // C = U'X (K x kb), double
+  m.Xd.resize((size_t)K * kb); for (size_t t = 0; t < (size_t)K * kb; t++) m.Xd[t] = X[t];
+  m.C.resize((size_t)K * kb);
+  const double one = 1, zero = 0;
+  F77(dgemm)("T", "N", &K, &kb, &K, &one, m.A.data(), &K, m.Xd.data(), &K, &zero, m.C.data(), &K, 1, 1);
+  // N_trk = sum_{i<nneg} theta_i x_i x_i', N_true = sum_{j<nt} lam_j u_j u_j'. In the U basis:
+  // ||N_trk - N_true||^2 = sum_{a,b} (sum_i theta_i c_ai c_bi - lam_a [a=b<nt])^2, formed exactly (K x K).
+  std::vector<double> &M = m.A;   // U no longer needed: M = C_neg Theta C_neg'
+  {
+    std::vector<double> Cs((size_t)K * std::max(1, nneg));
+    for (int i = 0; i < nneg; i++) for (int a = 0; a < K; a++) Cs[(size_t)i * K + a] = m.C[(size_t)i * K + a] * theta[i];
+    lapack_int nn = nneg;
+    if (nneg > 0) F77(dgemm)("N", "T", &K, &K, &nn, &one, Cs.data(), &K, m.C.data(), &K, &zero, M.data(), &K, 1, 1);
+    else std::fill(M.begin(), M.end(), 0.0);
+  }
+  double err2 = 0, negtrue2 = 0, off2 = 0, diagneg2 = 0, diagpos2 = 0;
+  for (int b = 0; b < K; b++)
+    for (int a = 0; a < K; a++) {
+      double v = M[(size_t)b * K + a];
+      if (a == b) {
+        if (a < nt) { v -= lam[a]; negtrue2 += lam[a] * lam[a]; diagneg2 += v * v; } else diagpos2 += v * v;
+      } else off2 += v * v;
+      err2 += v * v;
+    }
+  // captured weight of each true negative direction in span(X_neg) and in the block; true residual of the block
+  double miss2 = 0, missblk2 = 0, res2 = 0, resneg2 = 0, th2 = 0;
+  int nout = 0;
+  for (int a = 0; a < nt; a++) {
+    double wn = 0, wb = 0;
+    for (int i = 0; i < kb; i++) { const double c = m.C[(size_t)i * K + a]; if (i < nneg) wn += c * c; wb += c * c; }
+    miss2 += lam[a] * lam[a] * std::max(0.0, 1 - wn); missblk2 += lam[a] * lam[a] * std::max(0.0, 1 - wb);
+    if (wb < 0.5) nout++;
+  }
+  for (int i = 0; i < kb; i++) {
+    double r = 0;
+    for (int a = 0; a < K; a++) { const double c = m.C[(size_t)i * K + a], d = lam[a] - theta[i]; r += d * d * c * c; }
+    res2 += r; if (i < nneg) { resneg2 += r; th2 += (double)theta[i] * theta[i]; }
+  }
+  // spectrum near zero
+  const double sc = std::max(fabs(lam[0]), fabs(lam[K - 1]));
+  int n3 = 0, n2 = 0, n1 = 0;
+  for (int a = 0; a < K; a++) { const double x = fabs(lam[a]) / sc; n3 += x < 1e-3; n2 += x < 1e-2; n1 += x < 1e-1; }
+  printf("eigmon %c step %ld since %d kb %d nneg %d true_nneg %d | err %.4e rel %.3e (diag- %.3e diag+ %.3e off %.3e) "
+         "miss %.3e miss_outside_block %.3e n_outside %d | true_res %.4e res_neg %.4e cheap_res %.4e dW %.4e | "
+         "|N-| %.4e lam %.4e %.4e near0 %d %d %d\n",
+         tag, m.step, since, (int)kb, nneg, nt, sqrt(err2), sqrt(err2 / std::max(1e-300, negtrue2)), sqrt(diagneg2),
+         sqrt(diagpos2), sqrt(off2), sqrt(miss2), sqrt(missblk2), nout, sqrt(res2), sqrt(resneg2),
+         sqrt(std::max(0.0, m.t2 - m.h2)), m.dW, sqrt(negtrue2), lam[0], lam[K - 1], n3, n2, n1);
+  if (m.spec) { fprintf(m.spec, "%ld", m.step); for (int a = 0; a < K; a++) fprintf(m.spec, " %.6e", lam[a]); fprintf(m.spec, "\n"); fflush(m.spec); }
+}
+
 /*
  R = P_psd(W) approximately, by tracking the negative eigenspace of W from
  one ADMM iteration to the next (DNN_EIG_SUBSPACE). W changes little per
@@ -1025,6 +1115,12 @@ bool proj_psd_subspace(Work &w, const double *Win, double *Rout, int *npos, int 
   w.wf_ready = false;
   w.sp[1] += (thread_cpu() - tw0) * 1e3;
   w.amx_packed = false;   // W changed: the AMX pack is rebuilt at the first product
+  EigMon &mon = eigmon();
+  if (mon.every > 0) {
+    mon.step++;
+    if (mon.Wprev.size() == kk) { double d2 = 0; for (size_t t = 0; t < kk; t++) { const double d = (double)Wf[t] - mon.Wprev[t]; d2 += d * d; } mon.dW = sqrt(d2); }
+    mon.Wprev.assign(Wf, Wf + kk);
+  }
   if (tight_lam > 0 && w.have_basis) {
     // lam_hi from shifted power steps on the top eigenvector of the last full
     // refresh, carried along. The shift by |most negative Ritz value| makes
@@ -1198,6 +1294,12 @@ bool proj_psd_subspace(Work &w, const double *Win, double *Rout, int *npos, int 
       for (int j = i + 1; j < kb; j++)
         G[(size_t)i * kb + j] = G[(size_t)j * kb + i] =
             0.5f * (G[(size_t)i * kb + j] + G[(size_t)j * kb + i]);
+    if (mon.every > 0) {
+      double t2 = 0, h2 = 0;
+      for (size_t t = 0; t < nb; t++) t2 += (double)T[t] * T[t];
+      for (size_t t = 0; t < (size_t)kb * kb; t++) h2 += (double)G[t] * G[t];
+      mon.t2 = t2; mon.h2 = h2;
+    }
     w.sp[6] += (thread_cpu() - tc0) * 1e3; tc0 = thread_cpu();
     {
       lapack_int lwork = (lapack_int)w.eworkf.size(), liwork = (lapack_int)w.eiwork.size(),
@@ -1216,6 +1318,11 @@ bool proj_psd_subspace(Work &w, const double *Win, double *Rout, int *npos, int 
     while (nneg < kb && theta[nneg] < 0) nneg++;
     w.prof[6] += thread_cpu() - ts0;
     w.since_refresh++; w.n_sub++; w.sum_kb += kb; w.sum_nneg += nneg;
+    if (mon.every > 0) {
+      printf("eigmon_step %ld since %d kb %d nneg %d cheap_res %.4e dW %.4e theta %.4e %.4e lam_hi %.4e\n", mon.step,
+             w.since_refresh, (int)kb, nneg, sqrt(std::max(0.0, mon.t2 - mon.h2)), mon.dW, theta[0], theta[kb - 1], w.lam_hi);
+      if (mon.step % mon.every == 0) eigmon_shadow(mon, Win, X, theta.data(), K, kb, nneg, w.since_refresh, 's');
+    }
     w.theta_top = theta[kb - 1];
     if (nneg > kb - (guard + 1) / 2) {
       // block too small: the negative count grew into the guard. Rather than
@@ -2091,12 +2198,28 @@ DNNResult dnn_bound(const MAT *A, const MAT *B, const MAT *C, double shift,
     bool check = regular || it == cross_at || first_extra;
     if (it == cross_at || first_extra) { cross_at = -1; cross_extra++; }
     bool rstep_cert = check && !par.prototype_cert;
-    bool okp = par.eig_mode == DNN_EIG_SUBSPACE
-                   ? proj_psd_subspace(w, w.W.data(), w.R.data(), &npos, par.refresh,
-                                       par.cheb_degree, std::max(8, w.K / guard_div), par.tight_lam,
+    // diagnostics (experiments/eigrefresh): EIGSWITCH=N: an exact (full ssyevd) R-step for the first N
+    // iterations, the tracker after; EIGREF_AT=a,b,...: a full refresh at these iterations as well
+    static const int eig_switch = getenv("EIGSWITCH") ? atoi(getenv("EIGSWITCH")) : 0;
+    static const std::string eig_ref_at = getenv("EIGREF_AT") ? std::string(",") + getenv("EIGREF_AT") + "," : "";
+    static const bool eig_exact_warm = getenv("EIGEXACT_WARM") != NULL;   // warm calls take the exact R-step
+    static const int eig_ref_warm = getenv("EIGREF_WARM") ? atoi(getenv("EIGREF_WARM")) : 0;   // warm calls' refresh interval
+    const int refresh_now = warm_call && eig_ref_warm > 0 ? eig_ref_warm : par.refresh;
+    // EIGSWITCH_WARM=N: warm calls take the exact R-step for their first N iterations; EIGDEG_WARM=D:N: warm calls
+    // filter at degree D for their first N iterations
+    static const int eig_switch_warm = getenv("EIGSWITCH_WARM") ? atoi(getenv("EIGSWITCH_WARM")) : 0;
+    static int eig_deg_warm = 0, eig_deg_warm_n = 0;
+    static const bool eig_deg_read = getenv("EIGDEG_WARM") && sscanf(getenv("EIGDEG_WARM"), "%d:%d", &eig_deg_warm, &eig_deg_warm_n) == 2;
+    const int degree_now = eig_deg_read && warm_call && it <= eig_deg_warm_n ? eig_deg_warm : par.cheb_degree;
+    const bool eig_exact_now = par.eig_mode == DNN_EIG_SUBSPACE &&
+                               (it <= eig_switch || (warm_call && (eig_exact_warm || it <= eig_switch_warm)));
+    if (!eig_ref_at.empty() && eig_ref_at.find("," + std::to_string(it) + ",") != std::string::npos) w.since_refresh = par.refresh;
+    bool okp = par.eig_mode == DNN_EIG_SUBSPACE && !eig_exact_now
+                   ? proj_psd_subspace(w, w.W.data(), w.R.data(), &npos, refresh_now,
+                                       degree_now, std::max(8, w.K / guard_div), par.tight_lam,
                                        rstep_cert)
                    : proj_psd(w, w.W.data(), w.R.data(), &npos,
-                              par.eig_mode == DNN_EIG_SINGLE, rstep_cert);
+                              par.eig_mode == DNN_EIG_SINGLE || eig_exact_now, rstep_cert);
     if (!okp) {
       fprintf(stderr, "dnn: the solve stops with status error at iteration %d (m = %d, %s start)\n", it, m,
               warm_call ? "warm" : "cold");
