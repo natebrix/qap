@@ -124,3 +124,5 @@ falls back to the QR algorithm, and an error exit certifies its stored multiplie
 567.9895 and esc16a 62.5627, as before. To do: `make`, rerun nug25 on the laptop, replace the paper's entry.
 Also fixed in `root_bound.sh`: the plain arm's `dnn.giveup = 0` line was not reaching the par file (the
 recipe's give-up was removed all the same, and 0 is the default, so no result changes).
+
+nug25 rerun on the laptop Nov 27 with the fix: 3,625.8559, `status iter_limit`, 4,000 iterations. The paper's entry (3,626) is now the laptop's; note removed.
