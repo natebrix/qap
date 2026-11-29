@@ -1,6 +1,6 @@
 # line_truth: what a branching line costs, read from wil50's own tree
 
-Nov 27-28, cloud container (4 cores), session branch `claude/cool-babbage-ilnogj`. The question: at the nodes
+Nov 27-29, cloud container (4 cores), session branch `claude/cool-babbage-ilnogj`. The question: at the nodes
 that carry wil50's work, is the line the run branches on the cheapest one, and can a strong-branching firing
 find a cheaper one? The evidence is the published tree of the live run `wil50-261126` (qap `coord/tree.py`,
 fetched through the site's proxy by `fetch_tree.py`, never from the bucket) and firings run here at its nodes.
@@ -33,6 +33,16 @@ lines by its own score and takes a column, c9 or c49.
   best line at all six truth nodes of tho30 and tho40 (measured ends). No power does all four: powers 1 and 2
   miss at wil50 and sko42, powers 3 and up miss at the truth nodes. The constant was chosen on these same 23
   nodes (4 misses one wil50 node, 6 one truth node), so this is a fit, not a test.
+- **Tested where it was not fitted, and measured to the end** (Nov 28-29). At four more depth-2 nodes of
+  wil50, ones whose subtrees under r31 the run had closed, a firing scored by that form takes c9 at all four
+  (the plain sum at two). Every open child of c9 was then solved here to the end, cold, under the run's
+  recipe. At the three nodes finished so far the children cost **0.29 to 0.42** of what the run spent under
+  r31 (34.8 CPU h against 104.6), **0.41** over the three once the cold start's own advantage is taken out
+  (0.35 to 0.51), and **0.48** with the whole firing added (0.42 to 0.59). The price said 0.48 to 0.54. The
+  fourth node is running. [m]
+- **The solver has the form as a setting, `sb.exp`, off by default** (session branch; no recipe sets it).
+  Its unit is the node's own gap, known before any child is solved, so it works with `sb.early`; with that
+  unit any L from 4.5 to 8 takes the cheap line at all 24 fired nodes of wil50 and sko42.
 
 ## The pieces
 
@@ -56,6 +66,10 @@ lines by its own score and takes a column, c9 or c49.
 | `d2/par/d2_i300_k1.par`, `d2/iters.py`, `d2/iters.txt` | the 300-iteration firing at 21:1,45:0 against the 150-iteration one and the final bounds |
 | `s42/run.sh`, `s42/chain.sh`, `s42/par/d2.par`, `s42/runs/`, `lines_price_s42.txt` | the same firings at sko42-261124's eight heaviest depth-2 nodes, priced against that run's closed tree |
 | `truth_powers.py`, `truth_powers.txt` | the score forms at the six truth nodes of tho30 and tho40 |
+| `score_norm.py`, `score_norm.txt` | the exponential score with two units, the node's largest shortfall and the node's gap, at every firing |
+| `d2/e2e.sh`, `d2/par/d2_k1.par`, `d2/e2e_pick.py`, `d2/e2e_firing/` | the end-to-end measurement: firings at four closed depth-2 nodes (c9, c49, r31 and the top row and column), the line the exponential score takes, the list of its open children |
+| `d2/line.sh`, `d2/e2e/` | those children solved to the end under the run's recipe, resumable (`done.txt`: a line a child) |
+| `d2/e2e.py SHARDDIR`, `d2/e2e.txt` | the comparison with what the run spent under r31 at the same nodes |
 
 ## The size law, and the price of a line
 
@@ -215,8 +229,74 @@ and c9 0.52, so the gap between the rows is wider than this column shows.) L = 5
 miss. Three cautions. The constant was picked on these 23 nodes and the window is one wide. The wil50 and sko42
 columns are prices by an exponential law, so an exponential score agreeing with them is partly the law agreeing
 with itself; the truth nodes are the independent column, and there every form up to L = 5 ties with the plain
-sum. And the truth nodes' shortfalls are first-solve bounds while the others are a firing's. The solver has
-powers only (`sb.power`); this form would be a new setting.
+sum. And the truth nodes' shortfalls are first-solve bounds while the others are a firing's.
+
+**The unit.** A power's choice does not depend on the unit; the exponential's does, and smax is known only
+when every child of every line is solved, which is what `sb.early` exists to avoid. The node's own gap (the
+cutoff less the node's bound) is known beforehand. `score_norm.txt` runs both units over every firing (wil50
+depth 2 now eight nodes, sko42 depth 2 eight, wil50 depth 1 eight). The gap is 1.05 to 1.23 of smax at wil50's
+depth-2 nodes, and the size law's slope times the gap is 4.8 to 8.6 there: the constant the law itself would
+give. With the gap as the unit, L from 4.5 to 10 takes c9 at all eight wil50 nodes (mean price 0.50 of r31),
+L from 4.5 to 8 the cheapest-priced lines at sko42 (0.97 of the run's; 1.01 at 4, 0.99 at 9), and L up to 6.5
+keeps r45 at wil50's depth 1 (from 7 on it moves to c9 or c40 at some nodes, cheaper by price). So the window
+that was one wide with smax is 4.5 to 8 with the gap. At two nodes the gap is under smax (0.60 at sko42's
+22:0,40:41, 0.44 at wil50's 21:11): a child's 150-iteration bound falls below its parent's there. The truth
+nodes have no saved node bound, so the gap unit cannot be run on them; on smax they hold through L = 5.75
+(`truth_powers.txt`), and since the gap is normally the larger, an L of 5 on the gap is the milder score.
+
+**In the solver** (`sb.exp`, RUNNING.md; `latest/bnb.C`, `latest/settings.C`; session branch only, default
+off, hashed only when set, so the settings hashes of the wil50, sko42 and sko49 recipes are unchanged): from
+the depth given, a child's term is exp(L x shortfall / the node's gap) - 1 in place of the power, on the full
+path and on `sb.early`'s. Replayed on the saved firing at 21:21,45:1 with `sb.exp = 5` (every child reused,
+no solve): c9 277.5, c49 322.6, r31 530.5, r0 530.6, so c9, where the plain sum had taken c49 (11.73 against
+11.86). With `sb.early = 1` the same choice from 115 of the 188 children: r0 is dropped after 8 children and
+r31 after 13. `tests/sb_test.py` checks that `sb.exp = 0` is the power's tree and that the early path takes
+the full path's lines; at its two instances the exponential takes the same lines as the power, so the suite
+does not test a changed choice. The replay does.
+
+## Measured to the end: c9 against r31 at four closed nodes
+
+The price needed a measurement: a line other than the run's solved in full at a depth-2 node of wil50. The
+four heaviest nodes are far too large for this container, so `d2/e2e.sh` takes four depth-2 nodes whose
+subtrees the run had closed by Nov 28 (30 to 44 CPU h each under r31, 182 to 195 units short), nodes
+that had no part in choosing the score's form or constant. At each: a firing over c9, c49, r31 and the top row
+and column by marginal score (150 iterations, plain sum, no early stop); the line the exponential score takes
+on the firing's shortfalls (`d2/e2e_firing/pick.txt`); every child of that line still open, solved to the end
+from a cold start under the live run's recipe (`wil50_d2r10_g150xl2_sb.par`), one core each.
+
+The score takes c9 at all four. The firing's own plain sum takes c9 at two, c0 at one (21:1,45:2) and c49 at
+one (21:21,45:1). By the law in firing units c9 prices at 0.49, 0.53, 0.48 and 0.54 of r31, c49 at 0.61 to
+0.70. `d2/e2e.txt`, CPU hours:
+
+| node | the run, under r31's children | c9's open children | solved here | the law's price for them | here / run | over 0.81 | with the whole firing |
+|---|---|---|---|---|---|---|---|
+| 21:1,45:21 | 30.6 (2,974 nodes) | 24 | 12.75 (2,329 nodes) | 9.9 | 0.42 | 0.51 | 0.59 |
+| 21:20,45:2 | 36.6 (3,616) | 28 | 11.36 (1,699) | 9.5 | 0.31 | 0.38 | 0.44 |
+| 21:1,45:2 | 37.3 (4,390) | 29 | 10.67 (1,791) | 9.7 | 0.29 | 0.35 | 0.42 |
+| 21:21,45:1 | 43.9 (4,345) | 28 | running: 22 done | 12.3 | | | |
+| the three finished | 104.6 | | 34.77 | | 0.33 | 0.41 | 0.48 |
+
+How to read the three ratios. The node's own solve is left out on both sides. *Here / run* is raw. *Over 0.81*:
+a cold start in this container is not the run's warm start on its machines; r31's own children solved cold
+here cost 0.81 of what the run spent on the same 23 children (`d2/kids.txt`: 6.70 h against 8.24), so the raw
+ratio flatters c9 by about that. That factor comes from 23 children at another node and ranges from x0.51 to
+x1.78 by child; it is the weakest number in the row. *With the whole firing*: plus every solve of the firing
+as it was run here, four or five lines in full with no early stop (2.2 to 2.6 CPU h), the dearest way to have
+found the line. In the solver the firing would be cheaper (`sb.early` stopped the replay above at 115 of 188
+children, and `sb.reuse` hands the chosen line's solves to its children), and the run's side already carries
+r31's 48 first solves, so the true figure lies between the last two columns.
+
+So c9 is worth what it was priced at, or better: 0.35 to 0.51 against prices of 0.48 to 0.54. The law
+underprices both sides at these nodes: c9's children cost 1.1 to 1.3 times their price here, and r31's
+children cost the run 1.5 to 2 times theirs (the law prices r31 at 0.49 to 0.66 of what the run spent). The
+children under 50 units short, which the law has at a few minutes, cost 1.9 times their price: a cold child
+pays for its own first solve whatever its size. The dearest child (21:1,45:21,25:9, 155 short) took 3.82 h
+against a price of 2.18.
+
+What this does not measure: the same line found and solved inside one run of the solver (early stop, reuse,
+warm starts), and nodes of the size that carry the run. These four hold 148 CPU h of the run's 13,100 in
+the tree of Nov 28; the four heaviest nodes, where c9 prices at the same 0.52, are priced at 400 to 860 CPU h
+under r31 each and are still open.
 
 ## Does the pricing hold? The checks
 
@@ -242,14 +322,15 @@ three and within 0.83 of it at the other two (c9). The depth-1 exponent is worth
 
 ## What is not shown
 
-- No line but r31 has been solved in full at these nodes: 0.52 is a price, not a measurement. The solved
-  children reach 100 units of final shortfall (459 nodes); the children that carry a line's price are 200 and
-  over, and only r31's have subtrees, most still open. An end-to-end run is the measurement.
-- Final bounds for c9 and c49 at one node of the four; the other three are by model.
-- A line other than the run's solved to the end at a depth-2 node of wil50 small enough to finish here: the
-  measurement that would turn 0.52 from a price into a number.
-- The exponential score in the solver, and any node where it was not also the fit.
-- Four nodes, the heaviest (a quarter of the run's CPU so far at the time of the firings). Whether nodes 200
-  to 250 short behave the same is not known.
+- At the four heaviest nodes no line but r31 has been solved in full: 0.52 there is still a price. The
+  measurement above is at nodes 182 to 195 short; the heavy ones are 295 to 327, with children 200 short
+  whose subtrees only r31 has, most still open.
+- Final bounds for c9 and c49 at one node of the heavy four; the other three are by model.
+- A run of the solver with `sb.exp` and `sb.early` (and `sb.reuse`) at depth 2 from start to end at one node:
+  the total with the firing as the solver would run it. The measurement above was assembled from a firing
+  and separate cold solves.
+- Depth 2 only. The score's form at depths 0 and 1, where the live recipe fires, is untested beyond the eight
+  depth-1 firings, where L = 5 on the gap takes the run's line.
+- The cold-start factor 0.81 comes from 23 children at one other node.
 - What rule 9 would take at depth 2 of wil50 was not run. Rule 10 at depth 2 came to wil50 from sko42, where it
   halved rule 9's nodes on five subtrees (`../branching_lab/ucheap`); it was not measured on wil50.
