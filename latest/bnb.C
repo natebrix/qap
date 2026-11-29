@@ -145,10 +145,10 @@ static void node_trace(const char *file, const QAPAssignment &a, char outcome,
 }
 
 // DNN strong branching (sb.*; experiments/branching_lab/root). Off while sb_max_depth < 0.
-// sb_gap, sb_power: (depth, value) pairs by increasing depth, from sb.gap and sb.power: a node takes
-// the pair with the largest depth that is at most its own.
+// sb_gap, sb_power, sb_exp: (depth, value) pairs by increasing depth, from sb.gap, sb.power and sb.exp: a
+// node takes the pair with the largest depth that is at most its own.
 int sb_min_depth = 0, sb_max_depth = -1;
-static std::vector<std::pair<int, double>> sb_gap, sb_power;
+static std::vector<std::pair<int, double>> sb_gap, sb_power, sb_exp;
 
 // "D:V[,D:V...]" with increasing depths D and V >= lo into pairs; false when it does not parse
 static bool sb_depth_list(const char *text, double lo, std::vector<std::pair<int, double>> &out)
@@ -206,6 +206,12 @@ void sb_apply_settings()
 	      << " (sb.depths) and P >= 0.01, not '" << power << "'" << std::endl;
     exit(2);
   }
+  const char *expo = setting_s("sb.exp");
+  const std::string elist = !*expo || strchr(expo, ':') ? std::string(expo) : std::string("0:") + expo;   // a bare L: every depth
+  if (!sb_depth_list(elist.c_str(), 0.0, sb_exp)) {
+    std::cerr << "sb.exp needs L or D:L[,D:L...] with increasing depths D and L >= 0, not '" << expo << "'" << std::endl;
+    exit(2);
+  }
   sb_min_depth = dmin;
   sb_max_depth = dmax;
   std::cout << "DNN strong branching at depths " << dmin << "-" << dmax << ": " << setting_s("sb.k")
@@ -213,6 +219,7 @@ void sb_apply_settings()
   if (setting_i("sb.all") >= 0) std::cout << " (every line through depth " << setting_s("sb.all") << ")";
   std::cout << ", " << setting_s("sb.iters") << " iterations a child, score sum of shortfall^P with P " << power
 	    << " (from depth D: P)";
+  if (*expo) std::cout << ", or of exp(L shortfall / the node's gap) - 1 with L " << expo << " (from depth D: L; 0: the power)";
   if (*gap) std::cout << ", relative gap at least " << gap << " (from depth D: G)";
   std::cout << std::endl;
 #else
@@ -265,7 +272,10 @@ static void sb_progress_load(const char *file)
 // child's own first solve the CP form); no give-up, no cut phase. A child's bound is never taken below
 // QPB's for it (a pooled solve can end without a certificate). A line's score is the sum
 // over its children of shortfall^P (shortfall: cutoff - the child's bound, 0 when it fathoms or QPB
-// drops it), P from sb.power = D:P,... by depth. The default is 8 at the root and 1 below. At a root
+// drops it), P from sb.power = D:P,... by depth, or with sb.exp = D:L,... of exp(L shortfall / gap) - 1,
+// gap the cutoff less the node's bound (experiments/line_truth: a subtree's work is exponential in its
+// root's shortfall, and at wil50's and sko42's depth-2 nodes this form took the cheap line where the
+// plain sum did not). The default is the power, 8 at the root and 1 below. At a root
 // the children are all far from fathoming and a row is as bad as its worst ones: the plain sum picked
 // the worst tree run at nug30 and at tho30, the 8th power the best row run at nug30 and production's
 // at tho30. Below the root many children fathom or nearly, their number counts, and the sum did
@@ -287,6 +297,8 @@ static bool dnn_strong_branch(QAP *q, const QAPAssignment &node, int n, int m, c
   double min_gap = 0.0, power = 1.0;
   if (sb_at_depth(sb_gap, node.depth, min_gap) && rel_gap < min_gap) return false;
   sb_at_depth(sb_power, node.depth, power);
+  double exp_l = 0.0;   // sb.exp at this depth (0: the power)
+  sb_at_depth(sb_exp, node.depth, exp_l);
   static const int sb_k = (int)setting_i("sb.k"), sb_all = (int)setting_i("sb.all"), sb_iters = (int)setting_i("sb.iters");
   static const int warm_y = (int)setting_i("dnn.warm_y");
   static const int pool_on = (int)setting_i("pool.on"), cut_side = (int)setting_i("cut.side");
@@ -479,6 +491,12 @@ static bool dnn_strong_branch(QAP *q, const QAPAssignment &node, int n, int m, c
   };
   static const int sb_early = (int)setting_i("sb.early"), sb_reuse = (int)setting_i("sb.reuse");
   double smax = 0.0;
+  // the largest shortfall a child of this node can have (the cutoff less the node's bound), known before any
+  // solve: the unit of sb.early's scores and of sb.exp's
+  const double dmax = std::max(cutoff - std::max(node_lb, (double)node.bound), 1e-9);
+  // a child's term in its line's score: a power of its shortfall over unit, or with sb.exp the exponential
+  // form, whose choice depends on the unit (a power's does not) and so takes the node's gap in both paths
+  auto term = [&](double sh, double unit) { return exp_l > 0.0 ? expm1(exp_l * sh / dmax) : pow(sh / unit, power); };
   if (sb_early <= 0) {
   for (const Cand &c : cand) {
     cells(c);
@@ -491,7 +509,7 @@ static bool dnn_strong_branch(QAP *q, const QAPAssignment &node, int n, int m, c
     for (int t = 0; t < m; t++) {
       const double sh = memo[c.row ? (size_t)c.k * m + t : (size_t)t * m + c.k];
       if (std::isnan(sh) || sh <= 0.0) continue;
-      c.score += pow(sh / smax, power);
+      c.score += term(sh, smax);
       c.open++;
     }
   } else {
@@ -502,7 +520,6 @@ static bool dnn_strong_branch(QAP *q, const QAPAssignment &node, int n, int m, c
     // any solve. Lines in decreasing marginal score, the likeliest winner first; a line's cells: those
     // already known (they cost nothing), then by decreasing x_ij of the node's marginals (sb.early = 1:
     // the children nearest the node's bound, the largest shortfalls) or by increasing QPB bound (2).
-    const double dmax = std::max(cutoff - std::max(node_lb, (double)node.bound), 1e-9);
     std::vector<int> order(cand.size());
     for (size_t t = 0; t < order.size(); t++) order[t] = (int)t;
     std::stable_sort(order.begin(), order.end(), [&](int x, int y) { return cand[x].marg > cand[y].marg; });
@@ -521,7 +538,7 @@ static bool dnn_strong_branch(QAP *q, const QAPAssignment &node, int n, int m, c
       });
       for (size_t t = 0; t < cl.size(); t++) {
 	const double sh = eval(cl[t].first, cl[t].second);
-	if (sh > 0.0) { c.score += pow(sh / dmax, power);  c.open++; }
+	if (sh > 0.0) { c.score += term(sh, dmax);  c.open++; }
 	if (c.score > best_score) { c.cut = true;  break; }
       }
       if (!c.cut && c.score < best_score) { best_score = c.score;  best_at = (int)order[o]; }

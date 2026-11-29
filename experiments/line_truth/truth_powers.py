@@ -12,7 +12,7 @@ def rank(a):
     return r
 sp = lambda a, b: float(np.corrcoef(rank(a), rank(b))[0, 1])
 FORMS = [(f"power {p:g}", (lambda p: lambda s, m: ((s / m) ** p).sum())(p)) for p in (1, 1.5, 2, 3, 4, 8)]
-FORMS += [(f"exp(k s) - 1, k smax = {L:g}", (lambda L: lambda s, m: np.expm1(L * s / m).sum())(L)) for L in (2, 3, 4, 5, 6, 8)]
+FORMS += [(f"exp(k s) - 1, k smax = {L:g}", (lambda L: lambda s, m: np.expm1(L * s / m).sum())(L)) for L in (2, 3, 4, 4.5, 5, 5.25, 5.5, 5.75, 6, 8)]
 FORMS += [("largest", lambda s, m: s.max())]
 agg = {nm: [[], [], 0] for nm, _ in FORMS}
 for inst, pat in (("tho30", "tho30_solve/line_truth/results/*.json"), ("tho40", "tho40_line_truth/results/*.json")):

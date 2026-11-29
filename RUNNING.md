@@ -220,6 +220,7 @@ copy differs; `tests/settings_doc.py --update` rewrites it):
 | `sb.all` | par key | integer | `-1` | -1..inf | policy | sb: through this depth every free line is a candidate (-1: none) |
 | `sb.iters` | par key | integer | `150` | 1..1000000 | policy | sb: warm ADMM iterations per child |
 | `sb.power` | par key | text | `0:8,1:1` | text | policy | sb: P, or D:P[,D:P...]: from depth D on a line's score is the sum over its children of shortfall^P (1: the sum of shortfalls; the default: the 8th power at the root, the sum below) |
+| `sb.exp` | par key | text | unset | text | policy | sb: L, or D:L[,D:L...]: from depth D on a line's score is the sum over its children of exp(L x shortfall / the node's gap) - 1 in place of the power, the node's gap being the cutoff less the node's bound (L = 0 from a depth: the power again). Unset: the power at every depth |
 | `sb.early` | par key | integer | `0` | 0..2 | policy | sb: 1 or 2: a candidate line is left as soon as its partial score passes the best complete line's, and its other children are not solved; the line chosen is the same. A line's children by decreasing marginal x_ij (1) or by increasing QPB bound (2). 0: every child of every candidate is solved |
 | `sb.reuse` | par key | integer | `0` | 0..2 | policy | sb: 1: a child of the chosen line that strong branching fathomed is not created, and the others start from the bound they reached there. 2 (with sb.early; in one process): they also start their first solve from their state there, not the node's |
 | `sb.gap` | par key | text | unset | text | policy | sb: D:G[,D:G...]: from depth D on only at nodes whose relative gap (inc - the node's DNN bound)/(inc - root QPB) is at least G (unset: every node in sb.depths) |
@@ -821,6 +822,19 @@ default: without `sb.depths` the search is node for node what it was.
   at tho40 row 2 for every power from 2 to 12. Below the root many children
   fathom or nearly and their number counts: on nug30 the 8th power at depths 1
   and 2 gave 3,374 nodes where the sum gave 3,020.
+- **The exponential score.** `sb.exp = D:L[,D:L...]` (a bare L: every depth): from
+  depth D on a child's term is exp(L x shortfall / gap) - 1 in place of the power,
+  the gap being the cutoff less the node's own bound (the most a child can fall
+  short; known before any child is solved, so `sb.early` works as with a power).
+  L = 0 from a depth is the power again; unset, the power everywhere. A subtree's
+  work is close to exponential in its root's shortfall, and this is that law as a
+  score: at wil50's depth-2 nodes it takes column 9 where the plain sum takes
+  column 49 or a row, at about half the work under row 31 by that law and no more
+  where the children were solved to the end; any L from 4.5 to 8 takes the cheap line at all 24 nodes fired at
+  wil50 and sko42, and L up to 5 the best line at the six truth nodes
+  (`experiments/line_truth`). A power's choice does not depend on the unit of the
+  shortfall; this form's does, which is why the unit is the node's gap in both
+  paths. An experiment: no recipe sets it.
 - **Where it needs the DNN bound.** A node needs its own DNN state: `dnn.depths`
   must cover `sb.depths` with `dnn.warm = 1`, or the run stops at startup. For the
   root that means `dnn.depths` from 0 (the grids' recipes start at 1).

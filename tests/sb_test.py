@@ -13,9 +13,11 @@ For each case (an instance, its optimum as the upper bound, a params file with s
    tree and the child solves are the same;
  * bench/parallel.py's totals (state version 10: the strong-branching counts by level) equal
    the serial run's;
+ * with sb.exp = 0 the tree and the lines are the power's; with sb.exp = 5 the run ends on the optimum
+   and sb.early changes neither a line nor the tree;
  * with sb.gap out of reach the tree is the tree without sb.depths.
 And a value the solver cannot use (depths the DNN bound does not cover, a bad sb.gap, sb.gap
-alone, a bad sb.power) stops it with exit code 2.
+alone, a bad sb.power, a bad sb.exp) stops it with exit code 2.
 """
 
 import argparse
@@ -157,6 +159,23 @@ def main():
                   f"{name} with sb.early = {mode}: nodes {nodes(oe)}, strong branching {se} ({s1[1]} child solves without it), "
                   f"{cut} lines left early, the same lines")
 
+        # sb.exp: the exponential score. 0 is the power (the same tree and lines); with L = 5 the run ends on the
+        # optimum, and sb.early leaves lines early without changing a line or the tree
+        trx0 = os.path.join(tmp, name + ".exp0.txt")
+        rcx0, ox0 = solve(solver, variant(par, tmp, name + ".exp0.par", add=("sb.exp = 0",)), opt, name, {"QAP_SB_TRACE": trx0})
+        check(rcx0 == 0 and nodes(ox0) == n1 and sb_line(ox0) == s1 and lines(trx0) == lines(trace),
+              f"{name} with sb.exp = 0: nodes {nodes(ox0)}, the power's lines")
+        trx = os.path.join(tmp, name + ".exp.txt")
+        rcx, ox = solve(solver, variant(par, tmp, name + ".exp.par", add=("sb.exp = 5",)), opt, name, {"QAP_SB_TRACE": trx})
+        trxe = os.path.join(tmp, name + ".expe.txt")
+        rcxe, oxe = solve(solver, variant(par, tmp, name + ".expe.par", add=("sb.exp = 5", "sb.early = 1")), opt, name,
+                          {"QAP_SB_TRACE": trxe})
+        sx, sxe = sb_line(ox), sb_line(oxe)
+        check(rcx == 0 and rcxe == 0 and sx is not None and sxe is not None and nodes(oxe) == nodes(ox) and sxe[0] == sx[0]
+              and sxe[1] <= sx[1] and lines(trxe) == lines(trx),
+              f"{name} with sb.exp = 5: nodes {nodes(ox)}, strong branching {sx}; with sb.early = 1 {sxe}, the same lines"
+              f" ({sum(a != b for a, b in zip(lines(trx), lines(trace)))} of {len(lines(trace))} nodes take another line than the power's)")
+
         # sb.reuse: a child strong branching fathomed is not created; the optimum is proven on no more nodes
         trr = os.path.join(tmp, name + ".reuse.txt")
         rcr, orr = solve(solver, variant(par, tmp, name + ".reuse.par", add=("sb.reuse = 1", "sb.early = 1")), opt, name,
@@ -178,6 +197,7 @@ def main():
                      ("sb.gap with decreasing depths", dict(add=("sb.gap = 2:0.1,1:0.2",))),
                      ("sb.gap without sb.depths", dict(drop=("sb.depths",), add=("sb.gap = 1:0.1",))),
                      ("a bad sb.power", dict(add=("sb.power = 0:x",))),
+                     ("a bad sb.exp", dict(add=("sb.exp = 1:-2",))),
                      ("sb.power starting below sb.depths", dict(add=("sb.power = 2:8",)))):
         rc, out = solve(solver, variant(par, tmp, "bad.par", **kw), 1930, "nug18")
         check(rc == 2 and "sb." in out, f"{what}: exit code {rc}")
