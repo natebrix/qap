@@ -829,12 +829,15 @@ default: without `sb.depths` the search is node for node what it was.
   L = 0 from a depth is the power again; unset, the power everywhere. A subtree's
   work is close to exponential in its root's shortfall, and this is that law as a
   score: at wil50's depth-2 nodes it takes column 9 where the plain sum takes
-  column 49 or a row, at about half the work under row 31 by that law and no more
-  where the children were solved to the end; any L from 4.5 to 8 takes the cheap line at all 24 nodes fired at
-  wil50 and sko42, and L up to 5 the best line at the six truth nodes
-  (`experiments/line_truth`). A power's choice does not depend on the unit of the
-  shortfall; this form's does, which is why the unit is the node's gap in both
-  paths. An experiment: no recipe sets it.
+  column 49 or a row, at about half the work under row 31 by that law; at four
+  such nodes column 9's children, solved to the end from a cold start, cost 0.29
+  to 0.42 of what `wil50-261126` spent under row 31 (0.42 to 0.59 with the start
+  and the whole firing counted against it). Any L from 4.5 to 8 takes the cheap
+  line at all 24 nodes fired at wil50 and sko42, and L up to 5 the best line at
+  the six truth nodes (`experiments/line_truth` on `claude/cool-babbage-ilnogj`).
+  A power's choice does not depend on the unit of the shortfall; this form's
+  does, which is why the unit is the node's gap in both paths. An experiment: no
+  recipe sets it.
 - **Where it needs the DNN bound.** A node needs its own DNN state: `dnn.depths`
   must cover `sb.depths` with `dnn.warm = 1`, or the run stops at startup. For the
   root that means `dnn.depths` from 0 (the grids' recipes start at 1).

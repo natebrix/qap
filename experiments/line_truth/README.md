@@ -39,7 +39,8 @@ lines by its own score and takes a column, c9 or c49.
   recipe. The children cost **0.29 to 0.42** of what the run spent under r31 (50.5 CPU h against 148.4:
   0.34), **0.42** over the four once the cold start's own advantage is taken out (0.35 to 0.51), and **0.48**
   with the whole firing added (0.42 to 0.59). The price said 0.48 to 0.54. [m]
-- **The solver has the form as a setting, `sb.exp`, off by default** (session branch; no recipe sets it).
+- **The solver has the form as a setting, `sb.exp`, off by default** (on cognac since 81f514db, Nov 29; no
+  recipe sets it).
   Its unit is the node's own gap, known before any child is solved, so it works with `sb.early`; with that
   unit any L from 4.5 to 8 takes the cheap line at all 24 fired nodes of wil50 and sko42.
 
@@ -244,7 +245,7 @@ that was one wide with smax is 4.5 to 8 with the gap. At two nodes the gap is un
 nodes have no saved node bound, so the gap unit cannot be run on them; on smax they hold through L = 5.75
 (`truth_powers.txt`), and since the gap is normally the larger, an L of 5 on the gap is the milder score.
 
-**In the solver** (`sb.exp`, RUNNING.md; `latest/bnb.C`, `latest/settings.C`; session branch only, default
+**In the solver** (`sb.exp`, RUNNING.md; `latest/bnb.C`, `latest/settings.C`; on cognac since 81f514db, default
 off, hashed only when set, so the settings hashes of the wil50, sko42 and sko49 recipes are unchanged): from
 the depth given, a child's term is exp(L x shortfall / the node's gap) - 1 in place of the power, on the full
 path and on `sb.early`'s. Replayed on the saved firing at 21:21,45:1 with `sb.exp = 5` (every child reused,
