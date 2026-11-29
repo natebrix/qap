@@ -36,10 +36,9 @@ lines by its own score and takes a column, c9 or c49.
 - **Tested where it was not fitted, and measured to the end** (Nov 28-29). At four more depth-2 nodes of
   wil50, ones whose subtrees under r31 the run had closed, a firing scored by that form takes c9 at all four
   (the plain sum at two). Every open child of c9 was then solved here to the end, cold, under the run's
-  recipe. At the three nodes finished so far the children cost **0.29 to 0.42** of what the run spent under
-  r31 (34.8 CPU h against 104.6), **0.41** over the three once the cold start's own advantage is taken out
-  (0.35 to 0.51), and **0.48** with the whole firing added (0.42 to 0.59). The price said 0.48 to 0.54. The
-  fourth node is running. [m]
+  recipe. The children cost **0.29 to 0.42** of what the run spent under r31 (50.5 CPU h against 148.4:
+  0.34), **0.42** over the four once the cold start's own advantage is taken out (0.35 to 0.51), and **0.48**
+  with the whole firing added (0.42 to 0.59). The price said 0.48 to 0.54. [m]
 - **The solver has the form as a setting, `sb.exp`, off by default** (session branch; no recipe sets it).
   Its unit is the node's own gap, known before any child is solved, so it works with `sb.early`; with that
   unit any L from 4.5 to 8 takes the cheap line at all 24 fired nodes of wil50 and sko42.
@@ -70,6 +69,7 @@ lines by its own score and takes a column, c9 or c49.
 | `d2/e2e.sh`, `d2/par/d2_k1.par`, `d2/e2e_pick.py`, `d2/e2e_firing/` | the end-to-end measurement: firings at four closed depth-2 nodes (c9, c49, r31 and the top row and column), the line the exponential score takes, the list of its open children |
 | `d2/line.sh`, `d2/e2e/` | those children solved to the end under the run's recipe, resumable (`done.txt`: a line a child) |
 | `d2/e2e.py SHARDDIR`, `d2/e2e.txt` | the comparison with what the run spent under r31 at the same nodes |
+| `d2/solver.sh`, `d2/par/solver_exp.par`, `d2/solver/` | one solver process from each of those nodes to the end with `sb.exp = 2:5`, `sb.early` and `sb.reuse` at depth 2; the live recipe at the first as the control (running) |
 
 ## The size law, and the price of a line
 
@@ -273,8 +273,8 @@ one (21:21,45:1). By the law in firing units c9 prices at 0.49, 0.53, 0.48 and 0
 | 21:1,45:21 | 30.6 (2,974 nodes) | 24 | 12.75 (2,329 nodes) | 9.9 | 0.42 | 0.51 | 0.59 |
 | 21:20,45:2 | 36.6 (3,616) | 28 | 11.36 (1,699) | 9.5 | 0.31 | 0.38 | 0.44 |
 | 21:1,45:2 | 37.3 (4,390) | 29 | 10.67 (1,791) | 9.7 | 0.29 | 0.35 | 0.42 |
-| 21:21,45:1 | 43.9 (4,345) | 28 | running: 22 done | 12.3 | | | |
-| the three finished | 104.6 | | 34.77 | | 0.33 | 0.41 | 0.48 |
+| 21:21,45:1 | 43.9 (4,345) | 28 | 15.76 (2,663) | 12.3 | 0.36 | 0.44 | 0.50 |
+| all four | 148.4 | 109 | 50.53 | 41.4 | 0.34 | 0.42 | 0.48 |
 
 How to read the three ratios. The node's own solve is left out on both sides. *Here / run* is raw. *Over 0.81*:
 a cold start in this container is not the run's warm start on its machines; r31's own children solved cold
@@ -290,11 +290,12 @@ So c9 is worth what it was priced at, or better: 0.35 to 0.51 against prices of 
 underprices both sides at these nodes: c9's children cost 1.1 to 1.3 times their price here, and r31's
 children cost the run 1.5 to 2 times theirs (the law prices r31 at 0.49 to 0.66 of what the run spent). The
 children under 50 units short, which the law has at a few minutes, cost 1.9 times their price: a cold child
-pays for its own first solve whatever its size. The dearest child (21:1,45:21,25:9, 155 short) took 3.82 h
-against a price of 2.18.
+pays for its own first solve whatever its size. The dearest children (21:1,45:21,25:9, 155 short, and
+21:21,45:1,19:9, 150 short) took 3.82 and 2.90 h against prices of 2.18 and 1.93.
 
 What this does not measure: the same line found and solved inside one run of the solver (early stop, reuse,
-warm starts), and nodes of the size that carry the run. These four hold 148 CPU h of the run's 13,100 in
+warm starts; `d2/solver.sh` runs that at the same four nodes, with the live recipe at one as the control,
+started Nov 29), and nodes of the size that carry the run. These four hold 148 CPU h of the run's 13,100 in
 the tree of Nov 28; the four heaviest nodes, where c9 prices at the same 0.52, are priced at 400 to 860 CPU h
 under r31 each and are still open.
 
