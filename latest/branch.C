@@ -66,6 +66,25 @@ static void la_size_scores(const std::vector<LaCell> &cells, double gap, int m, 
   }
 }
 
+inline void get_row_in_assign(const QAPAssignment &assign, int &row_in_U, int &row_in_assign);
+inline void get_col_in_assign(const QAPAssignment &assign, int &col_in_U, int &col_in_assign);
+// QAP_LA_TRACE=file (diagnostic): rule 10's cells at every node it scores: a header (depth, the node's QPB
+// gap, L) and a line per bounded child (its row and column by original index, its QPB shortfall).
+static void la_trace(const QAPAssignment &assign, const std::vector<LaCell> &cells, double gap)
+{
+  static const char *file = *setting_s("QAP_LA_TRACE") ? setting_s("QAP_LA_TRACE") : NULL;
+  if (!file) return;
+  FILE *f = fopen(file, "a");
+  if (!f) return;
+  fprintf(f, "la depth %d gap %.4f L %g cells %d\n", assign.nfix, gap, la_exp(), (int)cells.size());
+  for (const LaCell &c : cells) {
+    int di = c.di, dj = c.dj, ra, ca;
+    get_row_in_assign(assign, di, ra);  get_col_in_assign(assign, dj, ca);
+    fprintf(f, "la-cell %d:%d %.4f\n", ra, ca, c.s);
+  }
+  fclose(f);
+}
+
 void set_branch_parameters(BranchParameters *bp, BNBParameters *param,
 			   bool use_J, bool reorder_children) {
   bp->use_best = param->use_best;
@@ -1721,6 +1740,7 @@ void select_row_lookahead(QAP *qap,QAPAssignment &assign,
   if (size_score) {   // rule 10: the least size score among the candidate rows, ties to rule 4's score
     std::vector<double> rs, cs;
     la_size_scores(la_cells, qpbp->inc - DELTA_BRANCH - bound, m, rs, cs);
+    la_trace(assign, la_cells, qpbp->inc - DELTA_BRANCH - bound);
     int best = -1;
     for (int d = 0; d < m; d++) {
       if (order[d] >= use_best) continue;
@@ -1942,6 +1962,7 @@ void select_ind_lookahead(QAP *qap,QAPAssignment &assign,
 		      // child bounded; a row and a column tie to rule 4's score, then to the row)
     std::vector<double> rs, cs;
     la_size_scores(la_cells, qpbp->inc - DELTA_BRANCH - bound, m, rs, cs);
+    la_trace(assign, la_cells, qpbp->inc - DELTA_BRANCH - bound);
     int br = -1, bc = -1;
     for (int d = 0; d < m; d++) {
       if (row_order[d] < kr && (br < 0 || rs[d] < rs[br] || (rs[d] == rs[br] && u_row_sum[d] > u_row_sum[br]))) br = d;

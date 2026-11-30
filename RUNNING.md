@@ -250,6 +250,7 @@ copy differs; `tests/settings_doc.py --update` rewrites it):
 | `par.file` | `-p` | text | unset | text | run | -p: the params file |
 | `QAP_DNN_TRACE` | environment | text | unset | text | diagnostic | append a line per DNN node to this file |
 | `QAP_DNN_TRACE_HIST` | environment | integer | `0` | 0..1 | diagnostic | 1: the trace line carries the CP cut phase's running best at each check (| hist it:best ...) |
+| `QAP_LA_TRACE` | environment | text | unset | text | diagnostic | append rule 10's cells at every node it scores (each bounded child's QPB shortfall, by original index; branch.C) to this file |
 | `QAP_NODE_TRACE` | environment | text | unset | text | diagnostic | append a line per node taken off the stack (fixes, bounds, how it ended, the branching line; bnb.C) to this file |
 | `QAP_SB_LINES` | environment | text | unset | text | experiment | DNN strong branching: more candidate lines at every node it fires at, by original index (r31,c0,...); in the settings hash only when set |
 | `QAP_SB_TRACE` | environment | text | unset | text | diagnostic | append a line per strong-branching node (the line chosen, every candidate's score, solves, iterations, CPU; bnb.C) to this file |
