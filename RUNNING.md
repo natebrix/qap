@@ -831,9 +831,11 @@ default: without `sb.depths` the search is node for node what it was.
   work is close to exponential in its root's shortfall, and this is that law as a
   score: at wil50's depth-2 nodes it takes column 9 where the plain sum takes
   column 49 or a row, at about half the work under row 31 by that law; at four
-  such nodes column 9's children, solved to the end from a cold start, cost 0.29
-  to 0.42 of what `wil50-261126` spent under row 31 (0.42 to 0.59 with the start
-  and the whole firing counted against it). Any L from 4.5 to 8 takes the cheap
+  such nodes (31 to 44 CPU h each under row 31 in `wil50-261126`), found and
+  solved inside one run with `sb.early = 2` and `sb.reuse = 1`, the node cost
+  0.56 to 0.89 of the same node under the run's recipe, by one binary on one
+  machine (0.72 over the four; the firing is 18% of that, and column 9's
+  children alone cost 0.59 of row 31's). Any L from 4.5 to 8 takes the cheap
   line at all 24 nodes fired at wil50 and sko42, and L up to 5 the best line at
   the six truth nodes (`experiments/line_truth` on `claude/cool-babbage-ilnogj`).
   A power's choice does not depend on the unit of the shortfall; this form's

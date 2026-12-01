@@ -1,6 +1,6 @@
 # line_truth: what a branching line costs, read from wil50's own tree
 
-Nov 27-29, cloud container (4 cores), session branch `claude/cool-babbage-ilnogj`. The question: at the nodes
+Nov 27-30, cloud container (4 cores), session branch `claude/cool-babbage-ilnogj`. The question: at the nodes
 that carry wil50's work, is the line the run branches on the cheapest one, and can a strong-branching firing
 find a cheaper one? The evidence is the published tree of the live run `wil50-261126` (qap `coord/tree.py`,
 fetched through the site's proxy by `fetch_tree.py`, never from the bucket) and firings run here at its nodes.
@@ -35,10 +35,24 @@ lines by its own score and takes a column, c9 or c49.
   nodes (4 misses one wil50 node, 6 one truth node), so this is a fit, not a test.
 - **Tested where it was not fitted, and measured to the end** (Nov 28-29). At four more depth-2 nodes of
   wil50, ones whose subtrees under r31 the run had closed, a firing scored by that form takes c9 at all four
-  (the plain sum at two). Every open child of c9 was then solved here to the end, cold, under the run's
-  recipe. The children cost **0.29 to 0.42** of what the run spent under r31 (50.5 CPU h against 148.4:
-  0.34), **0.42** over the four once the cold start's own advantage is taken out (0.35 to 0.51), and **0.48**
-  with the whole firing added (0.42 to 0.59). The price said 0.48 to 0.54. [m]
+  (the plain sum at two). Then each node was solved twice inside the solver, by one binary on this machine:
+  with the firing and the score (`sb.exp`, `sb.early`, `sb.reuse`), and under the run's own recipe (r31). The
+  node with c9 cost **0.72** of the node with r31 over the four (0.56 to 0.89; 55.5 CPU h against 76.6), the
+  firing included. c9's children alone cost **0.59** of r31's (0.44 to 0.76); the firing, 2.1 to 3.4 CPU h a
+  node, gives back the rest. The price said 0.48 to 0.54. [m]
+- **An earlier figure here was wrong.** Before the controls, c9's children solved cold here were set against
+  what the run spent under r31 on its own machines (0.34 raw), corrected by a factor of 0.81 taken from 23
+  children at one other node (0.42; 0.48 with the firing). The controls put that factor at **0.51** (0.50 to
+  0.53 at the four nodes, same trees): this container does the run's work in about half the run's CPU seconds.
+  The figures above replace those.
+- **Rule 10 cannot find c9 at any constant, and does shortlist it.** On rule 10's own cells at the four nodes
+  (the children's QPB bounds), r31 is first of 96 lines at every constant from 1 to 256; c9 is 3rd or 4th at
+  the constants up to 32, beside c40. Within a line the QPB and DNN shortfalls rank the children alike; across
+  lines they disagree, so the better line needs the DNN bound. [m]
+- **These nodes are not where the run's work is.** In the tree of Nov 30 the 221 depth-2 nodes that branched
+  hold 24,400 CPU h: 3,360 under the 197 that have closed, 21,000 under the 24 still open. A firing is 2 to 6
+  CPU h here; at a node of hundreds of CPU hours it is noise, and whether c9's children stay at 0.6 of r31's
+  there is not measured. Runs at the four heaviest closed nodes (156 to 296 run CPU h) started Nov 30.
 - **The solver has the form as a setting, `sb.exp`, off by default** (on cognac since 81f514db, Nov 29; no
   recipe sets it).
   Its unit is the node's own gap, known before any child is solved, so it works with `sb.early`; with that
@@ -70,7 +84,9 @@ lines by its own score and takes a column, c9 or c49.
 | `d2/e2e.sh`, `d2/par/d2_k1.par`, `d2/e2e_pick.py`, `d2/e2e_firing/` | the end-to-end measurement: firings at four closed depth-2 nodes (c9, c49, r31 and the top row and column), the line the exponential score takes, the list of its open children |
 | `d2/line.sh`, `d2/e2e/` | those children solved to the end under the run's recipe, resumable (`done.txt`: a line a child) |
 | `d2/e2e.py SHARDDIR`, `d2/e2e.txt` | the comparison with what the run spent under r31 at the same nodes |
-| `d2/solver.sh`, `d2/par/solver_exp.par`, `d2/solver/` | one solver process from each of those nodes to the end with `sb.exp = 2:5`, `sb.early` and `sb.reuse` at depth 2; the live recipe at the first as the control (running) |
+| `d2/solver.sh`, `d2/par/solver_exp.par`, `d2/solver/` | one solver process from each of those nodes to the end with `sb.exp = 2:5`, `sb.early` and `sb.reuse` at depth 2 (exp), and with the live recipe as the control (ctl); then exp at the four heaviest closed nodes (running; their files are not committed yet) |
+| `d2/solver_read.py SHARDDIR`, `d2/solver.txt` | those runs read off: the line, the firing, the children, the totals, exp against ctl and ctl against the run |
+| `d2/la.py`, `d2/la.txt`, `d2/la/` | rule 10's own cells at the four nodes (`QAP_LA_TRACE`): the line each constant takes, and QPB against DNN shortfalls by line |
 
 ## The size law, and the price of a line
 
@@ -277,7 +293,14 @@ one (21:21,45:1). By the law in firing units c9 prices at 0.49, 0.53, 0.48 and 0
 | 21:21,45:1 | 43.9 (4,345) | 28 | 15.76 (2,663) | 12.3 | 0.36 | 0.44 | 0.50 |
 | all four | 148.4 | 109 | 50.53 | 41.4 | 0.34 | 0.42 | 0.48 |
 
-How to read the three ratios. The node's own solve is left out on both sides. *Here / run* is raw. *Over 0.81*:
+**The last two columns are wrong, and the raw one compares two machines** (found Nov 30, by the controls of
+the next section). The factor 0.81 is not this container against the run: the same four nodes solved here
+under the run's own recipe cost 0.50 to 0.53 of what the run spent on them, same trees, so *here / run* for
+r31 itself is 0.51, and c9's cold children against r31's children solved here are 50.5 CPU h against 76.0:
+**0.67**, not 0.34 or 0.42. The table and the paragraphs below stand as the record of what was run and how
+it was first read; the next section has the like-for-like figures.
+
+How to read the three ratios (as first written). The node's own solve is left out on both sides. *Here / run* is raw. *Over 0.81*:
 a cold start in this container is not the run's warm start on its machines; r31's own children solved cold
 here cost 0.81 of what the run spent on the same 23 children (`d2/kids.txt`: 6.70 h against 8.24), so the raw
 ratio flatters c9 by about that. That factor comes from 23 children at another node and ranges from x0.51 to
@@ -294,11 +317,88 @@ children under 50 units short, which the law has at a few minutes, cost 1.9 time
 pays for its own first solve whatever its size. The dearest children (21:1,45:21,25:9, 155 short, and
 21:21,45:1,19:9, 150 short) took 3.82 and 2.90 h against prices of 2.18 and 1.93.
 
-What this does not measure: the same line found and solved inside one run of the solver (early stop, reuse,
-warm starts; `d2/solver.sh` runs that at the same four nodes, with the live recipe at one as the control,
-started Nov 29), and nodes of the size that carry the run. These four hold 148 CPU h of the run's 13,100 in
-the tree of Nov 28; the four heaviest nodes, where c9 prices at the same 0.52, are priced at 400 to 860 CPU h
-under r31 each and are still open.
+What this does not measure: the same line found and solved inside one run of the solver (the next section),
+and nodes of the size that carry the run. These four hold 148 CPU h of the run's 13,100 in the tree of Nov
+28; the four heaviest nodes, where c9 prices at the same 0.52, are priced at 400 to 860 CPU h under r31 each
+and are still open.
+
+## Inside the solver, against a control: 0.72 with the firing, 0.59 without
+
+`d2/solver.sh` solves each of the four nodes twice from the node to the end, one process each, one binary
+(`sb.exp` as on cognac at 81f514db), this machine, four processes at a time:
+
+- **exp**: `d2/par/solver_exp.par`, the live recipe with strong branching at depth 2 too (`sb.depths = 1:2`,
+  four rows and four columns by marginal score, 150 iterations), the exponential score (`sb.exp = 2:5`),
+  `sb.early = 2`, `sb.reuse = 1`.
+- **ctl**: the live recipe itself, which takes r31 at each node as the run did.
+
+The firing took c9 at all four, from its own shortlist. `d2/solver.txt` (`d2/solver_read.py`), CPU hours, the
+solver's own totals:
+
+| node | exp: total | of it the firing (solves) | c9's children | ctl: total | r31's children | exp / ctl | children alone | ctl / the run |
+|---|---|---|---|---|---|---|---|---|
+| 21:1,45:21 | 14.24 (2,376 nodes) | 2.05 (154) | 12.04 (24) | 16.07 (3,021) | 15.91 | **0.89** | 0.76 | 0.52 |
+| 21:1,45:2 | 11.09 (1,791) | 2.23 (176) | 8.70 (29) | 19.85 (4,391) | 19.71 | **0.56** | 0.44 | 0.53 |
+| 21:20,45:2 | 13.79 (1,792) | 3.35 (263) | 10.26 (28) | 18.78 (3,571) | 18.62 | **0.73** | 0.55 | 0.51 |
+| 21:21,45:1 | 16.40 (2,665) | 2.29 (191) | 13.96 (28) | 21.90 (4,209) | 21.74 | **0.75** | 0.64 | 0.50 |
+| all four | 55.52 | 9.92 | 44.96 | 76.60 | 75.98 | **0.72** | 0.59 | 0.51 |
+
+How to read it. *exp / ctl* is the answer to "what does the node cost with the firing and the score, against
+the run's recipe": everything counted on both sides, same machine. *Children alone* is the line's worth with
+the choice free. *ctl / the run* is this machine against the run's, on the same trees (the controls' node
+counts are the run's to within a few nodes): about 0.51, which is what the earlier 0.81 should have been.
+
+- **The line is better, by less than the price said.** c9's children cost 0.59 of r31's; the law priced them
+  at 0.48 to 0.54. Node by node the ratio runs from 0.44 to 0.76, wider than the prices' range.
+- **The firing gives back a third of the gain at this size.** 2.1 to 3.4 CPU h a node, 18% of the exp total.
+  Of a firing, c9 itself is 0.50 to 0.58 CPU h; the rows of the shortlist take 0.7 to 1.8 and are never
+  close; c40 is the only close rival (within 1 to 3% on score). With c9 alone solved the four nodes would
+  total 47.8 CPU h, **0.62** of the control: the ceiling for any cheaper way of finding the line. c9 is 3rd or
+  4th among the columns by marginal score at three of the nodes, so `sb.k = 2` would miss it.
+- **Inside the run the children are cheaper than cold.** c9's children here cost 0.82 to 0.94 of the same
+  children solved cold by `e2e.sh` (44.96 against 50.53), `sb.reuse` and the warm start together.
+- **A light node loses.** The firing costs the same 2 CPU h at a node worth 1 CPU h, and the median closed
+  depth-2 node of the run is 1.8 run CPU h. At depth 2 this needs the gap gate (`sb.gap`), not measured here.
+
+## Rule 10's own cells: QPB shortlists c9 and cannot choose it
+
+Rule 10 already is an exponential score (`branch.la_exp = 32` in the live recipe), on the children's QPB
+bounds, and it takes r31. Would another constant take c9, for nothing? `QAP_LA_TRACE` (a diagnostic, session
+branch) writes rule 10's cells at a node; `d2/la.txt` (`d2/la.py`) reads them at the four nodes (2,304 cells,
+96 lines each; QPB closes little: a child is 1,600 to 2,200 short of a gap of 2,200):
+
+- **No constant takes c9.** r31 is first of 96 at every constant from 1 to 256, at all four nodes.
+- **c9 is on QPB's shortlist.** 3rd or 4th at every constant up to 32 (r31, c40, c9, then c0, c49 or r39).
+  c40 is the line the DNN firing has closest to c9.
+- **Within a line the two bounds agree; across lines they do not.** A child's QPB shortfall and its shortfall
+  after 150 DNN iterations have rank correlation 0.64 to 0.97 within a line. But r31 has the least mean QPB
+  shortfall of the lines the firing solved (1,848 to 1,906) and the most mean DNN shortfall (67 to 75, against
+  35 to 41 for c9).
+
+So the choice needs DNN bounds. What QPB could do is pick the firing's candidates: rule 10's first two
+columns are c40 and c9 at all four nodes at the constants from 2 to 16, about 1.1 CPU h of solves where the
+firing's eight lines took 2.1 to 3.4. That is arithmetic on these four nodes, not a run.
+
+## Where the run's work is, and the nodes now running
+
+The tree of Nov 30 (4:47 PM PST): 221 depth-2 nodes branched, all on r31; 24,400 CPU h under them. The 197
+closed hold 3,360 (median 1.8, three quarters under 12, the largest 296); the 24 open hold 21,000, the ten
+heaviest 16,000 (900 to 2,400 each, 23 to 36 of their 48 children closed). The four nodes above are 31 to 44.
+At the heavy end a firing is under 1% of the node, so the whole question there is the children's ratio, and
+that is measured only at the small end: 0.59, by a law that priced it 0.51 and priced the heaviest four at
+0.47 to 0.50.
+
+Started Nov 30, the exp arm at the four heaviest closed nodes, to be set against the run's CPU under each
+times 0.51 (no control at this size):
+
+| node | the run under it (CPU h) | x 0.51 | the firing here |
+|---|---|---|---|
+| 21:1,45:20 | 296.1 | 151 | c9 (37 children), 1.85 CPU h |
+| 21:0,45:41 | 210.7 | 107 | c9 (33), 1.66 |
+| 21:0,45:11 | 204.8 | 104 | c9 (40), 2.03 |
+| 21:10,45:11 | 156 | 80 | running |
+
+Not finished: days each on one core.
 
 ## Does the pricing hold? The checks
 
@@ -328,11 +428,14 @@ three and within 0.83 of it at the other two (c9). The depth-1 exponent is worth
   measurement above is at nodes 182 to 195 short; the heavy ones are 295 to 327, with children 200 short
   whose subtrees only r31 has, most still open.
 - Final bounds for c9 and c49 at one node of the heavy four; the other three are by model.
-- A run of the solver with `sb.exp` and `sb.early` (and `sb.reuse`) at depth 2 from start to end at one node:
-  the total with the firing as the solver would run it. The measurement above was assembled from a firing
-  and separate cold solves.
+- Any node of the size that carries the run solved under c9 to the end. The in-solver measurement is at
+  nodes of 31 to 44 run CPU h; the heavy-node runs (156 to 296) are not finished, and the open nodes are 900
+  to 2,400 and growing.
+- A whole run with `sb.exp` at depth 2: the gate that keeps the firing off the light nodes, and what the
+  changed tree does to the cut pools and warm starts the run hands down.
+- A firing over rule 10's first columns alone (the candidates by QPB, not by marginal score).
 - Depth 2 only. The score's form at depths 0 and 1, where the live recipe fires, is untested beyond the eight
   depth-1 firings, where L = 5 on the gap takes the run's line.
-- The cold-start factor 0.81 comes from 23 children at one other node.
+- The machine factor 0.51 is four nodes under one parent family (21:x, 45:y), four processes at a time here.
 - What rule 9 would take at depth 2 of wil50 was not run. Rule 10 at depth 2 came to wil50 from sko42, where it
   halved rule 9's nodes on five subtrees (`../branching_lab/ucheap`); it was not measured on wil50.
