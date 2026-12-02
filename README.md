@@ -1,3 +1,6 @@
+> **This branch moved to [natebrix/cognac](https://github.com/natebrix/cognac) (branch `main`) on Dec 2,
+> 2026, with its history; work goes on there. This copy stops at 0c492b26.**
+
 # cognac
 A branch-and-bound solver for the Quadratic Assignment Problem: the code of the 2000 nug30 solve
 (Anstreicher, Brixius, Goux and Linderoth), grown since October 2026 with the DNN bound, strong
